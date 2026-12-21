@@ -24,27 +24,19 @@
 
     .sidebar {
       width: 270px; background: var(--panel); border-inline-end: 1px solid var(--border);
-      display: flex; flex-direction: column; flex-shrink: 0; z-index: 50;
-      transition: transform 0.22s ease;
+      display: flex; flex-direction: column; flex-shrink: 0; z-index: 50; transition: transform 0.22s ease;
     }
-    .sidebar-header {
-      padding: 16px; border-bottom: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: space-between;
-    }
+    .sidebar-header { padding: 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
     .brand { font-weight: 700; font-size: 16px; display: flex; align-items: center; gap: 8px; }
     .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
     .version-tag { font-size: 11px; color: var(--muted); background: var(--panel-2); border: 1px solid var(--border); padding: 2px 7px; border-radius: 6px; }
 
-    .side-section-label {
-      padding: 14px 16px 6px; font-size: 11px; font-weight: 700;
-      color: var(--muted); letter-spacing: 0.4px;
-    }
+    .side-section-label { padding: 14px 16px 6px; font-size: 11px; font-weight: 700; color: var(--muted); }
     .nav-list { flex: 1; overflow-y: auto; padding: 4px 10px 12px; display: flex; flex-direction: column; gap: 4px; }
     .nav-item {
       padding: 10px 12px; border-radius: 10px; background: transparent;
       border: 1px solid transparent; cursor: pointer; color: var(--muted);
-      display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600;
-      transition: all 0.15s; width: 100%; text-align: right;
+      display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; width: 100%; text-align: right;
     }
     .nav-item svg { width: 18px; height: 18px; flex-shrink: 0; opacity: 0.85; }
     .nav-item:hover { background: var(--panel-2); color: var(--text); }
@@ -55,25 +47,17 @@
     .sidebar-overlay.open { display: block; }
 
     .main-area { flex: 1; display: flex; flex-direction: column; min-width: 0; background: var(--bg); }
-    .top-header {
-      padding: 12px 16px; background: var(--panel); border-bottom: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    }
+    .top-header { padding: 12px 16px; background: var(--panel); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .header-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .menu-btn {
-      display: none; background: var(--panel-2); border: 1px solid var(--border);
-      color: var(--text); border-radius: 8px; padding: 7px 10px; cursor: pointer;
-    }
+    .menu-btn { display: none; background: var(--panel-2); border: 1px solid var(--border); color: var(--text); border-radius: 8px; padding: 7px 10px; cursor: pointer; }
     .menu-btn svg { width: 18px; height: 18px; display: block; }
     .view-title { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .view-sub { font-size: 12px; color: var(--muted); }
 
     .btn {
-      padding: 8px 14px; border: none; border-radius: 8px;
-      background: var(--accent); color: #fff; font-size: 13px; font-weight: 600; cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 14px; border: none; border-radius: 8px; background: var(--accent); color: #fff;
+      font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
-    .btn:hover { background: var(--accent-hover); }
     .btn-green { background: var(--green); }
     .btn-ghost { background: var(--panel-2); border: 1px solid var(--border); color: var(--text); }
     .btn-danger { background: rgba(237,66,69,0.16); border: 1px solid var(--danger); color: #ff8e90; }
@@ -82,8 +66,6 @@
       background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
       border-radius: 8px; padding: 9px 12px; font-size: 13.5px; outline: none; width: 100%;
     }
-    input.search-input:focus, select.select-input:focus { border-color: var(--accent); }
-
     .view-container { flex: 1; overflow-y: auto; display: none; flex-direction: column; padding: 14px; gap: 12px; }
     .view-container.active { display: flex; }
 
@@ -95,56 +77,35 @@
     }
     .cat-pill.active { background: var(--accent); border-color: var(--accent); color: #fff; }
 
-    /* Lesson Cards (Clickable) */
-    .lesson-card {
-      background: var(--panel); border: 1px solid var(--border);
-      border-radius: 12px; padding: 15px; cursor: pointer;
-      transition: border-color 0.15s, transform 0.1s;
-    }
-    .lesson-card:active { transform: scale(0.99); border-color: var(--accent); }
+    .lesson-card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 15px; cursor: pointer; }
     .lesson-card h2 { font-size: 15px; color: var(--text); margin-bottom: 5px; }
     .lesson-card p { font-size: 13px; color: var(--muted); line-height: 1.55; margin-bottom: 10px; }
     .card-footer { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: #9ea8ff; font-weight: 600; }
+    .pill { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 6px; background: var(--panel-2); border: 1px solid var(--border); color: var(--muted); margin-left: 4px; margin-bottom: 8px; }
 
-    .pill {
-      display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 6px;
-      background: var(--panel-2); border: 1px solid var(--border); color: var(--muted); margin-left: 4px; margin-bottom: 8px;
+    .cmd-box {
+      background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px;
+      padding: 9px 12px; font-family: monospace; font-size: 13px; direction: ltr; text-align: left;
+      color: #6fe393; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px;
     }
 
-    /* Reader View */
-    .reader-box {
-      background: var(--panel); border: 1px solid var(--border);
-      border-radius: 12px; padding: 18px; line-height: 1.8;
-    }
-    .reader-box h1 { font-size: 18px; margin-bottom: 10px; color: var(--text); }
-    .reader-box h3 { font-size: 14.5px; color: #9ea8ff; margin: 16px 0 6px; }
-    .reader-box p { font-size: 14px; color: #dbe2ee; white-space: pre-wrap; margin-bottom: 6px; }
-    .back-btn { align-self: flex-start; margin-bottom: 4px; }
+    .reader-box { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px; line-height: 1.85; }
+    .reader-box h1 { font-size: 18px; margin-bottom: 10px; }
+    .reader-box h3 { font-size: 14.5px; color: #9ea8ff; margin: 18px 0 6px; }
+    .reader-box p { font-size: 14px; color: #dbe2ee; white-space: pre-wrap; margin-bottom: 8px; }
+    .back-btn { align-self: flex-start; }
 
-    /* IDE & Labs */
     .ide-layout { display: flex; flex-direction: column; height: 100%; gap: 10px; }
     .ide-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .symbol-bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
-    .symbol-bar::-webkit-scrollbar { display: none; }
-    .sym-btn {
-      background: var(--panel-2); border: 1px solid var(--border); color: var(--text);
-      padding: 5px 11px; border-radius: 6px; font-family: monospace; font-size: 14px; cursor: pointer; flex-shrink: 0;
-    }
+    .symbol-bar { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+    .sym-btn { background: var(--panel-2); border: 1px solid var(--border); color: var(--text); padding: 5px 11px; border-radius: 6px; font-family: monospace; font-size: 14px; cursor: pointer; flex-shrink: 0; }
     textarea.code-editor {
-      flex: 1; width: 100%; min-height: 180px;
-      background: var(--code-bg); color: #e2e8f0; border: 1px solid var(--border);
-      border-radius: 10px; padding: 12px; font-family: "JetBrains Mono", Consolas, monospace;
-      font-size: 13.5px; line-height: 1.55; direction: ltr; text-align: left; resize: none; outline: none;
+      flex: 1; width: 100%; min-height: 180px; background: var(--code-bg); color: #e2e8f0; border: 1px solid var(--border);
+      border-radius: 10px; padding: 12px; font-family: monospace; font-size: 13.5px; direction: ltr; text-align: left; resize: none; outline: none;
     }
-    .console-box {
-      height: 140px; background: var(--panel); border: 1px solid var(--border);
-      border-radius: 10px; display: flex; flex-direction: column; overflow: hidden;
-    }
+    .console-box { height: 140px; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; display: flex; flex-direction: column; overflow: hidden; }
     .console-head { padding: 6px 12px; background: var(--panel-2); border-bottom: 1px solid var(--border); font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; }
     .console-out { flex: 1; padding: 10px 12px; font-family: monospace; font-size: 13px; overflow-y: auto; direction: ltr; text-align: left; white-space: pre-wrap; color: #b9c6ff; }
-    .console-out .err { color: #ff7b7d; }
-    .console-out .ok { color: #6fe393; }
-
     .lab-split { display: flex; flex-direction: column; height: 100%; gap: 10px; }
     .preview-pane { background: #090b10; border: 1px solid var(--border); border-radius: 10px; height: 44%; min-height: 190px; position: relative; overflow: hidden; }
     canvas { width: 100%; height: 100%; display: block; }
@@ -165,13 +126,17 @@
 <aside class="sidebar" id="sidebar">
   <div class="sidebar-header">
     <div class="brand"><span class="dot"></span>Peak's Engine</div>
-    <span class="version-tag">v1.3</span>
+    <span class="version-tag">v2.1</span>
   </div>
   <div class="side-section-label">الأكاديمية</div>
   <div class="nav-list">
-    <button class="nav-item active" onclick="openView('academy', 'الأكاديمية التعليمية', 'تعلم البرمجة من الصفر بالتفصيل', this)">
+    <button class="nav-item active" onclick="openView('academy', 'الأكاديمية التعليمية', 'موسوعة البرمجة والمواقع قطعة قطعة', this)">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
       الأقسام والدروس
+    </button>
+    <button class="nav-item" onclick="openView('packages', 'مدير المكتبات (Packages)', 'أشهر المكتبات وأوامر تثبيتها', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+      مدير المكتبات
     </button>
     <div class="side-section-label" style="padding-inline-start:6px;">بيئة التطوير (IDE & Labs)</div>
     <button class="nav-item" onclick="openView('ide', 'محرر الأكواد (IDE)', 'اكتب وشغّل الأكواد مباشرة', this)">
@@ -201,23 +166,27 @@
       </button>
       <div>
         <div class="view-title" id="viewTitle">الأكاديمية التعليمية</div>
-        <div class="view-sub" id="viewSub">تعلم البرمجة من الصفر بالتفصيل</div>
+        <div class="view-sub" id="viewSub">موسوعة البرمجة والمواقع قطعة قطعة</div>
       </div>
     </div>
-    <span class="version-tag" id="headerBadge">v1.3</span>
+    <span class="version-tag" id="headerBadge">v2.1</span>
   </header>
 
-  <!-- Academy List View -->
   <section id="view-academy" class="view-container active">
-    <input type="text" id="academySearch" class="search-input" placeholder="ابحث عن أي لغة أو مصطلح..." oninput="renderAcademy()" />
+    <input type="text" id="academySearch" class="search-input" placeholder="ابحث عن أي كلمة أو موقع (مثل: github, colab, pip)..." oninput="renderAcademy()" />
     <div class="cat-pills" id="catPills"></div>
     <div id="academyContent" style="display:flex; flex-direction:column; gap:10px;"></div>
   </section>
 
-  <!-- Lesson Reader View (Full Screen Detail) -->
   <section id="view-reader" class="view-container">
     <button class="btn btn-ghost back-btn" onclick="closeReader()">رجوع للأقسام</button>
     <div class="reader-box" id="readerBody"></div>
+  </section>
+
+  <!-- Package Manager View -->
+  <section id="view-packages" class="view-container">
+    <input type="text" id="pkgSearch" class="search-input" placeholder="ابحث عن مكتبة (requests, discord, three)..." oninput="renderPackages()" />
+    <div id="pkgList" style="display:flex; flex-direction:column; gap:10px;"></div>
   </section>
 
   <!-- IDE -->
@@ -314,9 +283,45 @@ player.color = '#5865f2';</textarea>
 </main>
 
 <script>
-  const ACADEMY_DATA = {"sections": [{"id": "basics", "title": "الأساسيات من الصفر", "lessons": [{"title": "يعني إيه الكمبيوتر مش بيفهم غير أصفار وواحدات؟", "summary": "من الكهرباء (مفتوح ومقفول) لحد ما الكود بتاعك يشتغل على الشاشة.", "tags": ["أساسيات", "مهم جداً"], "blocks": [{"h": "الحقيقة ببساطة", "p": "بص يا صاحبي، عشان تفهم البرمجة صح لازم تعرف الجهاز اللي في إيدك ده عبارة عن إيه من جوه. المعالج (CPU) مش عقل بشري ولا بيفهم كلمة 'اطبع' أو 'Print'. ده عبارة عن مليارات المفاتيح الكهربائية الصغيرة جداً (اسمها ترانزستورات)."}, {"h": "ليه 0 و 1 بالتحديد؟", "p": "المفتاح الكهربائي ملوش غير حالتين اتنين بس: يا إما مقفول ومفيش كهرباء (ودا بنسميه 0)، يا إما مفتوح وفيه كهرباء (ودا بنسميه 1). النظام ده اسمه النظام الثنائي (Binary). كل صورة، وكل أغنية، وكل رسالة بتبعتها على ديسكورد، بتتحول في الآخر لسلسلة طويلة من الأصفار والواحدات دي."}, {"h": "طب إيه لازمة لغات البرمجة؟", "p": "تخيل إنك مضطر تكتب لعبة كاملة بـ 01001010 01101101.. هتتجنن في أول دقيقة! عشان كده البشر اخترعوا لغات البرمجة (زي بايثون وكوتلن و C++) عشان تكتب أوامر شبه الإنجليزي نفهمها إحنا بسهولة، وبعدها نستخدم برنامج 'مترجم' يحول كلامنا ده للأصفار والواحدات اللي الجهاز بيفهمها."}]}, {"title": "الفرق بين Compiled و Interpreted (المُترجم والمُفسر)", "summary": "إزاي الكود بيتحول لبرنامج؟ وليه لغة أسرع من لغة تانية؟", "tags": ["مفاهيم أساسية", "أداء"], "blocks": [{"h": "1. اللغات المُترجمة (Compiled) — زي C++ و Java و Kotlin", "p": "تخيل إن عندك كتاب كامل بالألماني (الكود بتاعك) وعايز تبيعه لواحد مبيفهمش غير عربي (الجهاز). في اللغات المُترجمة، بتجيب مترجم (اسمه Compiler) يترجم الكتاب كله مرة واحدة ويطبعلك نسخة جديدة بالعربي (ملف EXE أو APK). لما تيجي تشغل البرنامج، الجهاز بيقرأ النسخة الجاهزة فوراً من غير أي تأخير! عشان كده الألعاب الثقيلة بتتعمل باللغات دي."}, {"h": "2. اللغات المُفسَّرة (Interpreted) — زي Python و JavaScript و Lua", "p": "في الحالة دي، مفيش نسخة مطبوعة مسبقاً. المترجم (اسمه Interpreter) قاعد جنبك، كل ما تفتح البرنامج، يقرأ سطر واحد من الكود، يترجمه للجهاز، ينفذه، وبعدين يروح للي بعده. الميزة إنك تقدر تعدل وتشغل فوراً من غير ما تستنى وقت 'البناء'، بس العيب إن وجود الوسيط وقت التشغيل بيخليها أبطأ شوية."}]}, {"title": "الـ 5 أدوات اللي موجودة في كل لغات البرمجة", "summary": "شرح تفصيلي لـ Variables و if/else و Loops و Functions و Arrays.", "tags": ["أساسيات", "كود"], "blocks": [{"h": "1. المتغيرات (Variables)", "p": "تخيل صندوق فاضي في ذاكرة الجهاز، بتلزق عليه ورقة باسم معين (مثلاً score) وتحط جواه قيمة (مثلاً 0). كل ما اللاعب يكسب نقطة، بتفتح الصندوق وتزود الرقم. المتغير ممكن يشيل رقم، أو نص (String)، أو صح وغلط (Boolean)."}, {"h": "2. الشروط (if / else)", "p": "دي اللي بتخلي البرنامج 'ياخد قرار'. معناها الحرفي: لو (if) الشرط ده حصل، اعمل كذا.. غير كده (else)، اعمل كذا تاني. مثال: لو دم اللاعب أقل من أو يساوي 0، اطبع 'Game Over'، غير كده كمل اللعب."}, {"h": "3. الحلقات التكرارية (Loops)", "p": "بدل ما تكتب سطر الطباعة 100 مرة بإيدك، بتستخدم حلقة زي for أو while وتقول للجهاز: كررلي الأمر ده 100 مرة. دي اللي بتخلي اللعبة ترسم الشاشة 60 مرة في كل ثانية من غير ما تقف."}, {"h": "4. الدوال (Functions)", "p": "لو عندك 10 سطور كود بتستخدمهم في أكتر من مكان (مثلاً كود حساب الضربة في لعبة)، بتجمعهم في 'مجموعة' واحدة وتسميها attack(). بعد كده أي وقت تحتاج تحسب ضربة، تكتب attack() بس، وده بينظم كودك جداً."}, {"h": "5. القوائم والمصفوفات (Arrays / Lists)", "p": "بدل ما تعمل متغير player1 و player2 و player3، بتعمل قائمة واحدة اسمها players وتحطهم كلهم فيها بالترتيب. تقدر تضيف فيها أو تمسح منها أو تدور جواها بسهولة."}]}]}, {"id": "languages", "title": "لغات البرمجة", "lessons": [{"title": "Python (بايثون) — البداية الأسهل والأقوى", "summary": "لغة سهلة القراءة ومشهورة جداً في بوتات ديسكورد والذكاء الاصطناعي وتحليل البيانات.", "tags": ["Python", "مبتدئين"], "blocks": [{"h": "إيه هي بايثون؟", "p": "لغة برمجة عالية المستوى (قريبة من لغة البشر جداً)، بتعتمد على المسافات عشان تنظم الكود بدل الأقواس المعقدة. لغة مُفسَّرة (Interpreted)."}, {"h": "بتُستخدم في إيه؟", "p": "بوتات ديسكورد (زي مكتبة discord.py)، الذكاء الاصطناعي وتدريب النماذج، تحليل البيانات (يعني إنك تجيب ملف فيه آلاف الأرقام والمعلومات وتطلع منه إحصائيات ورسوم بيانية)، والأتمتة (سكربتات تخلصلك شغل ممل تلقائياً)."}, {"h": "مثال كود حقيقي", "p": "name = 'Ali'\nscore = 100\nif score >= 50:\n    print('مبروك يا ' + name + ' كسبت!')"}, {"h": "مميزاتها وعيوبها", "p": "ميزتها: أسرع لغة تتعلمها وتبني بيها مشاريع حقيقية في وقت قصير. عيبها: أبطأ في الأداء من C++ لأنها مُفسَّرة، فمش بنستخدمها في محركات الألعاب 3D الثقيلة."}]}, {"title": "Kotlin (كوتلن) — لغة تطبيقات أندرويد الحديثة", "summary": "اللغة الرسمية والمفضلة من جوجل لبناء تطبيقات أندرويد.", "tags": ["Kotlin", "Android"], "blocks": [{"h": "إيه هي كوتلن؟", "p": "لغة حديثة وقوية ومُترجمة (Compiled)، بتشتغل فوق بيئة Java. جوجل أعلنت إنها اللغة الأساسية لتطوير أندرويد لأنها أقصر وأنظف وأقل في الأخطاء من Java القديمة."}, {"h": "ليه بنحتاجها في أندرويد؟", "p": "لأنها بتتعامل مع نظام أندرويد مباشرة (Native): الشاشة، الإشعارات، الكاميرا، الـ WebView، الصلاحيات، والملفات. أي تطبيق أندرويد احترافي بتلاقيه غالباً مكتوب بيها."}, {"h": "مثال كود حقيقي", "p": "val appName = \"Peak's Engine\"\nprintln(\"أهلاً بيك في $appName\")"}]}, {"title": "Java (جافا) — العملاق القديم اللي لسه شغال", "summary": "لغة تطبيقات أندرويد القديمة، وماينكرافت Java Edition، والسيرفرات الضخمة.", "tags": ["Java", "Backend"], "blocks": [{"h": "إيه هي جافا؟", "p": "واحدة من أشهر لغات التاريخ. شعارها 'اكتبها مرة، وشغلها في أي مكان'. الكود بتاعها بيتحول لـ Bytecode يشتغل جوه آلة افتراضية اسمها JVM موجودة على ويندوز ولينكس وأندرويد."}, {"h": "بتُستخدم في إيه؟", "p": "الأنظمة البنكية الضخمة، سيرفرات الشركات الكبيرة، تعديلات (Mods) ماينكرافت، وتطبيقات أندرويد القديمة."}]}, {"title": "HTML — الهيكل العظمي لأي صفحة ويب", "summary": "مش لغة برمجة حقيقية، دي لغة ترميز بترتب شكل المحتوى.", "tags": ["HTML", "Web"], "blocks": [{"h": "يعني إيه HTML أصلاً؟", "p": "اختصار HyperText Markup Language. وهي اللي بتحدد إيه اللي يظهر في الصفحة: فين العنوان، فين الصورة، فين الزرار، فين مربع البحث. من غيرها مفيش موقع ويب في الدنيا."}, {"h": "ملاحظة مهمة", "p": "HTML مش بتعرف تاخد قرارات ولا تحسب أرقام (مفيهاش if ولا حلقات تكرار). هي بس 'الهيكل'. عشان تديها ألوان بتضيف CSS، وعشان تخليها تتحرك وتتفاعل بتضيف JavaScript."}, {"h": "مثال كود حقيقي", "p": "<h1>أهلاً بيك في موقعي</h1>\n<button>اضغط هنا</button>"}]}, {"title": "CSS — الشكل والألوان والتصميم", "summary": "اللغة اللي بتخلي مواقع الويب والتطبيقات شكلها نضيف ومريح للعين.", "tags": ["CSS", "Design"], "blocks": [{"h": "بتعمل إيه بالظبط؟", "p": "بعد ما تكتب الزرار بـ HTML، بيكون شكله رمادي وممل. هنا بتيجي CSS (Cascading Style Sheets) عشان تقول: خلي خلفية الزرار زرقاء، الخط أبيض، الحواف دائرية، والوضع الليلي داكن وهادئ."}]}, {"title": "JavaScript (JS) — مخ وحركة الويب", "summary": "اللغة الوحيدة اللي بتشتغل جوه كل المتصفحات عشان تخلي الصفحات تتفاعل.", "tags": ["JavaScript", "Web"], "blocks": [{"h": "إيه هي JavaScript؟", "p": "لغة برمجة كاملة ومُفسَّرة (Interpreted)، ملهاش علاقة بلغة Java خالص غير تشابه الاسم. لما تضغط على زرار 'تشغيل' أو تبحث في مربع البحث، كود JS هو اللي بيشتغل في اللحظة دي ويغيرلك الصفحة من غير ما تعمل Refresh."}, {"h": "بتُستخدم في إيه تاني؟", "p": "مش بس الويب! تقدر تعمل بيها ألعاب 2D بـ Canvas، صوتيات بـ Web Audio، وحتى سيرفرات وبوتات ديسكورد (باستخدام Node.js)."}]}, {"title": "Lua (لوا) — لغة السكربتات الخفيفة والألعاب", "summary": "اللغة الأساسية اللي بتتحكم بيها في ألعاب Roblox.", "tags": ["Lua", "Games"], "blocks": [{"h": "إيه هي Lua؟", "p": "لغة برمجة خفيفة جداً وسريعة وسهلة التعلم. مصممة مخصوص عشان 'تتركب' جوه محركات ألعاب ضخمة مبنية بلغات تقيلة زي C++."}, {"h": "مثال Roblox", "p": "محرك Roblox نفسه مبني بـ C++ عشان الجرافيك والفيزياء، لكن إنت كمطور بتكتب قوانين لعبتك بلغة Lua (زي: لو اللاعب لمس اللافا يموت)."}, {"h": "مثال كود حقيقي", "p": "local health = 100\nhealth = health - 20\nprint('دمك الباقي: ' .. health)"}]}, {"title": "C++ — الوحش الأسرع في عالم البرمجة", "summary": "لغة الألعاب الثقيلة والمحركات وأنظمة التشغيل.", "tags": ["C++", "أداء عالي"], "blocks": [{"h": "ليه C++ صعبة بس محدش بيستغنى عنها؟", "p": "لأنها قريبة جداً من العتاد (Hardware) والذاكرة (RAM). بتديك تحكم كامل في كل بايت، وبتترجم مباشرة للغة الآلة (Compiled). ده بيخليها أسرع لغة تقريباً، وعشان كده Unreal Engine وأنظمة التشغيل وألعاب الباتل رويال الضخمة مبنية بيها."}]}, {"title": "Swift — لغة آيفون و iOS", "summary": "اللغة الرسمية من شركة Apple.", "tags": ["Swift", "iOS"], "blocks": [{"h": "إمتى بتتعلمها؟", "p": "لو هدفك تبني تطبيقات لآيفون أو آيباد أو ماك مباشرة (Native). هي سريعة جداً وحديثة، بس عيبها الأساسي إنك غالباً بتحتاج جهاز Mac عشان تبني بيها تطبيقات iOS."}]}]}, {"id": "apps", "title": "التطبيقات والبناء", "lessons": [{"title": "الفرق بين Native و Cross-Platform و WebView", "summary": "إزاي تختار الطريقة الصح لبناء تطبيقك؟", "tags": ["Android", "iOS", "Hybrid"], "blocks": [{"h": "1. Native (أصلي)", "p": "يعني بتبني التطبيق بلغة النظام نفسه: Kotlin أو Java لأندرويد، و Swift لآيفون. الأداء بيكون 100%، بس عيبها إنك هتكتب التطبيق مرتين لو عايزه على الجهازين."}, {"h": "2. Cross-Platform / هجين (زي Flutter و React Native)", "p": "إطارات عمل (Frameworks) بتكتب فيها الكود مرة واحدة، وهي بتحوّله لتطبيق يشتغل على أندرويد وآيفون مع بعض."}, {"h": "3. WebView (التطبيق الهجين الخفيف)", "p": "ده بالظبط اللي بنعمله في مشاريعنا السريعة: غلاف Kotlin بسيط على أندرويد، وجواه شاشة متصفح مخفية (WebView) بتشغل ملفات HTML و CSS و JS. ممتاز للتطبيقات التعليمية والأدوات والشات الخفيف لأنك تقدر تعدل الواجهة وتبنيها بسهولة جداً."}]}, {"title": "يعني إيه APK و Gradle و XML؟", "summary": "المصطلحات اللي بتظهرلك وأنت بتبني أي تطبيق أندرويد.", "tags": ["Android", "Build"], "blocks": [{"h": "ملف APK", "p": "ده الملف النهائي اللي بتنزله وتثبته على موبايل أندرويد (زي ملف .exe على الكمبيوتر). جواه كل الكود المترجم والصور والأصوات مضغوطة."}, {"h": "أداة Gradle", "p": "ده 'المدير' اللي بياخد كودك (Kotlin و XML و HTML)، وينزل المكتبات اللي التطبيق محتاجها، ويجمع كل ده ويحوله لملف APK جاهز."}, {"h": "ملفات XML", "p": "لغة ترميز شبه HTML، كانت بتُستخدم في أندرويد لترتيب أماكن الأزرار والنصوص في الشاشة، أو كتابة ملف الإعدادات الأساسي AndroidManifest.xml اللي بيقول لأندرويد اسم تطبيقك وصلاحياته."}, {"h": "التوقيع الرقمي (Keystore)", "p": "عشان أندرويد يتأكد إن التحديث الجديد جاي من نفس المطور الأصلي مش هكر، لازم كل ملف APK ياخد بصمة إلكترونية (Signature). لو البصمة اتغيرت، الموبايل هيرفض يثبت التحديث فوق النسخة القديمة."}]}]}, {"id": "data", "title": "البيانات والقواعد", "lessons": [{"title": "الفرق بين JSON و SQL و SQLite (من الصفر)", "summary": "إزاي البرامج والبوتات بتحفظ المعلومات وتبحث فيها بسرعة؟", "tags": ["JSON", "SQL", "SQLite"], "blocks": [{"h": "1. يعني إيه JSON؟", "p": "ملف نصي عادي خالص بيكتب البيانات على شكل 'مفتاح : قيمة' (مثلاً: {\"name\": \"Ahmed\", \"level\": 5}). سهل جداً تقراه بعينك وممتاز لإعدادات البرامج أو نقل البيانات بين التطبيق والسيرفر."}, {"h": "2. يعني إيه تحليل البيانات؟", "p": "ببساطة: لو عندك ملف فيه بيانات 5000 شخص في سيرفر ديسكورد (مين أكتر واحد بيتكلم، إمتى الناس بتدخل)، تكتب سكربت صغير (غالباً ببايثون) يقرأ البيانات دي ويطلعلك ملخص مفيد."}, {"h": "3. يعني إيه SQL؟", "p": "لغة مخصوصة للتعامل مع قواعد البيانات الكبيرة المنظمة (جداول وصفوف وأعمدة زي الإكسل بس أذكى بكتير). بدل ما البرنامج يفتح ملف نصي ويقرأ 10 آلاف سطر عشان يلاقي اسم واحد، SQL بتقول للقاعدة: 'هاتيلي الصف اللي فيه ID فلان' فتجيبه في جزء من الثانية."}, {"h": "4. يعني إيه SQLite؟", "p": "أشهر وأخف محرك قواعد بيانات SQL في العالم! الميزة الخرافية فيه إنه مش محتاج سيرفر لوحده — قاعدة البيانات كلها بتتحفظ في ملف واحد صغير (.db) جوه مشروعك أو موبايلك. مثالي جداً لبوتات ديسكورد وتطبيقات الموبايل."}]}]}, {"id": "tools", "title": "المواقع والأدوات", "lessons": [{"title": "GitHub و GitHub Actions (المصنع السحابي)", "summary": "ليه المبرمجين كلهم بيستخدموا GitHub وإزاي بنبني منه APK من غير كمبيوتر؟", "tags": ["GitHub", "مجاني"], "blocks": [{"h": "GitHub بيعمل إيه؟", "p": "موقع بيحفظ كود مشروعك على الإنترنت (جوه مجلد اسمه Repo). كل مرة تعدل حاجة وتعمل Commit، بيسجل نسخة بتاريخها عشان لو بوظت حاجة ترجع للنسخة السليمة بضغطة زرار."}, {"h": "GitHub Actions", "p": "خدمة مجانية جوه GitHub بتديك كمبيوتر سحابي يشتغل تلقائياً كل ما ترفع كود. إحنا بنديله أوامر يبني مشروع الأندرويد ويطلع لنا ملف الـ APK جاهز للتحميل."}]}, {"title": "الاستضافة: Wispbyte و Firebase", "summary": "إزاي تخلي بوتك أو شاتك شغال 24 ساعة؟", "tags": ["Hosting", "Firebase"], "blocks": [{"h": "الاستضافة (Hosting)", "p": "سيرفر شغال 24 ساعة في شركة تانية عشان بوت ديسكورد بتاعك ما يقفش لما تقفل موبايلك. مواقع زي Wispbyte بتديك باقة مجانية برام محدود، وباقات مدفوعة لو مشروعك كبر."}, {"h": "Firebase من جوجل", "p": "بيديك قاعدة بيانات لحظية ومصادقة وتسجيل دخول جاهزة. أي رسالة بتتبعت تتخزن وتوصل للباقي في نفس الثانية، ومجاني لحد استهلاك كبير جداً في خطة Spark."}]}]}]};
+  const ACADEMY_DATA = {"sections": [{"id": "libraries", "title": "المكتبات (Libraries)", "lessons": [{"title": "يعني إيه مكتبة برمجية؟ وليه بتوفر عليك شهور شغل؟", "summary": "من الصفر: الفرق بين الكود العادي والمكتبة، وإزاي تنزلها وتستخدمها.", "tags": ["مكتبات", "أساسيات", "مهم جداً"], "blocks": [{"h": "1. الفكرة ببساطة", "p": "تخيل إنك عايز تبني عربية. هل هتصنع الكاوتش والموتور والزجاج من الرمل والحديد بنفسك؟ لأ طبعاً! بتشتري قطع جاهزة وتركّبها. في البرمجة، القطع الجاهزة دي اسمها 'مكتبات' (Libraries أو Packages). مبرمجين تانيين تعبوا وكتبوا آلاف السطور عشان يحلوا مشكلة معينة (زي الاتصال بديسكورد أو رسم صورة)، وإنت بتنزلها وتستخدمها في سطرين بس!"}, {"h": "2. إزاي المكتبة بتتخزن وبتنزل؟", "p": "لكل لغة برمجة مخزن مركزي على الإنترنت فيه ملايين المكتبات المجانية:\n• في Python: المخزن اسمه PyPI، وبننزل منه بأمر pip install اسم_المكتبة (جوه Pydroid 3 من قائمة Pip في الجنب!).\n• في JavaScript: المخزن اسمه npm، وبننزل منه بأمر npm install اسم_المكتبة (أو بنربطها برابط CDN مباشر في HTML)."}, {"h": "3. أشهر مكتبات Python اللي هتحتاجها", "p": "• requests: عشان تبعت طلبات لمواقع و APIs وتجيب بيانات.\n• discord.py: عشان تبني بوت ديسكورد كامل بالأوامر والأزرار.\n• Pillow (PIL): عشان تفتح وتعدل وترسم على الصور بالكود.\n• sqlite3: جاية جاهزة مع بايثون عشان تعمل قاعدة بيانات SQLite في ملف واحد."}, {"h": "4. أشهر مكتبات JavaScript", "p": "• Three.js: عشان ترسم جرافيك وألعاب 3D جوه المتصفح.\n• Chart.js: عشان تعمل رسوم بيانية وإحصائيات احترافية.\n• Howler.js: عشان تشغل وتتحكم في الأصوات والموسيقى بسهولة في الألعاب."}]}]}, {"id": "sites_tour", "title": "جولة المواقع قطعة قطعة", "lessons": [{"title": "جولة كاملة جوه GitHub (كل زر ومكانه فين بالظبط)", "summary": "من لحظة فتح الموقع وتسجيل الدخول لحد ما تبني تطبيق APK وتنزله.", "tags": ["GitHub", "دليل الواجهة"], "blocks": [{"h": "أول ما تفتح github.com", "p": "فوق على اليمين (أو في المنيو على الموبايل) هتلاقي زرين:\n• Sign in (لو عندك حساب بالفعل).\n• Sign up (لو هتعمل حساب جديد بالإيميل واليوزرنيم)."}, {"h": "بعد ما تسجل دخول (الصفحة الرئيسية Dashboard)", "p": "• فوق على اليمين: علامة الزائد (+) عشان تنشئ مشروع جديد، وجنبها صورة بروفايلك (منها بتدخل على Settings أو Your repositories).\n• على الشمال (في القائمة الجانبية): هتلاقي قائمة مشاريعك (Top Repositories) وفوقها زر أخضر كبير اسمه New."}, {"h": "إزاي تنشئ مستودع جديد (New Repository)", "p": "لما تضغط New:\n1. خانة Repository name: اكتب اسم المشروع (من غير مسافات).\n2. اختيار Public (أي حد يشوفه ومجاني بالكامل مع Actions) أو Private (إنت بس اللي تشوفه).\n3. انزل لتحت واضغط الزر الأخضر Create repository."}, {"h": "الشريط العلوي جوه أي مشروع (الـ 6 تبويبات الأساسية)", "p": "• Code: ده المكان اللي فيه كل مجلداتك وملفاتك. فوق على اليمين فيه زر Add file (عشان ترفع ملف أو تنشئ ملف جديد من المتصفح).\n• Issues: مفكرة تكتب فيها الأخطاء أو الأفكار.\n• Pull requests: لو حد عدّل على كودك وبعتهولك عشان توافق عليه.\n• Actions: أهم تبويب! هنا بتشوف المصنع السحابي وهو بيبني مشروعك. علامة صفراء = شغال بيبني، خضراء = نجح، حمراء = فيه خطأ. لما تضغط على عملية ناجحة وتنزل لآخر الصفحة، هتلاقي مربع اسمه Artifacts فيه ملف الـ APK للتحميل!\n• Settings: إعدادات المشروع. جواها في القائمة الجانبية انزل لـ Secrets and variables ← Actions عشان تضيف المفاتيح السرية (New repository secret)."}]}, {"title": "جولة كاملة جوه Google Colab (كل زر ومكانه فين)", "summary": "من أول ما تفتح colab.research.google.com لحد ما تشغل كارت GPU وتربط Drive.", "tags": ["Google Colab", "دليل الواجهة"], "blocks": [{"h": "أول ما تفتح الموقع", "p": "بتظهرلك نافذة فيها قائمة بمشاريعك الأخيرة، وتحت على اليمين زر أزرق اسمه New notebook (دفتر جديد). اضغط عليه عشان تفتح بيئة البرمجة."}, {"h": "شريط القوائم اللي فوق", "p": "• File: لحفظ نسخة أو تحميل الملف (.ipynb أو .py) أو رفع ملف من جهازك.\n• Runtime: أهم قائمة! ادخل منها على Change runtime type واختر T4 GPU لو هتدرب نموذج ذكاء اصطناعي أو تشغل كود تقيل.\n• فوق على اليمين: زر Connect (بيضغط عليه عشان يحجزلك سيرفر مجاني من جوجل) ولما يتصل بيظهرلك شريط يوضح استهلاك الـ RAM والقرص (Disk)."}, {"h": "أزرار الخلايا جوه الصفحة", "p": "• + Code: بيضيف مربع كود بايثون جديد (جنبه زر Play دائري على الشمال لتشغيل الكود ده بس).\n• + Text: بيضيف مربع نص تكتب فيه ملاحظاتك أو عناوين.\n• لو عايز تثبت مكتبة: اكتب في خلية الكود !pip install requests واضغط Play."}, {"h": "الشريط الجانبي الأيسر (أيقونات عمودية)", "p": "• أيقونة المجلد (Files): بتوريك الملفات الموجودة مؤقتاً على السيرفر. فوقها هتلاقي أيقونة Google Drive (عشان تربط مساحة جوجل درايف بتاعتك وتحفظ فيها ملفاتك من غير ما تتمسح لما السيرفر يقفل).\n• أيقونة المفتاح (Secrets): مكان آمن تحط فيه مفاتيح الـ API بتاعتك."}]}]}, {"id": "syntax_python", "title": "قواعد Python", "lessons": [{"title": "بنية كود Python — كل كلمة معناها إيه؟", "summary": "شرح def و import و requests و try/except و with open و class و async.", "tags": ["Python", "قواعد"], "blocks": [{"h": "1. المسافات البادئة (Indentation)", "p": "في بايثون مفيش أقواس معقوفة {} لتجميع الكود. بدل كده بتعتمد على 4 مسافات (Tab) في بداية السطر."}, {"h": "2. import و requests", "p": "import بتجيب مكتبة جاهزة. requests بتتصل بالإنترنت وتجيب بيانات (res = requests.get(url))."}, {"h": "3. def و return و f-string", "p": "def لتعريف دالة، return لإرجاع الناتج، و f'مرحبا {name}' لدمج النص مع المتغيرات."}, {"h": "4. with open و try/except", "p": "with open لفتح وقراءة/كتابة الملفات بأمان مع encoding='utf-8' للعربي. و try/except لمنع انهيار البرنامج لو حصل خطأ."}]}]}, {"id": "syntax_lua", "title": "قواعد Lua", "lessons": [{"title": "بنية كود Lua — كل كلمة معناها إيه؟", "summary": "شرح local و function..end و then و elseif و الجداول {} و .. و ~=.", "tags": ["Lua", "Roblox"], "blocks": [{"h": "local و function..end", "p": "local بتخلي المتغير محلي جوه السكربت ده بس. كل دالة أو شرط بيتقفل بكلمة end."}, {"h": "علامة الدمج (..) ولا يساوي (~=)", "p": "بنجمع النصوص بنقطتين .. بدل +، ولا يساوي بتتكتب ~= مش !=. والعد في الجداول {} بيبدأ من 1."}]}]}, {"id": "syntax_js", "title": "قواعد JavaScript", "lessons": [{"title": "بنية كود JavaScript — كل كلمة معناها إيه؟", "summary": "شرح const/let و => و fetch و document.getElementById و addEventListener.", "tags": ["JavaScript", "Web"], "blocks": [{"h": "const و let و =>", "p": "const ثابت، let متغير، و => هي طريقة مختصرة لكتابة الدوال."}, {"h": "التعامل مع الصفحة (DOM)", "p": "document.getElementById('id') عشان تمسك عنصر في الصفحة، و addEventListener('click', ...) عشان تنفذ كود لما المستخدم يضغط عليه."}]}]}]};
+  const PACKAGES = [
+    { name: "requests", lang: "Python", desc: "للاتصال بمواقع الإنترنت و الـ APIs وجلب البيانات بسهولة.", cmd: "pip install requests" },
+    { name: "discord.py", lang: "Python", desc: "المكتبة الأساسية لبناء بوتات ديسكورد (الأوامر، الأزرار، السيرفرات).", cmd: "pip install discord.py" },
+    { name: "Pillow", lang: "Python", desc: "لإنشاء الصور وتعديلها والرسم عليها برمجياً.", cmd: "pip install Pillow" },
+    { name: "numpy", lang: "Python", desc: "للعمليات الرياضية السريعة وتحليل البيانات والمصفوفات.", cmd: "pip install numpy" },
+    { name: "three", lang: "JavaScript", desc: "لرسم جرافيك وألعاب 3D مباشرة جوه المتصفح.", cmd: "npm install three" },
+    { name: "chart.js", lang: "JavaScript", desc: "لإنشاء رسوم بيانية وإحصائيات تفاعلية نظيفة.", cmd: "npm install chart.js" },
+    { name: "howler", lang: "JavaScript", desc: "لإدارة الأصوات والموسيقى والمؤثرات الصوتية في الألعاب.", cmd: "npm install howler" }
+  ];
+
   const academySections = ACADEMY_DATA.sections || [];
   let activeSectionId = "all";
+
+  function renderPackages() {
+    const q = (document.getElementById("pkgSearch").value || "").trim().toLowerCase();
+    const out = document.getElementById("pkgList");
+    let html = "";
+    PACKAGES.forEach(p => {
+      if (q && !(p.name + " " + p.lang + " " + p.desc).toLowerCase().includes(q)) return;
+      html += `<div class="lesson-card" style="cursor:default;">
+        <div><span class="pill">${p.lang}</span></div>
+        <h2>${p.name}</h2>
+        <p>${p.desc}</p>
+        <div class="cmd-box">
+          <span>${p.cmd}</span>
+          <button class="btn btn-ghost" style="padding:4px 10px; font-size:12px;" onclick="copyCmd('${p.cmd}', this)">نسخ</button>
+        </div>
+      </div>`;
+    });
+    out.innerHTML = html || `<div class="reader-box"><p>لا توجد مكتبة بهذا الاسم.</p></div>`;
+  }
+
+  function copyCmd(text, btn) {
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = "تم النسخ";
+      setTimeout(() => btn.textContent = "نسخ", 1400);
+    }).catch(() => {});
+  }
 
   function renderCatPills() {
     const box = document.getElementById("catPills");
@@ -327,43 +332,33 @@ player.color = '#5865f2';</textarea>
     box.innerHTML = html;
   }
 
-  function setSection(id) {
-    activeSectionId = id;
-    renderCatPills();
-    renderAcademy();
-  }
+  function setSection(id) { activeSectionId = id; renderCatPills(); renderAcademy(); }
 
   function renderAcademy() {
     const q = (document.getElementById("academySearch").value || "").trim().toLowerCase();
     const out = document.getElementById("academyContent");
     let html = "";
-
     academySections.forEach((sec, sIdx) => {
       if (activeSectionId !== "all" && sec.id !== activeSectionId) return;
       sec.lessons.forEach((lesson, lIdx) => {
         const textBlob = (sec.title + " " + lesson.title + " " + (lesson.summary || "") + " " + lesson.blocks.map(b => b.h + " " + b.p).join(" ")).toLowerCase();
         if (q && !textBlob.includes(q)) return;
-
-        html += `<div class="lesson-card" onclick="openLesson(${sIdx}, ${lIdx})">`;
-        html += `<div><span class="pill">${sec.title}</span>` + (lesson.tags || []).map(t => `<span class="pill">${t}</span>`).join("") + `</div>`;
-        html += `<h2>${lesson.title}</h2>`;
-        html += `<p>${lesson.summary || ''}</p>`;
-        html += `<div class="card-footer"><span>اضغط لفتح الشرح الكامل</span><span>&larr;</span></div>`;
-        html += `</div>`;
+        html += `<div class="lesson-card" onclick="openLesson(${sIdx}, ${lIdx})">
+          <div><span class="pill">${sec.title}</span>` + (lesson.tags || []).map(t => `<span class="pill">${t}</span>`).join("") + `</div>
+          <h2>${lesson.title}</h2>
+          <p>${lesson.summary || ''}</p>
+          <div class="card-footer"><span>اضغط لفتح الشرح الكامل</span><span>&larr;</span></div>
+        </div>`;
       });
     });
-
     out.innerHTML = html || `<div class="reader-box"><p>مفيش نتائج مطابقة للبحث.</p></div>`;
   }
 
   function openLesson(sIdx, lIdx) {
-    const sec = academySections[sIdx];
-    const lesson = sec.lessons[lIdx];
+    const sec = academySections[sIdx], lesson = sec.lessons[lIdx];
     let html = `<div><span class="pill">${sec.title}</span>` + (lesson.tags || []).map(t => `<span class="pill">${t}</span>`).join("") + `</div>`;
     html += `<h1>${lesson.title}</h1>`;
-    lesson.blocks.forEach(b => {
-      html += `<h3>${b.h}</h3><p>${b.p}</p>`;
-    });
+    lesson.blocks.forEach(b => { html += `<h3>${b.h}</h3><p>${b.p}</p>`; });
     document.getElementById("readerBody").innerHTML = html;
     document.getElementById("view-academy").classList.remove("active");
     document.getElementById("view-reader").classList.add("active");
@@ -376,7 +371,7 @@ player.color = '#5865f2';</textarea>
     document.getElementById("view-reader").classList.remove("active");
     document.getElementById("view-academy").classList.add("active");
     document.getElementById("viewTitle").textContent = "الأكاديمية التعليمية";
-    document.getElementById("viewSub").textContent = "تعلم البرمجة من الصفر بالتفصيل";
+    document.getElementById("viewSub").textContent = "موسوعة البرمجة والمواقع قطعة قطعة";
   }
 
   function toggleSidebar() {
@@ -393,6 +388,7 @@ player.color = '#5865f2';</textarea>
     document.getElementById('viewSub').textContent = sub;
     if (window.innerWidth <= 768) toggleSidebar();
     if (id === 'canvas') runCanvas();
+    if (id === 'packages') renderPackages();
   }
 
   const ideTemplates = {
@@ -413,39 +409,20 @@ player.color = '#5865f2';</textarea>
     el.selectionStart = el.selectionEnd = start + sym.length;
     el.focus();
   }
-  function clearConsole() {
-    document.getElementById('consoleOut').innerHTML = '';
-    document.getElementById('consoleStatus').textContent = 'جاهز';
-  }
+  function clearConsole() { document.getElementById('consoleOut').innerHTML = ''; document.getElementById('consoleStatus').textContent = 'جاهز'; }
   function runIde() {
-    const lang = document.getElementById('ideLang').value;
-    const out = document.getElementById('consoleOut');
-    const status = document.getElementById('consoleStatus');
+    const lang = document.getElementById('ideLang').value, out = document.getElementById('consoleOut'), status = document.getElementById('consoleStatus');
     out.innerHTML = '';
-    if (lang !== 'js') {
-      status.textContent = 'قالب جاهز';
-      status.style.color = '#9aa3b2';
-      out.innerHTML = `<span class="ok">اللغة (${lang.toUpperCase()}) جاهزة في المحرر للربط السحابي القادم.</span>`;
-      return;
-    }
+    if (lang !== 'js') { status.textContent = 'قالب جاهز'; out.innerHTML = `<span style="color:#6fe393;">اللغة (${lang.toUpperCase()}) جاهزة للربط السحابي.</span>`; return; }
     const logs = [];
     const customConsole = { log: (...args) => logs.push(args.map(a => typeof a === 'object' ? JSON.stringify(a) : String(a)).join(' ')) };
-    try {
-      new Function('console', document.getElementById('ideEditor').value)(customConsole);
-      status.textContent = 'تم التنفيذ';
-      status.style.color = '#3ba55c';
-      out.innerHTML = logs.length ? logs.join('\n') : '<span class="ok">(لا توجد مخرجات)</span>';
-    } catch (e) {
-      status.textContent = 'خطأ';
-      status.style.color = '#ed4245';
-      out.innerHTML = `<span class="err">Error: ${e.message}</span>`;
-    }
+    try { new Function('console', document.getElementById('ideEditor').value)(customConsole); status.textContent = 'تم التنفيذ'; out.innerHTML = logs.join('\n'); }
+    catch (e) { status.textContent = 'خطأ'; out.innerHTML = `<span style="color:#ff7b7d;">Error: ${e.message}</span>`; }
   }
 
   function runCanvas() {
     const canvas = document.getElementById('canvasLab'), ctx = canvas.getContext('2d');
-    try { new Function('canvas', 'ctx', document.getElementById('canvasCode').value)(canvas, ctx); }
-    catch (e) { ctx.fillStyle = '#090b10'; ctx.fillRect(0,0,canvas.width,canvas.height); ctx.fillStyle = '#ed4245'; ctx.font = '13px monospace'; ctx.fillText('Error: ' + e.message, 12, 30); }
+    try { new Function('canvas', 'ctx', document.getElementById('canvasCode').value)(canvas, ctx); } catch (e) {}
   }
   runCanvas();
 
