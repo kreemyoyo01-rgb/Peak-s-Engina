@@ -22,7 +22,6 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
     body { background: var(--bg); color: var(--text); height: 100dvh; display: flex; flex-direction: row; overflow: hidden; }
 
-    /* Sidebar */
     .sidebar {
       width: 280px; background: var(--panel); border-inline-end: 1px solid var(--border);
       display: flex; flex-direction: column; flex-shrink: 0; z-index: 50;
@@ -57,7 +56,6 @@
     .sidebar-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 40; }
     .sidebar-overlay.open { display: block; }
 
-    /* Main Area */
     .main-area { flex: 1; display: flex; flex-direction: column; min-width: 0; background: var(--bg); }
     .top-header {
       padding: 12px 16px; background: var(--panel); border-bottom: 1px solid var(--border);
@@ -91,7 +89,6 @@
     .view-container { flex: 1; overflow-y: auto; display: none; flex-direction: column; padding: 14px; gap: 12px; }
     .view-container.active { display: flex; }
 
-    /* Academy Section Tabs */
     .academy-bar { display: flex; flex-direction: column; gap: 8px; }
     .cat-pills { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
     .cat-pills::-webkit-scrollbar { display: none; }
@@ -113,7 +110,6 @@
       background: var(--panel-2); border: 1px solid var(--border); color: var(--muted); margin-left: 4px; margin-bottom: 6px;
     }
 
-    /* IDE */
     .ide-layout { display: flex; flex-direction: column; height: 100%; gap: 10px; }
     .ide-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .symbol-bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
@@ -144,7 +140,6 @@
     .console-out .err { color: #ff7b7d; }
     .console-out .ok { color: #6fe393; }
 
-    /* Labs */
     .lab-split { display: flex; flex-direction: column; height: 100%; gap: 10px; }
     .preview-pane {
       background: #090b10; border: 1px solid var(--border); border-radius: 10px;
@@ -174,7 +169,7 @@
 <aside class="sidebar" id="sidebar">
   <div class="sidebar-header">
     <div class="brand"><span class="dot"></span>Peak's Engine</div>
-    <span class="version-tag">v1.2</span>
+    <span class="version-tag">v1.2.1</span>
   </div>
 
   <div class="side-section-label">الأكاديمية</div>
@@ -215,10 +210,9 @@
         <div class="view-sub" id="viewSub">شرح من الصفر بأسلوب Peak</div>
       </div>
     </div>
-    <span class="version-tag" id="headerBadge">Peak v1.2</span>
+    <span class="version-tag" id="headerBadge">Peak v1.2.1</span>
   </header>
 
-  <!-- 1. Academy (Loaded from academy.json) -->
   <section id="view-academy" class="view-container active">
     <div class="academy-bar">
       <input type="text" id="academySearch" class="search-input" placeholder="ابحث في الدروس أو المصطلحات..." oninput="renderAcademy()" />
@@ -227,7 +221,6 @@
     <div id="academyContent" style="display:flex; flex-direction:column; gap:10px;"></div>
   </section>
 
-  <!-- 2. IDE -->
   <section id="view-ide" class="view-container">
     <div class="ide-layout">
       <div class="ide-toolbar">
@@ -271,7 +264,6 @@ for (let i = 1; i <= 3; i++) {
     </div>
   </section>
 
-  <!-- 3. Canvas Lab -->
   <section id="view-canvas" class="view-container">
     <div class="lab-split">
       <div class="preview-pane"><canvas id="canvasLab" width="420" height="240"></canvas></div>
@@ -290,7 +282,6 @@ ctx.fillText("Peak's Engine", 210, 126);</textarea>
     </div>
   </section>
 
-  <!-- 4. Game Lab -->
   <section id="view-game" class="view-container">
     <div class="lab-split">
       <div class="preview-pane">
@@ -312,7 +303,6 @@ player.color = '#5865f2';</textarea>
     </div>
   </section>
 
-  <!-- 5. Music Lab -->
   <section id="view-music" class="view-container">
     <div class="lab-split">
       <div class="preview-pane"><canvas id="musicCanvas" width="420" height="200"></canvas></div>
@@ -327,20 +317,9 @@ player.color = '#5865f2';</textarea>
 </main>
 
 <script>
-  let academySections = [];
+  const ACADEMY_DATA = {"sections": [{"id": "apps", "title": "التطبيقات", "lessons": [{"title": "يعني إيه تطبيق أندرويد vs iOS vs هجين؟", "tags": ["أساسيات", "موبايل"], "blocks": [{"h": "الزتونة من الآخر", "p": "اسمع مني، كل نظام تشغيل في الدنيا عامل زي دولة بقوانينها ولغتها. لو عايز تبني تطبيق لأندرويد بس، بتستخدم Kotlin أو Java (وده اسمه Native). لو لآيفون بس، بتستخدم Swift."}, {"h": "طب لو عايز الاتنين مع بعض؟", "p": "هنا بيظهر الحل الهجين (Cross-Platform) زي Flutter أو React Native، أو الحركة الذكية اللي عاملينها هنا في Peak's Engine: غلاف Kotlin خفيف وجواه WebView بيشغل HTML/CSS/JS. بتكتب الواجهة مرة واحدة وتشتغل بسلاسة، من غير ما تعيد الشغل مرتين."}, {"h": "إمتى لغة واحدة وإمتى أكتر؟", "p": "لو تطبيقك بسيط أو أداة تعليمية أو شات خفيف، لغة واحدة أو غلاف WebView يخلصلك الدنيا ويوفر وقتك. لكن لو التطبيق تقيل ومحتاج كاميرا متقدمة أو معالجة فيديو أو جرافيك 3D ضخم، هنا لازم تقسم الشغل: الواجهة بلغة سريعة، والعمليات التقيلة بلغة قريبة من العتاد زي C++."}]}, {"title": "ملف الـ APK بيتبني إزاي فعلياً؟", "tags": ["Android", "Gradle", "Build"], "blocks": [{"h": "إيه اللي بيحصل وقت البناء؟", "p": "الكود اللي بتكتبه (Kotlin و XML و HTML) الموبايل ما بيفهموش وهو كده. لازم أداة اسمها Gradle تجمّع كل ده، وتحوّل الكود لملفات يفهمها نظام أندرويد، وتضغطهم في ملف واحد اسمه APK."}, {"h": "إيه لازمة التوقيع (Keystore)؟", "p": "أندرويد بيرفض يثبت أي تحديث فوق تطبيق قديم لو التوقيع اختلف — فاكره تطبيق تاني جاي يسرق بياناته! عشان كده ثبتنا ملف DEBUG_KEYSTORE_B64 في GitHub Secrets، عشان كل نسخة جديدة تطلع بنفس البصمة وتتثبت فوق القديمة عادي."}]}]}, {"id": "tools", "title": "المواقع والأدوات", "lessons": [{"title": "GitHub و GitHub Actions (المصنع السحابي)", "tags": ["GitHub", "مجاني"], "blocks": [{"h": "ليه الكل بيستخدم GitHub؟", "p": "تخيل GitHub كأنه دولاب سحابي ذكي لكودك. مش بس بيحفظ الملفات، ده بيسجل كل تعديل عملته (Commit) وتقدر ترجع له في أي وقت لو بوظت حاجة. ده غير إنه مجاني للمستودعات العامة والخاصة الأساسية."}, {"h": "إيه هو GitHub Actions اللي بنبني بيه؟", "p": "ده حرفياً كمبيوتر سحابي قوي بيفتحهولك GitHub ببلاش في كل مرة ترفع كود! إحنا مديينه أوامر في ملف build.yml إنه ينزل Java و Gradle، يجمع مشروع Peak's Engine، يوقّعه بالـ Keystore الثابت، ويطلعلك الـ APK جاهز من غير ما تحتاج لابتوب أصلاً."}]}, {"title": "الاستضافة والـ Backend (Wispbyte و Firebase)", "tags": ["Hosting", "Database"], "blocks": [{"h": "ليه ما تشغلش البوت أو الشات من موبايلك طول الوقت؟", "p": "لأن موبايلك لما يقفل الشاشة أو النت يفصل، البوت بيموت! هنا بتيجي الاستضافة (Hosting): سيرفر شغال 24 ساعة في مكان تاني. موقع زي Wispbyte بيديك خطة مجانية تشغل بيها بوتات ديسكورد خفيفة برام محدود، أما المدفوع فبيديك رام ومعالج أكبر عشان البوت ما يقعش."}, {"h": "إمتى تستخدم Firebase؟", "p": "زي ما عملنا في GhostChat، Firebase بيديك قاعدة بيانات لحظية (Realtime Database) واستضافة ومصادقة ببلاش لحد استهلاك معين (خطة Spark). بتبعت رسالة، تتخزن في Firebase، وتوصل لصاحبك في نفس الثانية من غير ما تكتب سيرفر كامل من الصفر."}]}, {"title": "Google Colab و Pydroid 3 (البرمجة من الموبايل)", "tags": ["Mobile", "AI"], "blocks": [{"h": "إزاي تشتغل من موبايل من غير ما تتخنق؟", "p": "Pydroid 3 ممتاز إنك تكتب بايثون وتجرب سكربتات وبوتات مباشرة على موبايلك، لكن إمكانياته محدودة في الحاجات التقيلة زي تدريب الذكاء الاصطناعي أو بناء APK."}, {"h": "دور Google Colab", "p": "Colab بيديك كارت شاشة (GPU) سحابي على سيرفرات جوجل تقدر تجرب عليه نماذج AI أو تشغل كود تقيل. النسخة المجانية بتفصل بعد وقت معين وليها حدود للـ GPU، والمدفوعة (Pro) بتفتحلك كروت أقوى ووقت أطول."}]}]}, {"id": "games", "title": "الألعاب والمحركات", "lessons": [{"title": "الفرق بين محرك اللعبة ولغة السكربت", "tags": ["Game Dev", "Engines"], "blocks": [{"h": "الموضوع أبسط مما تتخيل", "p": "الألعاب الكبيرة بتتقسم جزئين: المحرك (Engine) اللي بيرسم الجرافيك ويحسب التصادمات والفيزياء والظلال، والسكربت (Script) اللي بيقول: لو اللاعب ضغط مسافة ينط، ولو لمس العدو ينقص دمه."}, {"h": "مثال Roblox و Lua", "p": "محرك Roblox نفسه مبني بلغة C++ عشان يقدر يرسم ملايين المثلثات بسرعة خرافية، لكن إنت كمطور بتكتب قوانين لعبتك بلغة Lua لأنها خفيفة، سهلة، وما بتحتاجش تعيد بناء المحرك كله كل ما تغير سطر."}]}, {"title": "معركة الـ 60 FPS والـ 16 ملي ثانية", "tags": ["Performance", "FPS"], "blocks": [{"h": "ليه أي تأخير صغير بيبوظ اللعب؟", "p": "عشان تشوف حركة ناعمة بسرعة 60 فريم في الثانية، جهازك عنده 16 ملي ثانية فقط (أقل من رمشة عين!) عشان يقرأ لمسة إيدك، يحسب مكان الرصاصة، يحدّث الفيزياء، ويرسم الصورة الجديدة على الشاشة."}, {"h": "إيه اللي هيحصل فعلياً لو الكود بطيء؟", "p": "لو الكود خد 25 ملي ثانية بدل 16، الفريمات هتنزل لـ 40، وتحس بتقطيع (Lag) يخسرك الفايت. عشان كده بنقارن سرعة اللغات صح مش بنحفظ وخلاص."}]}]}, {"id": "web", "title": "الويب و Canvas والصوت", "lessons": [{"title": "الثلاثي المقدس للويب (HTML + CSS + JS)", "tags": ["Web", "Frontend"], "blocks": [{"h": "تخيلهم كجسم إنسان", "p": "HTML هو الهيكل العظمي (الأزرار، العناوين، المربعات). CSS هي اللبس والألوان والشكل المريح للعين. أما JavaScript فهي المخ والأعصاب اللي بتخلي الزرار لما تضغط عليه يعمل حركة أو يجيب بيانات من الإنترنت."}]}, {"title": "الرسم البرمجي (Canvas) والموسيقى (Web Audio)", "tags": ["Canvas", "Audio"], "blocks": [{"h": "ليه ترسم بالكود؟", "p": "Canvas عبارة عن لوحة بيضاء فاضية بتديك تحكم كامل في كل بكسل (إحداثيات X و Y). ده اللي بيخليك تعمل أفاتارات وبانرات متحركة، وألعاب 2D كاملة من غير برامج تصميم."}, {"h": "إزاي الكمبيوتر بيعمل صوت بالكود؟", "p": "الصوت أصلاً عبارة عن موجات وترددات بتتقاس بالهرتز (Hz). لما بنستخدم Web Audio API في JavaScript، بنقول للجهاز يولّد موجة بتردد معين (مثلاً 440Hz)، فنسمع نغمة حقيقية، ونقدر نشغلها أو نغير موجتها (sine, square) لحظياً."}]}]}, {"id": "languages", "title": "اللغات والمقارنات", "lessons": [{"title": "القواعد المشتركة بين كل لغات البرمجة", "tags": ["أساسيات عامة"], "blocks": [{"h": "لو فهمت دول، هتتعلم أي لغة في أيام", "p": "مهما اتغير شكل الكود بين Python و C++ و JS و Lua، كلهم في الآخر نفس 5 أدوات: المتغيرات (Variables) عشان تخزن قيمة، الشروط (if/else) عشان تاخد قرار، الحلقات (Loops) عشان تكرر شغل، الدوال (Functions) عشان تجمع كود وتعيد استخدامه، والقوائم (Arrays/Lists) عشان ترتب مجموعة حاجات."}]}, {"title": "ليه Python أبطأ من C++؟ (المقارنة الكاملة)", "tags": ["Python", "C++", "مقارنة"], "blocks": [{"h": "السبب الحقيقي تحت الغطاء", "p": "المعالج (CPU) ما بيفهمش غير أصفار وواحدات. C++ لغة مُترجمة مسبقاً (Compiled): بتتحول مرة واحدة للغة الآلة قبل ما البرنامج يفتح، فالمعالج بينفذها فوراً من غير وسيط. أما Python فلغة مُفسَّرة (Interpreted): في برنامج وسيط بيقرأها سطر بسطر ويفسرها وقت التشغيل."}, {"h": "طب ليه الناس بتحب Python؟", "p": "لأنها سريعة جداً في الكتابة! حاجة بتاخد 100 سطر في C++ ممكن تتكتب في 10 سطور Python. فلو بتعمل بوت ديسكورد أو سكربت تحليل بيانات، فرق السرعة مش هتلاحظه، وبتكسب وقتك. لكن لو بتعمل محرك لعبة 60 FPS؟ هنا C++ هي الملك."}]}, {"title": "قاعدة بيانات: JSON vs SQL (إمتى تستخدم إيه؟)", "tags": ["Data", "SQL", "JSON"], "blocks": [{"h": "الفرق العملي", "p": "ملف JSON عامل زي كشكول صغير، سهل القراءة وممتاز للإعدادات أو نقل بيانات بسيطة. أما SQL (زي SQLite) فده مخزن منظم بجداول وفهارس؛ لو عندك 10,000 مستخدم في بوت ديسكورد وبحثت عن واحد منهم، SQL هيجيبهولك في لحظة من غير ما يقرأ الملف كله من الأول."}]}]}, {"id": "glossary", "title": "قاموس المصطلحات", "lessons": [{"title": "أهم مصطلحات البرمجة والويب والـ Git", "tags": ["قاموس", "مرجع"], "blocks": [{"h": "API (واجهة برمجة التطبيقات)", "p": "الجرسون اللي بين تطبيقك وبين السيرفر أو الذكاء الاصطناعي. إنت تطلب البيانات، والـ API يروح يجيبها ويرجعلك بيها."}, {"h": "Token / API Key (المفتاح السري)", "p": "الباسوورد بتاع البوت أو حسابك في خدمة معينة. إياك تبعته لحد أو تحطه في كود عام على GitHub."}, {"h": "Repo / Repository (المستودع)", "p": "مجلد المشروع الأساسي على GitHub اللي فيه كل ملفات الكود."}, {"h": "Branch & Commit (الفرع والحفظ)", "p": "الـ Branch نسخة من المشروع تشتغل عليها براحتك (غالباً main)، والـ Commit عبارة عن نقطة حفظ (Save Point) بتسجل بيها كل تعديل عملته."}, {"h": "SDK (حزمة تطوير البرمجيات)", "p": "شنطة العدة الرسمية عشان تبني تطبيقات لنظام معين (زي Android SDK اللي بيبني APK)."}, {"h": "Compile / Build (الترجمة والبناء)", "p": "عملية تحويل الكود اللي كتبته لبرنامج نهائي يقدر الجهاز يشغله."}, {"h": "Debug (تصحيح الأخطاء)", "p": "إنك تدوّر على الغلطة (Bug) في الكود وتصلحها."}]}]}]};
+  const academySections = ACADEMY_DATA.sections || [];
   let activeSectionId = "all";
-
-  async function loadAcademy() {
-    try {
-      const res = await fetch("academy.json");
-      const data = await res.json();
-      academySections = data.sections || [];
-      renderCatPills();
-      renderAcademy();
-    } catch (e) {
-      document.getElementById("academyContent").innerHTML = `<div class="card"><p>تعذر تحميل ملف academy.json</p></div>`;
-    }
-  }
 
   function renderCatPills() {
     const box = document.getElementById("catPills");
@@ -397,7 +376,6 @@ player.color = '#5865f2';</textarea>
     if (id === 'canvas') runCanvas();
   }
 
-  /* IDE */
   const ideTemplates = {
     js: `// محرر Peak's Engine\nconst name = "THE PEAK";\nfor (let i = 1; i <= 3; i++) {\n  console.log("Hello #" + i + " - " + name);\n}`,
     python: `# Python (قالب جاهز للتشغيل السحابي)\nname = "THE PEAK"\nfor i in range(1, 4):\n    print(f"Hello #{i} - {name}")`,
@@ -445,7 +423,6 @@ player.color = '#5865f2';</textarea>
     }
   }
 
-  /* Canvas Lab */
   function runCanvas() {
     const canvas = document.getElementById('canvasLab'), ctx = canvas.getContext('2d');
     try { new Function('canvas', 'ctx', document.getElementById('canvasCode').value)(canvas, ctx); }
@@ -453,7 +430,6 @@ player.color = '#5865f2';</textarea>
   }
   runCanvas();
 
-  /* Game Lab */
   const gCanvas = document.getElementById('gameCanvas'), gCtx = gCanvas.getContext('2d');
   const keys = { left: false, right: false };
   const player = { x: 190, y: 150, w: 28, h: 28, vy: 0, speed: 5, gravity: 0.6, jumpForce: -11, color: '#5865f2', grounded: false };
@@ -473,7 +449,6 @@ player.color = '#5865f2';</textarea>
   }
   gameLoop();
 
-  /* Music Lab */
   let audioCtx = null, musicTimer = null;
   const mCanvas = document.getElementById('musicCanvas'), mCtx = mCanvas.getContext('2d');
   function drawWave(freq) {
@@ -507,7 +482,8 @@ player.color = '#5865f2';</textarea>
     musicTimer = setInterval(playNote, 420);
   }
 
-  loadAcademy();
+  renderCatPills();
+  renderAcademy();
 </script>
 </body>
 </html>
