@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Peak's Engine</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --card: #131823;
+      --accent: #00e5ff;
+      --accent2: #7c4dff;
+      --text: #eef2ff;
+      --muted: #94a3b8;
+      --border: #232c3d;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+    
+    header {
+      padding: 12px 16px;
+      background: #0f131c;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 { font-size: 18px; color: var(--accent); letter-spacing: 0.5px; }
+    header span { font-size: 11px; color: var(--muted); background: #1a2233; padding: 3px 8px; border-radius: 12px; }
+
+    main { flex: 1; overflow-y: auto; display: flex; flex-direction: column; }
+    .tab-pane { display: none; flex-direction: column; height: 100%; padding: 12px; gap: 12px; }
+    .tab-pane.active { display: flex; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      line-height: 1.65;
+    }
+    .card h2 { font-size: 16px; color: var(--accent); margin-bottom: 6px; }
+    .card h3 { font-size: 14px; color: #c4b5fd; margin: 8px 0 4px; }
+    .card p { font-size: 13.5px; color: #dbeafe; margin-bottom: 6px; }
+    .badge { display: inline-block; font-size: 11px; padding: 2px 7px; border-radius: 6px; background: #1e293b; color: var(--accent); margin-left: 4px; }
+
+    .lab-container { display: flex; flex-direction: column; height: 100%; gap: 8px; }
+    .preview-box {
+      background: #05070a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      position: relative;
+      height: 44%;
+      min-height: 200px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    canvas { width: 100%; height: 100%; display: block; }
+    .editor-box { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+    textarea {
+      flex: 1;
+      width: 100%;
+      background: #0d111a;
+      color: #a5f3fc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      font-family: monospace;
+      font-size: 13px;
+      direction: ltr;
+      text-align: left;
+      resize: none;
+      outline: none;
+    }
+    .btn-row { display: flex; gap: 8px; }
+    button {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn-run { background: var(--accent); color: #05070a; }
+    .btn-stop { background: #ef4444; color: #fff; }
+    .btn-ctrl { background: #1e293b; color: #fff; padding: 8px 14px; font-size: 14px; }
+
+    .game-controls {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      right: 8px;
+      display: flex;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+    .game-controls button { pointer-events: auto; flex: none; opacity: 0.78; }
+
+    nav {
+      display: flex;
+      background: #0f131c;
+      border-top: 1px solid var(--border);
+      padding: 6px 4px;
+    }
+    nav button {
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      padding: 6px 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+    nav button.active { color: var(--accent); }
+    nav .icon { font-size: 16px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>⚡ Peak's Engine</h1>
+  <span>v1.0.0</span>
+</header>
+
+<main>
+  <section id="tab-academy" class="tab-pane active">
+    <div class="card">
+      <h2>📚 الأكاديمية الشاملة (من الصفر)</h2>
+      <p>أهلاً بك في <b>Peak's Engine</b>! هنا نتعلم كل شيء من البداية بدون أي مصطلحات مبهمة أو علامات استفهام.</p>
+      <div>
+        <span class="badge">التطبيقات</span>
+        <span class="badge">الألعاب</span>
+        <span class="badge">الويب</span>
+        <span class="badge">Canvas</span>
+        <span class="badge">الموسيقى</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🔥 لماذا Python أبطأ من C++؟ (شرح حقيقي)</h2>
+      <p>المعالج (عقل الجهاز) يفهم لغة واحدة فقط: الأصفار والواحدات.</p>
+      <h3>في لغة C++ (مُترجمة مسبقاً - Compiled):</h3>
+      <p>الكود يتحول <b>مرة واحدة</b> للغة الآلة قبل تشغيل البرنامج، فالمعالج ينفذ الأوامر فوراً بدون وسيط.</p>
+      <h3>في لغة Python (مُفسَّرة - Interpreted):</h3>
+      <p>الكود يتفسر <b>سطر بسطر</b> وقت التشغيل، فكل خطوة تأخذ وقتاً إضافياً.</p>
+      <h3>ماذا يحدث فعلياً في لعبة ثقيلة (60 FPS)؟</h3>
+      <p>كل صورة عندها <b>16 ملي ثانية فقط</b> لتتجهز. مع C++ تخلص بسرعة وتعمل اللعبة بسلاسة، أما لو كانت اللعبة كاملة بـ Python فالتأخير المتراكم يسبب تقطيع (Lag) وهبوط في الفريمات!</p>
+    </div>
+
+    <div class="card">
+      <h2>🎮 ماذا عن لغة Lua؟</h2>
+      <p>خفيفة جداً وسريعة، وتُستخدم داخل محركات الألعاب (مثل Roblox) لبرمجة القواعد والحركة بسهولة بينما المحرك نفسه مبني بلغة C++ للأداء العالي.</p>
+    </div>
+  </section>
+
+  <section id="tab-canvas" class="tab-pane">
+    <div class="lab-container">
+      <div class="preview-box">
+        <canvas id="canvasLab" width="400" height="240"></canvas>
+      </div>
+      <div class="editor-box">
+        <textarea id="canvasCode">// ارسم على اللوحة (ctx متاح مباشرة)
+ctx.fillStyle = '#05070a';
+ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+ctx.strokeStyle = '#00e5ff';
+ctx.lineWidth = 3;
+ctx.beginPath();
+ctx.arc(200, 120, 65, 0, Math.PI * 2);
+ctx.stroke();
+
+ctx.fillStyle = '#7c4dff';
+ctx.font = 'bold 20px sans-serif';
+ctx.textAlign = 'center';
+ctx.fillText("Peak's Engine", 200, 126);</textarea>
+        <div class="btn-row">
+          <button class="btn-run" onclick="runCanvas()">▶ تشغيل الرسم</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-game" class="tab-pane">
+    <div class="lab-container">
+      <div class="preview-box">
+        <canvas id="gameCanvas" width="400" height="220"></canvas>
+        <div class="game-controls">
+          <div>
+            <button class="btn-ctrl" ontouchstart="keys.left=true" ontouchend="keys.left=false" onmousedown="keys.left=true" onmouseup="keys.left=false">◀</button>
+            <button class="btn-ctrl" ontouchstart="keys.right=true" ontouchend="keys.right=false" onmousedown="keys.right=true" onmouseup="keys.right=false">▶</button>
+          </div>
+          <button class="btn-ctrl" onclick="jump()">قفز ▲</button>
+        </div>
+      </div>
+      <div class="editor-box">
+        <textarea id="gameCode">// عدّل إعدادات اللاعب وشغّل اللعبة
+player.speed = 5;
+player.gravity = 0.6;
+player.jumpForce = -11;
+player.color = '#00e5ff';</textarea>
+        <div class="btn-row">
+          <button class="btn-run" onclick="applyGameConfig()">▶ تطبيق الإعدادات</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-music" class="tab-pane">
+    <div class="lab-container">
+      <div class="preview-box">
+        <canvas id="musicCanvas" width="400" height="200"></canvas>
+      </div>
+      <div class="editor-box">
+        <textarea id="musicCode">// اكتب ترددات النوتات (Hz) مفصولة بفاصلة
+261.6, 329.6, 392.0, 523.2, 392.0, 329.6</textarea>
+        <div class="btn-row">
+          <button class="btn-run" onclick="playMusic()">▶ عزف اللحن</button>
+          <button class="btn-stop" onclick="stopMusic()">■ إيقاف</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav>
+  <button class="active" onclick="switchTab('academy', this)"><span class="icon">📚</span>الأكاديمية</button>
+  <button onclick="switchTab('canvas', this)"><span class="icon">🎨</span>الرسم</button>
+  <button onclick="switchTab('game', this)"><span class="icon">🎮</span>الألعاب</button>
+  <button onclick="switchTab('music', this)"><span class="icon">🎵</span>الموسيقى</button>
+</nav>
+
+<script>
+  function switchTab(name, btn) {
+    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    btn.classList.add('active');
+    if (name === 'canvas') runCanvas();
+  }
+
+  function runCanvas() {
+    const canvas = document.getElementById('canvasLab');
+    const ctx = canvas.getContext('2d');
+    const code = document.getElementById('canvasCode').value;
+    try {
+      new Function('canvas', 'ctx', code)(canvas, ctx);
+    } catch (e) {
+      ctx.fillStyle = '#05070a';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#ef4444';
+      ctx.font = '14px monospace';
+      ctx.fillText('خطأ: ' + e.message, 10, 30);
+    }
+  }
+  runCanvas();
+
+  const gCanvas = document.getElementById('gameCanvas');
+  const gCtx = gCanvas.getContext('2d');
+  const keys = { left: false, right: false };
+  const player = { x: 180, y: 150, w: 28, h: 28, vx: 0, vy: 0, speed: 5, gravity: 0.6, jumpForce: -11, color: '#00e5ff', grounded: false };
+
+  function jump() {
+    if (player.grounded) { player.vy = player.jumpForce; player.grounded = false; }
+  }
+  function applyGameConfig() {
+    try { new Function('player', document.getElementById('gameCode').value)(player); } catch (e) {}
+  }
+  function gameLoop() {
+    gCtx.fillStyle = '#05070a';
+    gCtx.fillRect(0, 0, gCanvas.width, gCanvas.height);
+
+    if (keys.left) player.x -= player.speed;
+    if (keys.right) player.x += player.speed;
+    player.vy += player.gravity;
+    player.y += player.vy;
+
+    if (player.y + player.h >= gCanvas.height - 20) {
+      player.y = gCanvas.height - 20 - player.h;
+      player.vy = 0;
+      player.grounded = true;
+    }
+    if (player.x < 0) player.x = 0;
+    if (player.x + player.w > gCanvas.width) player.x = gCanvas.width - player.w;
+
+    gCtx.fillStyle = '#1e293b';
+    gCtx.fillRect(0, gCanvas.height - 20, gCanvas.width, 20);
+    gCtx.fillStyle = player.color;
+    gCtx.fillRect(player.x, player.y, player.w, player.h);
+
+    requestAnimationFrame(gameLoop);
+  }
+  gameLoop();
+
+  let audioCtx = null, musicTimer = null;
+  const mCanvas = document.getElementById('musicCanvas');
+  const mCtx = mCanvas.getContext('2d');
+
+  function drawWave(freq) {
+    mCtx.fillStyle = '#05070a';
+    mCtx.fillRect(0, 0, mCanvas.width, mCanvas.height);
+    mCtx.strokeStyle = '#00e5ff';
+    mCtx.lineWidth = 2;
+    mCtx.beginPath();
+    for (let x = 0; x < mCanvas.width; x++) {
+      const y = mCanvas.height / 2 + Math.sin(x * (freq / 3000)) * 55;
+      if (x === 0) mCtx.moveTo(x, y); else mCtx.lineTo(x, y);
+    }
+    mCtx.stroke();
+  }
+  drawWave(300);
+
+  function stopMusic() {
+    if (musicTimer) { clearInterval(musicTimer); musicTimer = null; }
+  }
+  function playMusic() {
+    stopMusic();
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const notes = document.getElementById('musicCode').value.split(',').map(n => parseFloat(n.trim())).filter(n => !isNaN(n) && n > 20);
+    if (!notes.length) return;
+    let i = 0;
+    function playNote() {
+      const freq = notes[i % notes.length];
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.25, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.38);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.4);
+      drawWave(freq);
+      i++;
+    }
+    playNote();
+    musicTimer = setInterval(playNote, 420);
+  }
+</script>
+</body>
+</html>
