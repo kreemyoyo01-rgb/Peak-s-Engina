@@ -6,278 +6,462 @@
   <title>Peak's Engine</title>
   <style>
     :root {
-      --bg: #0b0e14;
-      --card: #131823;
-      --accent: #00e5ff;
-      --accent2: #7c4dff;
-      --text: #eef2ff;
-      --muted: #94a3b8;
-      --border: #232c3d;
+      --bg: #0f1117;
+      --panel: #171a23;
+      --panel-2: #1f2430;
+      --accent: #5865f2;
+      --accent-hover: #4752c4;
+      --green: #3ba55c;
+      --text: #f2f3f5;
+      --muted: #9aa3b2;
+      --danger: #ed4245;
+      --border: #2a3040;
+      --code-bg: #11131a;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
-    
-    header {
-      padding: 12px 16px;
-      background: #0f131c;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); height: 100dvh; display: flex; flex-direction: row; overflow: hidden; }
+
+    /* Sidebar */
+    .sidebar {
+      width: 280px; background: var(--panel); border-inline-end: 1px solid var(--border);
+      display: flex; flex-direction: column; flex-shrink: 0; z-index: 50;
+      transition: transform 0.22s ease;
     }
-    header h1 { font-size: 18px; color: var(--accent); letter-spacing: 0.5px; }
-    header span { font-size: 11px; color: var(--muted); background: #1a2233; padding: 3px 8px; border-radius: 12px; }
+    .sidebar-header {
+      padding: 16px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand { font-weight: 700; font-size: 16px; display: flex; align-items: center; gap: 8px; letter-spacing: 0.3px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+    .version-tag { font-size: 11px; color: var(--muted); background: var(--panel-2); border: 1px solid var(--border); padding: 2px 7px; border-radius: 6px; }
 
-    main { flex: 1; overflow-y: auto; display: flex; flex-direction: column; }
-    .tab-pane { display: none; flex-direction: column; height: 100%; padding: 12px; gap: 12px; }
-    .tab-pane.active { display: flex; }
+    .side-section-label {
+      padding: 14px 16px 6px; font-size: 11px; font-weight: 700;
+      color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px;
+    }
+    .nav-list { flex: 1; overflow-y: auto; padding: 4px 10px 12px; display: flex; flex-direction: column; gap: 4px; }
+    .nav-item {
+      padding: 10px 12px; border-radius: 10px; background: transparent;
+      border: 1px solid transparent; cursor: pointer; color: var(--muted);
+      display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600;
+      transition: all 0.15s; width: 100%; text-align: right;
+    }
+    .nav-item svg { width: 18px; height: 18px; flex-shrink: 0; opacity: 0.85; }
+    .nav-item:hover { background: var(--panel-2); color: var(--text); }
+    .nav-item.active {
+      border-color: rgba(88,101,242,0.5); background: rgba(88,101,242,0.14); color: var(--text);
+    }
+    .nav-item.active svg { color: var(--accent); opacity: 1; }
 
+    /* Overlay for mobile sidebar */
+    .sidebar-overlay {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 40;
+    }
+    .sidebar-overlay.open { display: block; }
+
+    /* Main Area */
+    .main-area { flex: 1; display: flex; flex-direction: column; min-width: 0; background: var(--bg); }
+    .top-header {
+      padding: 12px 16px; background: var(--panel); border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .header-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .menu-btn {
+      display: none; background: var(--panel-2); border: 1px solid var(--border);
+      color: var(--text); border-radius: 8px; padding: 7px 10px; cursor: pointer;
+    }
+    .menu-btn svg { width: 18px; height: 18px; display: block; }
+    .view-title { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .view-sub { font-size: 12px; color: var(--muted); }
+
+    /* Buttons & Inputs */
+    .btn {
+      padding: 8px 14px; border: none; border-radius: 8px;
+      background: var(--accent); color: #fff; font-size: 13px; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .btn-green { background: var(--green); }
+    .btn-green:hover { background: #339151; }
+    .btn-ghost { background: var(--panel-2); border: 1px solid var(--border); color: var(--text); }
+    .btn-danger { background: rgba(237,66,69,0.16); border: 1px solid var(--danger); color: #ff8e90; }
+
+    select.select-input {
+      background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 6px 10px; font-size: 13px; outline: none; font-weight: 600;
+    }
+
+    /* Views */
+    .view-container { flex: 1; overflow-y: auto; display: none; flex-direction: column; padding: 14px; gap: 12px; }
+    .view-container.active { display: flex; }
+
+    /* IDE / Standard Code Editor */
+    .ide-layout { display: flex; flex-direction: column; height: 100%; gap: 10px; }
+    .ide-toolbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .symbol-bar {
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .symbol-bar::-webkit-scrollbar { display: none; }
+    .sym-btn {
+      background: var(--panel-2); border: 1px solid var(--border); color: var(--text);
+      padding: 5px 11px; border-radius: 6px; font-family: monospace; font-size: 14px;
+      cursor: pointer; flex-shrink: 0;
+    }
+    .sym-btn:active { background: var(--accent); border-color: var(--accent); }
+
+    textarea.code-editor {
+      flex: 1; width: 100%; min-height: 180px;
+      background: var(--code-bg); color: #e2e8f0; border: 1px solid var(--border);
+      border-radius: 10px; padding: 12px; font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 13.5px; line-height: 1.55; direction: ltr; text-align: left;
+      resize: none; outline: none;
+    }
+    textarea.code-editor:focus { border-color: var(--accent); }
+
+    .console-box {
+      height: 145px; background: var(--panel); border: 1px solid var(--border);
+      border-radius: 10px; display: flex; flex-direction: column; overflow: hidden;
+    }
+    .console-head {
+      padding: 6px 12px; background: var(--panel-2); border-bottom: 1px solid var(--border);
+      font-size: 12px; font-weight: 600; color: var(--muted);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .console-out {
+      flex: 1; padding: 10px 12px; font-family: monospace; font-size: 13px;
+      overflow-y: auto; direction: ltr; text-align: left; white-space: pre-wrap; color: #b9c6ff;
+    }
+    .console-out .err { color: #ff7b7d; }
+    .console-out .ok { color: #6fe393; }
+
+    /* Cards for Academy */
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      line-height: 1.65;
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 12px; padding: 16px; line-height: 1.65;
     }
-    .card h2 { font-size: 16px; color: var(--accent); margin-bottom: 6px; }
-    .card h3 { font-size: 14px; color: #c4b5fd; margin: 8px 0 4px; }
-    .card p { font-size: 13.5px; color: #dbeafe; margin-bottom: 6px; }
-    .badge { display: inline-block; font-size: 11px; padding: 2px 7px; border-radius: 6px; background: #1e293b; color: var(--accent); margin-left: 4px; }
+    .card h2 { font-size: 15.5px; color: var(--text); margin-bottom: 8px; }
+    .card h3 { font-size: 13.5px; color: #9ea8ff; margin: 10px 0 4px; }
+    .card p { font-size: 13.5px; color: #cbd5e1; margin-bottom: 6px; }
+    .pill {
+      display: inline-block; font-size: 11px; padding: 3px 8px; border-radius: 6px;
+      background: var(--panel-2); border: 1px solid var(--border); color: var(--muted); margin-left: 4px;
+    }
 
-    .lab-container { display: flex; flex-direction: column; height: 100%; gap: 8px; }
-    .preview-box {
-      background: #05070a;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      position: relative;
-      height: 44%;
-      min-height: 200px;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    /* Lab Split View */
+    .lab-split { display: flex; flex-direction: column; height: 100%; gap: 10px; }
+    .preview-pane {
+      background: #090b10; border: 1px solid var(--border); border-radius: 10px;
+      height: 44%; min-height: 190px; position: relative; overflow: hidden;
     }
     canvas { width: 100%; height: 100%; display: block; }
-    .editor-box { flex: 1; display: flex; flex-direction: column; gap: 6px; }
-    textarea {
-      flex: 1;
-      width: 100%;
-      background: #0d111a;
-      color: #a5f3fc;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
-      font-family: monospace;
-      font-size: 13px;
-      direction: ltr;
-      text-align: left;
-      resize: none;
-      outline: none;
-    }
-    .btn-row { display: flex; gap: 8px; }
-    button {
-      flex: 1;
-      padding: 10px;
-      border: none;
-      border-radius: 8px;
-      font-weight: bold;
-      font-size: 13px;
-      cursor: pointer;
-    }
-    .btn-run { background: var(--accent); color: #05070a; }
-    .btn-stop { background: #ef4444; color: #fff; }
-    .btn-ctrl { background: #1e293b; color: #fff; padding: 8px 14px; font-size: 14px; }
-
     .game-controls {
-      position: absolute;
-      bottom: 8px;
-      left: 8px;
-      right: 8px;
-      display: flex;
-      justify-content: space-between;
-      pointer-events: none;
+      position: absolute; bottom: 10px; left: 10px; right: 10px;
+      display: flex; justify-content: space-between; pointer-events: none;
     }
-    .game-controls button { pointer-events: auto; flex: none; opacity: 0.78; }
+    .game-controls .btn { pointer-events: auto; background: rgba(31,36,48,0.82); border: 1px solid var(--border); }
 
-    nav {
-      display: flex;
-      background: #0f131c;
-      border-top: 1px solid var(--border);
-      padding: 6px 4px;
+    @media (max-width: 768px) {
+      .sidebar {
+        position: fixed; top: 0; bottom: 0; right: 0; width: 270px;
+        transform: translateX(100%); box-shadow: -12px 0 35px rgba(0,0,0,0.55);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .menu-btn { display: inline-flex; }
     }
-    nav button {
-      background: transparent;
-      color: var(--muted);
-      font-size: 11px;
-      padding: 6px 2px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-    }
-    nav button.active { color: var(--accent); }
-    nav .icon { font-size: 16px; }
   </style>
 </head>
 <body>
 
-<header>
-  <h1>⚡ Peak's Engine</h1>
-  <span>v1.0.0</span>
-</header>
+<div class="sidebar-overlay" id="overlay" onclick="toggleSidebar()"></div>
 
-<main>
-  <section id="tab-academy" class="tab-pane active">
-    <div class="card">
-      <h2>📚 الأكاديمية الشاملة (من الصفر)</h2>
-      <p>أهلاً بك في <b>Peak's Engine</b>! هنا نتعلم كل شيء من البداية بدون أي مصطلحات مبهمة أو علامات استفهام.</p>
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="brand"><span class="dot"></span>Peak's Engine</div>
+    <span class="version-tag">v1.1</span>
+  </div>
+
+  <div class="side-section-label">بيئة التطوير (IDE & Labs)</div>
+  <div class="nav-list">
+    <button class="nav-item active" onclick="openView('ide', 'محرر الأكواد (IDE)', 'اكتب وشغّل الأكواد مباشرة', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      محرر الأكواد
+    </button>
+    <button class="nav-item" onclick="openView('canvas', 'معمل الرسم (Canvas)', 'رسم برمجي وتأثيرات حية', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+      معمل الرسم
+    </button>
+    <button class="nav-item" onclick="openView('game', 'معمل الألعاب (Game Lab)', 'فيزياء اللاعب والتحكم الفوري', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4m-2-2v4m8-2h.01M18 10h.01"/></svg>
+      معمل الألعاب
+    </button>
+    <button class="nav-item" onclick="openView('music', 'معمل الصوت (Music Lab)', 'Web Audio API وترددات حية', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      معمل الصوت
+    </button>
+
+    <div class="side-section-label" style="padding-inline-start:6px;">الأكاديمية</div>
+    <button class="nav-item" onclick="openView('academy', 'الأكاديمية التعليمية', 'شرح من الصفر بدون مصطلحات مبهمة', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      الدروس والمقارنات
+    </button>
+  </div>
+</aside>
+
+<main class="main-area">
+  <header class="top-header">
+    <div class="header-left">
+      <button class="menu-btn" onclick="toggleSidebar()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
       <div>
-        <span class="badge">التطبيقات</span>
-        <span class="badge">الألعاب</span>
-        <span class="badge">الويب</span>
-        <span class="badge">Canvas</span>
-        <span class="badge">الموسيقى</span>
+        <div class="view-title" id="viewTitle">محرر الأكواد (IDE)</div>
+        <div class="view-sub" id="viewSub">اكتب وشغّل الأكواد مباشرة</div>
       </div>
     </div>
+    <span class="version-tag" id="headerBadge">JS Ready</span>
+  </header>
 
-    <div class="card">
-      <h2>🔥 لماذا Python أبطأ من C++؟ (شرح حقيقي)</h2>
-      <p>المعالج (عقل الجهاز) يفهم لغة واحدة فقط: الأصفار والواحدات.</p>
-      <h3>في لغة C++ (مُترجمة مسبقاً - Compiled):</h3>
-      <p>الكود يتحول <b>مرة واحدة</b> للغة الآلة قبل تشغيل البرنامج، فالمعالج ينفذ الأوامر فوراً بدون وسيط.</p>
-      <h3>في لغة Python (مُفسَّرة - Interpreted):</h3>
-      <p>الكود يتفسر <b>سطر بسطر</b> وقت التشغيل، فكل خطوة تأخذ وقتاً إضافياً.</p>
-      <h3>ماذا يحدث فعلياً في لعبة ثقيلة (60 FPS)؟</h3>
-      <p>كل صورة عندها <b>16 ملي ثانية فقط</b> لتتجهز. مع C++ تخلص بسرعة وتعمل اللعبة بسلاسة، أما لو كانت اللعبة كاملة بـ Python فالتأخير المتراكم يسبب تقطيع (Lag) وهبوط في الفريمات!</p>
-    </div>
+  <!-- 1. Standard Code IDE -->
+  <section id="view-ide" class="view-container active">
+    <div class="ide-layout">
+      <div class="ide-toolbar">
+        <select id="ideLang" class="select-input" onchange="changeIdeLang()">
+          <option value="js">JavaScript (تشغيل فوري)</option>
+          <option value="python">Python (قالب جاهز)</option>
+          <option value="cpp">C++ (قالب جاهز)</option>
+          <option value="lua">Lua (قالب جاهز)</option>
+        </select>
+        <div style="display:flex; gap:6px;">
+          <button class="btn btn-ghost" onclick="clearConsole()">مسح</button>
+          <button class="btn btn-green" onclick="runIde()">تشغيل</button>
+        </div>
+      </div>
 
-    <div class="card">
-      <h2>🎮 ماذا عن لغة Lua؟</h2>
-      <p>خفيفة جداً وسريعة، وتُستخدم داخل محركات الألعاب (مثل Roblox) لبرمجة القواعد والحركة بسهولة بينما المحرك نفسه مبني بلغة C++ للأداء العالي.</p>
+      <div class="symbol-bar">
+        <button class="sym-btn" onclick="insertSym('(')">(</button>
+        <button class="sym-btn" onclick="insertSym(')')">)</button>
+        <button class="sym-btn" onclick="insertSym('{')">{</button>
+        <button class="sym-btn" onclick="insertSym('}')">}</button>
+        <button class="sym-btn" onclick="insertSym('[')">[</button>
+        <button class="sym-btn" onclick="insertSym(']')">]</button>
+        <button class="sym-btn" onclick="insertSym('=')">=</button>
+        <button class="sym-btn" onclick="insertSym(';')">;</button>
+        <button class="sym-btn" onclick="insertSym(':')">:</button>
+        <button class="sym-btn" onclick="insertSym('&quot;')">"</button>
+        <button class="sym-btn" onclick="insertSym('\'')">'</button>
+        <button class="sym-btn" onclick="insertSym('  ')">Tab</button>
+      </div>
+
+      <textarea id="ideEditor" class="code-editor" spellcheck="false">// محرر Peak's Engine
+const name = "THE PEAK";
+for (let i = 1; i <= 3; i++) {
+  console.log("Hello from Peak's Engine #" + i + " - " + name);
+}</textarea>
+
+      <div class="console-box">
+        <div class="console-head">
+          <span>Output / Console</span>
+          <span id="consoleStatus" style="color:var(--green);">جاهز</span>
+        </div>
+        <div class="console-out" id="consoleOut">اضغط "تشغيل" لعرض النتيجة هنا...</div>
+      </div>
     </div>
   </section>
 
-  <section id="tab-canvas" class="tab-pane">
-    <div class="lab-container">
-      <div class="preview-box">
-        <canvas id="canvasLab" width="400" height="240"></canvas>
+  <!-- 2. Canvas Lab -->
+  <section id="view-canvas" class="view-container">
+    <div class="lab-split">
+      <div class="preview-pane">
+        <canvas id="canvasLab" width="420" height="240"></canvas>
       </div>
-      <div class="editor-box">
-        <textarea id="canvasCode">// ارسم على اللوحة (ctx متاح مباشرة)
-ctx.fillStyle = '#05070a';
+      <textarea id="canvasCode" class="code-editor" spellcheck="false">ctx.fillStyle = '#090b10';
 ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-ctx.strokeStyle = '#00e5ff';
+ctx.strokeStyle = '#5865f2';
 ctx.lineWidth = 3;
 ctx.beginPath();
-ctx.arc(200, 120, 65, 0, Math.PI * 2);
+ctx.arc(210, 120, 62, 0, Math.PI * 2);
 ctx.stroke();
 
-ctx.fillStyle = '#7c4dff';
-ctx.font = 'bold 20px sans-serif';
+ctx.fillStyle = '#f2f3f5';
+ctx.font = 'bold 18px sans-serif';
 ctx.textAlign = 'center';
-ctx.fillText("Peak's Engine", 200, 126);</textarea>
-        <div class="btn-row">
-          <button class="btn-run" onclick="runCanvas()">▶ تشغيل الرسم</button>
-        </div>
-      </div>
+ctx.fillText("Peak's Engine", 210, 126);</textarea>
+      <button class="btn" onclick="runCanvas()">تحديث الرسم</button>
     </div>
   </section>
 
-  <section id="tab-game" class="tab-pane">
-    <div class="lab-container">
-      <div class="preview-box">
-        <canvas id="gameCanvas" width="400" height="220"></canvas>
+  <!-- 3. Game Lab -->
+  <section id="view-game" class="view-container">
+    <div class="lab-split">
+      <div class="preview-pane">
+        <canvas id="gameCanvas" width="420" height="220"></canvas>
         <div class="game-controls">
-          <div>
-            <button class="btn-ctrl" ontouchstart="keys.left=true" ontouchend="keys.left=false" onmousedown="keys.left=true" onmouseup="keys.left=false">◀</button>
-            <button class="btn-ctrl" ontouchstart="keys.right=true" ontouchend="keys.right=false" onmousedown="keys.right=true" onmouseup="keys.right=false">▶</button>
+          <div style="display:flex; gap:6px;">
+            <button class="btn" ontouchstart="keys.left=true" ontouchend="keys.left=false" onmousedown="keys.left=true" onmouseup="keys.left=false">يسار</button>
+            <button class="btn" ontouchstart="keys.right=true" ontouchend="keys.right=false" onmousedown="keys.right=true" onmouseup="keys.right=false">يمين</button>
           </div>
-          <button class="btn-ctrl" onclick="jump()">قفز ▲</button>
+          <button class="btn" onclick="jump()">قفز</button>
         </div>
       </div>
-      <div class="editor-box">
-        <textarea id="gameCode">// عدّل إعدادات اللاعب وشغّل اللعبة
+      <textarea id="gameCode" class="code-editor" spellcheck="false">// إعدادات فيزياء اللاعب
 player.speed = 5;
 player.gravity = 0.6;
 player.jumpForce = -11;
-player.color = '#00e5ff';</textarea>
-        <div class="btn-row">
-          <button class="btn-run" onclick="applyGameConfig()">▶ تطبيق الإعدادات</button>
-        </div>
+player.color = '#5865f2';</textarea>
+      <button class="btn" onclick="applyGameConfig()">تطبيق الإعدادات</button>
+    </div>
+  </section>
+
+  <!-- 4. Music Lab -->
+  <section id="view-music" class="view-container">
+    <div class="lab-split">
+      <div class="preview-pane">
+        <canvas id="musicCanvas" width="420" height="200"></canvas>
+      </div>
+      <textarea id="musicCode" class="code-editor" spellcheck="false">// ترددات النوتات (Hz)
+261.6, 329.6, 392.0, 523.2, 392.0, 329.6</textarea>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-green" style="flex:1;" onclick="playMusic()">تشغيل</button>
+        <button class="btn btn-danger" style="flex:1;" onclick="stopMusic()">إيقاف</button>
       </div>
     </div>
   </section>
 
-  <section id="tab-music" class="tab-pane">
-    <div class="lab-container">
-      <div class="preview-box">
-        <canvas id="musicCanvas" width="400" height="200"></canvas>
+  <!-- 5. Academy -->
+  <section id="view-academy" class="view-container">
+    <div class="card">
+      <h2>الأكاديمية التعليمية (من الصفر)</h2>
+      <p>هنا نشرح كل مجال برمجي بوضوح تام، بدون افتراض أي معرفة مسبقة بالكود.</p>
+      <div style="margin-top:8px;">
+        <span class="pill">التطبيقات</span>
+        <span class="pill">الألعاب</span>
+        <span class="pill">الويب</span>
+        <span class="pill">Canvas</span>
+        <span class="pill">الموسيقى</span>
       </div>
-      <div class="editor-box">
-        <textarea id="musicCode">// اكتب ترددات النوتات (Hz) مفصولة بفاصلة
-261.6, 329.6, 392.0, 523.2, 392.0, 329.6</textarea>
-        <div class="btn-row">
-          <button class="btn-run" onclick="playMusic()">▶ عزف اللحن</button>
-          <button class="btn-stop" onclick="stopMusic()">■ إيقاف</button>
-        </div>
-      </div>
+    </div>
+    <div class="card">
+      <h2>لماذا Python أبطأ من C++؟</h2>
+      <p>المعالج ينفذ لغة الآلة (أصفار وواحدات) فقط.</p>
+      <h3>C++ (مُترجمة مسبقاً - Compiled)</h3>
+      <p>الكود يتحول مرة واحدة للغة الآلة قبل التشغيل، فيُنفَّذ مباشرة بدون وسيط.</p>
+      <h3>Python (مُفسَّرة - Interpreted)</h3>
+      <p>تُفسَّر سطراً بسطر أثناء التشغيل، فكل عملية تستهلك وقتاً إضافياً. في الألعاب الثقيلة (60 FPS)، كل فريم لديه 16 ملي ثانية فقط، مما يسبب هبوط فريمات عند الاعتماد على Python وحدها.</p>
     </div>
   </section>
 </main>
 
-<nav>
-  <button class="active" onclick="switchTab('academy', this)"><span class="icon">📚</span>الأكاديمية</button>
-  <button onclick="switchTab('canvas', this)"><span class="icon">🎨</span>الرسم</button>
-  <button onclick="switchTab('game', this)"><span class="icon">🎮</span>الألعاب</button>
-  <button onclick="switchTab('music', this)"><span class="icon">🎵</span>الموسيقى</button>
-</nav>
-
 <script>
-  function switchTab(name, btn) {
-    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
-    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
-    document.getElementById('tab-' + name).classList.add('active');
-    btn.classList.add('active');
-    if (name === 'canvas') runCanvas();
+  function toggleSidebar() {
+    document.getElementById('sidebar').classList.toggle('open');
+    document.getElementById('overlay').classList.toggle('open');
   }
 
+  function openView(id, title, sub, btn) {
+    document.querySelectorAll('.view-container').forEach(v => v.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.getElementById('view-' + id).classList.add('active');
+    btn.classList.add('active');
+    document.getElementById('viewTitle').textContent = title;
+    document.getElementById('viewSub').textContent = sub;
+    if (window.innerWidth <= 768) toggleSidebar();
+    if (id === 'canvas') runCanvas();
+  }
+
+  /* Standard IDE */
+  const ideTemplates = {
+    js: `// محرر Peak's Engine\nconst name = "THE PEAK";\nfor (let i = 1; i <= 3; i++) {\n  console.log("Hello #" + i + " - " + name);\n}`,
+    python: `# Python (قالب جاهز للتشغيل السحابي)\nname = "THE PEAK"\nfor i in range(1, 4):\n    print(f"Hello #{i} - {name}")`,
+    cpp: `// C++ (قالب جاهز للتشغيل السحابي)\n#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << "Hello from C++" << endl;\n    return 0;\n}`,
+    lua: `-- Lua (قالب جاهز للتشغيل السحابي)\nlocal name = "THE PEAK"\nfor i = 1, 3 do\n    print("Hello #" .. i .. " - " .. name)\nend`
+  };
+
+  function changeIdeLang() {
+    const lang = document.getElementById('ideLang').value;
+    document.getElementById('ideEditor').value = ideTemplates[lang] || '';
+    document.getElementById('headerBadge').textContent = lang === 'js' ? 'JS Ready' : lang.toUpperCase();
+  }
+
+  function insertSym(sym) {
+    const el = document.getElementById('ideEditor');
+    const start = el.selectionStart;
+    const end = el.selectionEnd;
+    el.value = el.value.substring(0, start) + sym + el.value.substring(end);
+    el.selectionStart = el.selectionEnd = start + sym.length;
+    el.focus();
+  }
+
+  function clearConsole() {
+    document.getElementById('consoleOut').innerHTML = '';
+    document.getElementById('consoleStatus').textContent = 'جاهز';
+  }
+
+  function runIde() {
+    const lang = document.getElementById('ideLang').value;
+    const out = document.getElementById('consoleOut');
+    const status = document.getElementById('consoleStatus');
+    out.innerHTML = '';
+
+    if (lang !== 'js') {
+      status.textContent = 'بانتظار الربط السحابي';
+      status.style.color = '#9aa3b2';
+      out.innerHTML = `<span class="ok">اللغة (${lang.toUpperCase()}) جاهزة في المحرر.\nسيتم ربطها بمحرك التشغيل السحابي في التحديث القادم.</span>`;
+      return;
+    }
+
+    const code = document.getElementById('ideEditor').value;
+    const logs = [];
+    const customConsole = {
+      log: (...args) => logs.push(args.map(a => typeof a === 'object' ? JSON.stringify(a) : String(a)).join(' '))
+    };
+    try {
+      new Function('console', code)(customConsole);
+      status.textContent = 'تم التنفيذ';
+      status.style.color = '#3ba55c';
+      out.innerHTML = logs.length ? logs.join('\n') : '<span class="ok">(لا توجد مخرجات)</span>';
+    } catch (e) {
+      status.textContent = 'خطأ';
+      status.style.color = '#ed4245';
+      out.innerHTML = `<span class="err">Error: ${e.message}</span>`;
+    }
+  }
+
+  /* Canvas Lab */
   function runCanvas() {
     const canvas = document.getElementById('canvasLab');
     const ctx = canvas.getContext('2d');
-    const code = document.getElementById('canvasCode').value;
     try {
-      new Function('canvas', 'ctx', code)(canvas, ctx);
+      new Function('canvas', 'ctx', document.getElementById('canvasCode').value)(canvas, ctx);
     } catch (e) {
-      ctx.fillStyle = '#05070a';
+      ctx.fillStyle = '#090b10';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = '#ef4444';
-      ctx.font = '14px monospace';
-      ctx.fillText('خطأ: ' + e.message, 10, 30);
+      ctx.fillStyle = '#ed4245';
+      ctx.font = '13px monospace';
+      ctx.fillText('Error: ' + e.message, 12, 30);
     }
   }
   runCanvas();
 
+  /* Game Lab */
   const gCanvas = document.getElementById('gameCanvas');
   const gCtx = gCanvas.getContext('2d');
   const keys = { left: false, right: false };
-  const player = { x: 180, y: 150, w: 28, h: 28, vx: 0, vy: 0, speed: 5, gravity: 0.6, jumpForce: -11, color: '#00e5ff', grounded: false };
+  const player = { x: 190, y: 150, w: 28, h: 28, vy: 0, speed: 5, gravity: 0.6, jumpForce: -11, color: '#5865f2', grounded: false };
 
-  function jump() {
-    if (player.grounded) { player.vy = player.jumpForce; player.grounded = false; }
-  }
-  function applyGameConfig() {
-    try { new Function('player', document.getElementById('gameCode').value)(player); } catch (e) {}
-  }
+  function jump() { if (player.grounded) { player.vy = player.jumpForce; player.grounded = false; } }
+  function applyGameConfig() { try { new Function('player', document.getElementById('gameCode').value)(player); } catch (e) {} }
   function gameLoop() {
-    gCtx.fillStyle = '#05070a';
+    gCtx.fillStyle = '#090b10';
     gCtx.fillRect(0, 0, gCanvas.width, gCanvas.height);
-
     if (keys.left) player.x -= player.speed;
     if (keys.right) player.x += player.speed;
     player.vy += player.gravity;
     player.y += player.vy;
-
     if (player.y + player.h >= gCanvas.height - 20) {
       player.y = gCanvas.height - 20 - player.h;
       player.vy = 0;
@@ -285,24 +469,22 @@ player.color = '#00e5ff';</textarea>
     }
     if (player.x < 0) player.x = 0;
     if (player.x + player.w > gCanvas.width) player.x = gCanvas.width - player.w;
-
-    gCtx.fillStyle = '#1e293b';
+    gCtx.fillStyle = '#1f2430';
     gCtx.fillRect(0, gCanvas.height - 20, gCanvas.width, 20);
     gCtx.fillStyle = player.color;
     gCtx.fillRect(player.x, player.y, player.w, player.h);
-
     requestAnimationFrame(gameLoop);
   }
   gameLoop();
 
+  /* Music Lab */
   let audioCtx = null, musicTimer = null;
   const mCanvas = document.getElementById('musicCanvas');
   const mCtx = mCanvas.getContext('2d');
-
   function drawWave(freq) {
-    mCtx.fillStyle = '#05070a';
+    mCtx.fillStyle = '#090b10';
     mCtx.fillRect(0, 0, mCanvas.width, mCanvas.height);
-    mCtx.strokeStyle = '#00e5ff';
+    mCtx.strokeStyle = '#5865f2';
     mCtx.lineWidth = 2;
     mCtx.beginPath();
     for (let x = 0; x < mCanvas.width; x++) {
@@ -312,10 +494,7 @@ player.color = '#00e5ff';</textarea>
     mCtx.stroke();
   }
   drawWave(300);
-
-  function stopMusic() {
-    if (musicTimer) { clearInterval(musicTimer); musicTimer = null; }
-  }
+  function stopMusic() { if (musicTimer) { clearInterval(musicTimer); musicTimer = null; } }
   function playMusic() {
     stopMusic();
     if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
