@@ -23,7 +23,7 @@
     body { background: var(--bg); color: var(--text); height: 100dvh; display: flex; flex-direction: row; overflow: hidden; }
 
     .sidebar {
-      width: 280px; background: var(--panel); border-inline-end: 1px solid var(--border);
+      width: 270px; background: var(--panel); border-inline-end: 1px solid var(--border);
       display: flex; flex-direction: column; flex-shrink: 0; z-index: 50;
       transition: transform 0.22s ease;
     }
@@ -48,9 +48,7 @@
     }
     .nav-item svg { width: 18px; height: 18px; flex-shrink: 0; opacity: 0.85; }
     .nav-item:hover { background: var(--panel-2); color: var(--text); }
-    .nav-item.active {
-      border-color: rgba(88,101,242,0.5); background: rgba(88,101,242,0.14); color: var(--text);
-    }
+    .nav-item.active { border-color: rgba(88,101,242,0.5); background: rgba(88,101,242,0.14); color: var(--text); }
     .nav-item.active svg { color: var(--accent); opacity: 1; }
 
     .sidebar-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 40; }
@@ -82,36 +80,50 @@
 
     select.select-input, input.search-input {
       background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
-      border-radius: 8px; padding: 8px 12px; font-size: 13px; outline: none;
+      border-radius: 8px; padding: 9px 12px; font-size: 13.5px; outline: none; width: 100%;
     }
     input.search-input:focus, select.select-input:focus { border-color: var(--accent); }
 
     .view-container { flex: 1; overflow-y: auto; display: none; flex-direction: column; padding: 14px; gap: 12px; }
     .view-container.active { display: flex; }
 
-    .academy-bar { display: flex; flex-direction: column; gap: 8px; }
     .cat-pills { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
     .cat-pills::-webkit-scrollbar { display: none; }
     .cat-pill {
-      padding: 7px 13px; border-radius: 8px; background: var(--panel); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 8px; background: var(--panel); border: 1px solid var(--border);
       color: var(--muted); font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; flex-shrink: 0;
     }
     .cat-pill.active { background: var(--accent); border-color: var(--accent); color: #fff; }
 
-    .card {
+    /* Lesson Cards (Clickable) */
+    .lesson-card {
       background: var(--panel); border: 1px solid var(--border);
-      border-radius: 12px; padding: 16px; line-height: 1.7;
+      border-radius: 12px; padding: 15px; cursor: pointer;
+      transition: border-color 0.15s, transform 0.1s;
     }
-    .card h2 { font-size: 15.5px; color: var(--text); margin-bottom: 6px; }
-    .card h3 { font-size: 13.5px; color: #9ea8ff; margin: 12px 0 4px; }
-    .card p { font-size: 13.5px; color: #cbd5e1; margin-bottom: 4px; }
+    .lesson-card:active { transform: scale(0.99); border-color: var(--accent); }
+    .lesson-card h2 { font-size: 15px; color: var(--text); margin-bottom: 5px; }
+    .lesson-card p { font-size: 13px; color: var(--muted); line-height: 1.55; margin-bottom: 10px; }
+    .card-footer { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: #9ea8ff; font-weight: 600; }
+
     .pill {
       display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 6px;
-      background: var(--panel-2); border: 1px solid var(--border); color: var(--muted); margin-left: 4px; margin-bottom: 6px;
+      background: var(--panel-2); border: 1px solid var(--border); color: var(--muted); margin-left: 4px; margin-bottom: 8px;
     }
 
+    /* Reader View */
+    .reader-box {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 12px; padding: 18px; line-height: 1.8;
+    }
+    .reader-box h1 { font-size: 18px; margin-bottom: 10px; color: var(--text); }
+    .reader-box h3 { font-size: 14.5px; color: #9ea8ff; margin: 16px 0 6px; }
+    .reader-box p { font-size: 14px; color: #dbe2ee; white-space: pre-wrap; margin-bottom: 6px; }
+    .back-btn { align-self: flex-start; margin-bottom: 4px; }
+
+    /* IDE & Labs */
     .ide-layout { display: flex; flex-direction: column; height: 100%; gap: 10px; }
-    .ide-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .ide-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .symbol-bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
     .symbol-bar::-webkit-scrollbar { display: none; }
     .sym-btn {
@@ -124,39 +136,23 @@
       border-radius: 10px; padding: 12px; font-family: "JetBrains Mono", Consolas, monospace;
       font-size: 13.5px; line-height: 1.55; direction: ltr; text-align: left; resize: none; outline: none;
     }
-    textarea.code-editor:focus { border-color: var(--accent); }
     .console-box {
-      height: 145px; background: var(--panel); border: 1px solid var(--border);
+      height: 140px; background: var(--panel); border: 1px solid var(--border);
       border-radius: 10px; display: flex; flex-direction: column; overflow: hidden;
     }
-    .console-head {
-      padding: 6px 12px; background: var(--panel-2); border-bottom: 1px solid var(--border);
-      font-size: 12px; font-weight: 600; color: var(--muted); display: flex; justify-content: space-between;
-    }
-    .console-out {
-      flex: 1; padding: 10px 12px; font-family: monospace; font-size: 13px;
-      overflow-y: auto; direction: ltr; text-align: left; white-space: pre-wrap; color: #b9c6ff;
-    }
+    .console-head { padding: 6px 12px; background: var(--panel-2); border-bottom: 1px solid var(--border); font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; }
+    .console-out { flex: 1; padding: 10px 12px; font-family: monospace; font-size: 13px; overflow-y: auto; direction: ltr; text-align: left; white-space: pre-wrap; color: #b9c6ff; }
     .console-out .err { color: #ff7b7d; }
     .console-out .ok { color: #6fe393; }
 
     .lab-split { display: flex; flex-direction: column; height: 100%; gap: 10px; }
-    .preview-pane {
-      background: #090b10; border: 1px solid var(--border); border-radius: 10px;
-      height: 44%; min-height: 190px; position: relative; overflow: hidden;
-    }
+    .preview-pane { background: #090b10; border: 1px solid var(--border); border-radius: 10px; height: 44%; min-height: 190px; position: relative; overflow: hidden; }
     canvas { width: 100%; height: 100%; display: block; }
-    .game-controls {
-      position: absolute; bottom: 10px; left: 10px; right: 10px;
-      display: flex; justify-content: space-between; pointer-events: none;
-    }
+    .game-controls { position: absolute; bottom: 10px; left: 10px; right: 10px; display: flex; justify-content: space-between; pointer-events: none; }
     .game-controls .btn { pointer-events: auto; background: rgba(31,36,48,0.85); border: 1px solid var(--border); }
 
     @media (max-width: 768px) {
-      .sidebar {
-        position: fixed; top: 0; bottom: 0; right: 0; width: 270px;
-        transform: translateX(100%); box-shadow: -12px 0 35px rgba(0,0,0,0.55);
-      }
+      .sidebar { position: fixed; top: 0; bottom: 0; right: 0; width: 265px; transform: translateX(100%); box-shadow: -12px 0 35px rgba(0,0,0,0.55); }
       .sidebar.open { transform: translateX(0); }
       .menu-btn { display: inline-flex; }
     }
@@ -169,16 +165,14 @@
 <aside class="sidebar" id="sidebar">
   <div class="sidebar-header">
     <div class="brand"><span class="dot"></span>Peak's Engine</div>
-    <span class="version-tag">v1.2.1</span>
+    <span class="version-tag">v1.3</span>
   </div>
-
   <div class="side-section-label">الأكاديمية</div>
   <div class="nav-list">
-    <button class="nav-item active" onclick="openView('academy', 'الأكاديمية التعليمية', 'شرح من الصفر بأسلوب Peak', this)">
+    <button class="nav-item active" onclick="openView('academy', 'الأكاديمية التعليمية', 'تعلم البرمجة من الصفر بالتفصيل', this)">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
       الأقسام والدروس
     </button>
-
     <div class="side-section-label" style="padding-inline-start:6px;">بيئة التطوير (IDE & Labs)</div>
     <button class="nav-item" onclick="openView('ide', 'محرر الأكواد (IDE)', 'اكتب وشغّل الأكواد مباشرة', this)">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
@@ -207,24 +201,30 @@
       </button>
       <div>
         <div class="view-title" id="viewTitle">الأكاديمية التعليمية</div>
-        <div class="view-sub" id="viewSub">شرح من الصفر بأسلوب Peak</div>
+        <div class="view-sub" id="viewSub">تعلم البرمجة من الصفر بالتفصيل</div>
       </div>
     </div>
-    <span class="version-tag" id="headerBadge">Peak v1.2.1</span>
+    <span class="version-tag" id="headerBadge">v1.3</span>
   </header>
 
+  <!-- Academy List View -->
   <section id="view-academy" class="view-container active">
-    <div class="academy-bar">
-      <input type="text" id="academySearch" class="search-input" placeholder="ابحث في الدروس أو المصطلحات..." oninput="renderAcademy()" />
-      <div class="cat-pills" id="catPills"></div>
-    </div>
+    <input type="text" id="academySearch" class="search-input" placeholder="ابحث عن أي لغة أو مصطلح..." oninput="renderAcademy()" />
+    <div class="cat-pills" id="catPills"></div>
     <div id="academyContent" style="display:flex; flex-direction:column; gap:10px;"></div>
   </section>
 
+  <!-- Lesson Reader View (Full Screen Detail) -->
+  <section id="view-reader" class="view-container">
+    <button class="btn btn-ghost back-btn" onclick="closeReader()">رجوع للأقسام</button>
+    <div class="reader-box" id="readerBody"></div>
+  </section>
+
+  <!-- IDE -->
   <section id="view-ide" class="view-container">
     <div class="ide-layout">
       <div class="ide-toolbar">
-        <select id="ideLang" class="select-input" onchange="changeIdeLang()">
+        <select id="ideLang" class="select-input" style="width:auto;" onchange="changeIdeLang()">
           <option value="js">JavaScript (تشغيل فوري)</option>
           <option value="python">Python (قالب جاهز)</option>
           <option value="cpp">C++ (قالب جاهز)</option>
@@ -249,21 +249,18 @@
         <button class="sym-btn" onclick="insertSym('\'')">'</button>
         <button class="sym-btn" onclick="insertSym('  ')">Tab</button>
       </div>
-      <textarea id="ideEditor" class="code-editor" spellcheck="false">// محرر Peak's Engine
-const name = "THE PEAK";
+      <textarea id="ideEditor" class="code-editor" spellcheck="false">const name = "THE PEAK";
 for (let i = 1; i <= 3; i++) {
-  console.log("Hello from Peak's Engine #" + i + " - " + name);
+  console.log("Hello #" + i + " - " + name);
 }</textarea>
       <div class="console-box">
-        <div class="console-head">
-          <span>Output / Console</span>
-          <span id="consoleStatus" style="color:var(--green);">جاهز</span>
-        </div>
+        <div class="console-head"><span>Output / Console</span><span id="consoleStatus" style="color:var(--green);">جاهز</span></div>
         <div class="console-out" id="consoleOut">اضغط "تشغيل" لعرض النتيجة هنا...</div>
       </div>
     </div>
   </section>
 
+  <!-- Canvas Lab -->
   <section id="view-canvas" class="view-container">
     <div class="lab-split">
       <div class="preview-pane"><canvas id="canvasLab" width="420" height="240"></canvas></div>
@@ -282,6 +279,7 @@ ctx.fillText("Peak's Engine", 210, 126);</textarea>
     </div>
   </section>
 
+  <!-- Game Lab -->
   <section id="view-game" class="view-container">
     <div class="lab-split">
       <div class="preview-pane">
@@ -294,8 +292,7 @@ ctx.fillText("Peak's Engine", 210, 126);</textarea>
           <button class="btn" onclick="jump()">قفز</button>
         </div>
       </div>
-      <textarea id="gameCode" class="code-editor" spellcheck="false">// إعدادات فيزياء اللاعب
-player.speed = 5;
+      <textarea id="gameCode" class="code-editor" spellcheck="false">player.speed = 5;
 player.gravity = 0.6;
 player.jumpForce = -11;
 player.color = '#5865f2';</textarea>
@@ -303,11 +300,11 @@ player.color = '#5865f2';</textarea>
     </div>
   </section>
 
+  <!-- Music Lab -->
   <section id="view-music" class="view-container">
     <div class="lab-split">
       <div class="preview-pane"><canvas id="musicCanvas" width="420" height="200"></canvas></div>
-      <textarea id="musicCode" class="code-editor" spellcheck="false">// ترددات النوتات (Hz)
-261.6, 329.6, 392.0, 523.2, 392.0, 329.6</textarea>
+      <textarea id="musicCode" class="code-editor" spellcheck="false">261.6, 329.6, 392.0, 523.2, 392.0, 329.6</textarea>
       <div style="display:flex; gap:8px;">
         <button class="btn btn-green" style="flex:1;" onclick="playMusic()">تشغيل</button>
         <button class="btn btn-danger" style="flex:1;" onclick="stopMusic()">إيقاف</button>
@@ -317,7 +314,7 @@ player.color = '#5865f2';</textarea>
 </main>
 
 <script>
-  const ACADEMY_DATA = {"sections": [{"id": "apps", "title": "التطبيقات", "lessons": [{"title": "يعني إيه تطبيق أندرويد vs iOS vs هجين؟", "tags": ["أساسيات", "موبايل"], "blocks": [{"h": "الزتونة من الآخر", "p": "اسمع مني، كل نظام تشغيل في الدنيا عامل زي دولة بقوانينها ولغتها. لو عايز تبني تطبيق لأندرويد بس، بتستخدم Kotlin أو Java (وده اسمه Native). لو لآيفون بس، بتستخدم Swift."}, {"h": "طب لو عايز الاتنين مع بعض؟", "p": "هنا بيظهر الحل الهجين (Cross-Platform) زي Flutter أو React Native، أو الحركة الذكية اللي عاملينها هنا في Peak's Engine: غلاف Kotlin خفيف وجواه WebView بيشغل HTML/CSS/JS. بتكتب الواجهة مرة واحدة وتشتغل بسلاسة، من غير ما تعيد الشغل مرتين."}, {"h": "إمتى لغة واحدة وإمتى أكتر؟", "p": "لو تطبيقك بسيط أو أداة تعليمية أو شات خفيف، لغة واحدة أو غلاف WebView يخلصلك الدنيا ويوفر وقتك. لكن لو التطبيق تقيل ومحتاج كاميرا متقدمة أو معالجة فيديو أو جرافيك 3D ضخم، هنا لازم تقسم الشغل: الواجهة بلغة سريعة، والعمليات التقيلة بلغة قريبة من العتاد زي C++."}]}, {"title": "ملف الـ APK بيتبني إزاي فعلياً؟", "tags": ["Android", "Gradle", "Build"], "blocks": [{"h": "إيه اللي بيحصل وقت البناء؟", "p": "الكود اللي بتكتبه (Kotlin و XML و HTML) الموبايل ما بيفهموش وهو كده. لازم أداة اسمها Gradle تجمّع كل ده، وتحوّل الكود لملفات يفهمها نظام أندرويد، وتضغطهم في ملف واحد اسمه APK."}, {"h": "إيه لازمة التوقيع (Keystore)؟", "p": "أندرويد بيرفض يثبت أي تحديث فوق تطبيق قديم لو التوقيع اختلف — فاكره تطبيق تاني جاي يسرق بياناته! عشان كده ثبتنا ملف DEBUG_KEYSTORE_B64 في GitHub Secrets، عشان كل نسخة جديدة تطلع بنفس البصمة وتتثبت فوق القديمة عادي."}]}]}, {"id": "tools", "title": "المواقع والأدوات", "lessons": [{"title": "GitHub و GitHub Actions (المصنع السحابي)", "tags": ["GitHub", "مجاني"], "blocks": [{"h": "ليه الكل بيستخدم GitHub؟", "p": "تخيل GitHub كأنه دولاب سحابي ذكي لكودك. مش بس بيحفظ الملفات، ده بيسجل كل تعديل عملته (Commit) وتقدر ترجع له في أي وقت لو بوظت حاجة. ده غير إنه مجاني للمستودعات العامة والخاصة الأساسية."}, {"h": "إيه هو GitHub Actions اللي بنبني بيه؟", "p": "ده حرفياً كمبيوتر سحابي قوي بيفتحهولك GitHub ببلاش في كل مرة ترفع كود! إحنا مديينه أوامر في ملف build.yml إنه ينزل Java و Gradle، يجمع مشروع Peak's Engine، يوقّعه بالـ Keystore الثابت، ويطلعلك الـ APK جاهز من غير ما تحتاج لابتوب أصلاً."}]}, {"title": "الاستضافة والـ Backend (Wispbyte و Firebase)", "tags": ["Hosting", "Database"], "blocks": [{"h": "ليه ما تشغلش البوت أو الشات من موبايلك طول الوقت؟", "p": "لأن موبايلك لما يقفل الشاشة أو النت يفصل، البوت بيموت! هنا بتيجي الاستضافة (Hosting): سيرفر شغال 24 ساعة في مكان تاني. موقع زي Wispbyte بيديك خطة مجانية تشغل بيها بوتات ديسكورد خفيفة برام محدود، أما المدفوع فبيديك رام ومعالج أكبر عشان البوت ما يقعش."}, {"h": "إمتى تستخدم Firebase؟", "p": "زي ما عملنا في GhostChat، Firebase بيديك قاعدة بيانات لحظية (Realtime Database) واستضافة ومصادقة ببلاش لحد استهلاك معين (خطة Spark). بتبعت رسالة، تتخزن في Firebase، وتوصل لصاحبك في نفس الثانية من غير ما تكتب سيرفر كامل من الصفر."}]}, {"title": "Google Colab و Pydroid 3 (البرمجة من الموبايل)", "tags": ["Mobile", "AI"], "blocks": [{"h": "إزاي تشتغل من موبايل من غير ما تتخنق؟", "p": "Pydroid 3 ممتاز إنك تكتب بايثون وتجرب سكربتات وبوتات مباشرة على موبايلك، لكن إمكانياته محدودة في الحاجات التقيلة زي تدريب الذكاء الاصطناعي أو بناء APK."}, {"h": "دور Google Colab", "p": "Colab بيديك كارت شاشة (GPU) سحابي على سيرفرات جوجل تقدر تجرب عليه نماذج AI أو تشغل كود تقيل. النسخة المجانية بتفصل بعد وقت معين وليها حدود للـ GPU، والمدفوعة (Pro) بتفتحلك كروت أقوى ووقت أطول."}]}]}, {"id": "games", "title": "الألعاب والمحركات", "lessons": [{"title": "الفرق بين محرك اللعبة ولغة السكربت", "tags": ["Game Dev", "Engines"], "blocks": [{"h": "الموضوع أبسط مما تتخيل", "p": "الألعاب الكبيرة بتتقسم جزئين: المحرك (Engine) اللي بيرسم الجرافيك ويحسب التصادمات والفيزياء والظلال، والسكربت (Script) اللي بيقول: لو اللاعب ضغط مسافة ينط، ولو لمس العدو ينقص دمه."}, {"h": "مثال Roblox و Lua", "p": "محرك Roblox نفسه مبني بلغة C++ عشان يقدر يرسم ملايين المثلثات بسرعة خرافية، لكن إنت كمطور بتكتب قوانين لعبتك بلغة Lua لأنها خفيفة، سهلة، وما بتحتاجش تعيد بناء المحرك كله كل ما تغير سطر."}]}, {"title": "معركة الـ 60 FPS والـ 16 ملي ثانية", "tags": ["Performance", "FPS"], "blocks": [{"h": "ليه أي تأخير صغير بيبوظ اللعب؟", "p": "عشان تشوف حركة ناعمة بسرعة 60 فريم في الثانية، جهازك عنده 16 ملي ثانية فقط (أقل من رمشة عين!) عشان يقرأ لمسة إيدك، يحسب مكان الرصاصة، يحدّث الفيزياء، ويرسم الصورة الجديدة على الشاشة."}, {"h": "إيه اللي هيحصل فعلياً لو الكود بطيء؟", "p": "لو الكود خد 25 ملي ثانية بدل 16، الفريمات هتنزل لـ 40، وتحس بتقطيع (Lag) يخسرك الفايت. عشان كده بنقارن سرعة اللغات صح مش بنحفظ وخلاص."}]}]}, {"id": "web", "title": "الويب و Canvas والصوت", "lessons": [{"title": "الثلاثي المقدس للويب (HTML + CSS + JS)", "tags": ["Web", "Frontend"], "blocks": [{"h": "تخيلهم كجسم إنسان", "p": "HTML هو الهيكل العظمي (الأزرار، العناوين، المربعات). CSS هي اللبس والألوان والشكل المريح للعين. أما JavaScript فهي المخ والأعصاب اللي بتخلي الزرار لما تضغط عليه يعمل حركة أو يجيب بيانات من الإنترنت."}]}, {"title": "الرسم البرمجي (Canvas) والموسيقى (Web Audio)", "tags": ["Canvas", "Audio"], "blocks": [{"h": "ليه ترسم بالكود؟", "p": "Canvas عبارة عن لوحة بيضاء فاضية بتديك تحكم كامل في كل بكسل (إحداثيات X و Y). ده اللي بيخليك تعمل أفاتارات وبانرات متحركة، وألعاب 2D كاملة من غير برامج تصميم."}, {"h": "إزاي الكمبيوتر بيعمل صوت بالكود؟", "p": "الصوت أصلاً عبارة عن موجات وترددات بتتقاس بالهرتز (Hz). لما بنستخدم Web Audio API في JavaScript، بنقول للجهاز يولّد موجة بتردد معين (مثلاً 440Hz)، فنسمع نغمة حقيقية، ونقدر نشغلها أو نغير موجتها (sine, square) لحظياً."}]}]}, {"id": "languages", "title": "اللغات والمقارنات", "lessons": [{"title": "القواعد المشتركة بين كل لغات البرمجة", "tags": ["أساسيات عامة"], "blocks": [{"h": "لو فهمت دول، هتتعلم أي لغة في أيام", "p": "مهما اتغير شكل الكود بين Python و C++ و JS و Lua، كلهم في الآخر نفس 5 أدوات: المتغيرات (Variables) عشان تخزن قيمة، الشروط (if/else) عشان تاخد قرار، الحلقات (Loops) عشان تكرر شغل، الدوال (Functions) عشان تجمع كود وتعيد استخدامه، والقوائم (Arrays/Lists) عشان ترتب مجموعة حاجات."}]}, {"title": "ليه Python أبطأ من C++؟ (المقارنة الكاملة)", "tags": ["Python", "C++", "مقارنة"], "blocks": [{"h": "السبب الحقيقي تحت الغطاء", "p": "المعالج (CPU) ما بيفهمش غير أصفار وواحدات. C++ لغة مُترجمة مسبقاً (Compiled): بتتحول مرة واحدة للغة الآلة قبل ما البرنامج يفتح، فالمعالج بينفذها فوراً من غير وسيط. أما Python فلغة مُفسَّرة (Interpreted): في برنامج وسيط بيقرأها سطر بسطر ويفسرها وقت التشغيل."}, {"h": "طب ليه الناس بتحب Python؟", "p": "لأنها سريعة جداً في الكتابة! حاجة بتاخد 100 سطر في C++ ممكن تتكتب في 10 سطور Python. فلو بتعمل بوت ديسكورد أو سكربت تحليل بيانات، فرق السرعة مش هتلاحظه، وبتكسب وقتك. لكن لو بتعمل محرك لعبة 60 FPS؟ هنا C++ هي الملك."}]}, {"title": "قاعدة بيانات: JSON vs SQL (إمتى تستخدم إيه؟)", "tags": ["Data", "SQL", "JSON"], "blocks": [{"h": "الفرق العملي", "p": "ملف JSON عامل زي كشكول صغير، سهل القراءة وممتاز للإعدادات أو نقل بيانات بسيطة. أما SQL (زي SQLite) فده مخزن منظم بجداول وفهارس؛ لو عندك 10,000 مستخدم في بوت ديسكورد وبحثت عن واحد منهم، SQL هيجيبهولك في لحظة من غير ما يقرأ الملف كله من الأول."}]}]}, {"id": "glossary", "title": "قاموس المصطلحات", "lessons": [{"title": "أهم مصطلحات البرمجة والويب والـ Git", "tags": ["قاموس", "مرجع"], "blocks": [{"h": "API (واجهة برمجة التطبيقات)", "p": "الجرسون اللي بين تطبيقك وبين السيرفر أو الذكاء الاصطناعي. إنت تطلب البيانات، والـ API يروح يجيبها ويرجعلك بيها."}, {"h": "Token / API Key (المفتاح السري)", "p": "الباسوورد بتاع البوت أو حسابك في خدمة معينة. إياك تبعته لحد أو تحطه في كود عام على GitHub."}, {"h": "Repo / Repository (المستودع)", "p": "مجلد المشروع الأساسي على GitHub اللي فيه كل ملفات الكود."}, {"h": "Branch & Commit (الفرع والحفظ)", "p": "الـ Branch نسخة من المشروع تشتغل عليها براحتك (غالباً main)، والـ Commit عبارة عن نقطة حفظ (Save Point) بتسجل بيها كل تعديل عملته."}, {"h": "SDK (حزمة تطوير البرمجيات)", "p": "شنطة العدة الرسمية عشان تبني تطبيقات لنظام معين (زي Android SDK اللي بيبني APK)."}, {"h": "Compile / Build (الترجمة والبناء)", "p": "عملية تحويل الكود اللي كتبته لبرنامج نهائي يقدر الجهاز يشغله."}, {"h": "Debug (تصحيح الأخطاء)", "p": "إنك تدوّر على الغلطة (Bug) في الكود وتصلحها."}]}]}]};
+  const ACADEMY_DATA = {"sections": [{"id": "basics", "title": "الأساسيات من الصفر", "lessons": [{"title": "يعني إيه الكمبيوتر مش بيفهم غير أصفار وواحدات؟", "summary": "من الكهرباء (مفتوح ومقفول) لحد ما الكود بتاعك يشتغل على الشاشة.", "tags": ["أساسيات", "مهم جداً"], "blocks": [{"h": "الحقيقة ببساطة", "p": "بص يا صاحبي، عشان تفهم البرمجة صح لازم تعرف الجهاز اللي في إيدك ده عبارة عن إيه من جوه. المعالج (CPU) مش عقل بشري ولا بيفهم كلمة 'اطبع' أو 'Print'. ده عبارة عن مليارات المفاتيح الكهربائية الصغيرة جداً (اسمها ترانزستورات)."}, {"h": "ليه 0 و 1 بالتحديد؟", "p": "المفتاح الكهربائي ملوش غير حالتين اتنين بس: يا إما مقفول ومفيش كهرباء (ودا بنسميه 0)، يا إما مفتوح وفيه كهرباء (ودا بنسميه 1). النظام ده اسمه النظام الثنائي (Binary). كل صورة، وكل أغنية، وكل رسالة بتبعتها على ديسكورد، بتتحول في الآخر لسلسلة طويلة من الأصفار والواحدات دي."}, {"h": "طب إيه لازمة لغات البرمجة؟", "p": "تخيل إنك مضطر تكتب لعبة كاملة بـ 01001010 01101101.. هتتجنن في أول دقيقة! عشان كده البشر اخترعوا لغات البرمجة (زي بايثون وكوتلن و C++) عشان تكتب أوامر شبه الإنجليزي نفهمها إحنا بسهولة، وبعدها نستخدم برنامج 'مترجم' يحول كلامنا ده للأصفار والواحدات اللي الجهاز بيفهمها."}]}, {"title": "الفرق بين Compiled و Interpreted (المُترجم والمُفسر)", "summary": "إزاي الكود بيتحول لبرنامج؟ وليه لغة أسرع من لغة تانية؟", "tags": ["مفاهيم أساسية", "أداء"], "blocks": [{"h": "1. اللغات المُترجمة (Compiled) — زي C++ و Java و Kotlin", "p": "تخيل إن عندك كتاب كامل بالألماني (الكود بتاعك) وعايز تبيعه لواحد مبيفهمش غير عربي (الجهاز). في اللغات المُترجمة، بتجيب مترجم (اسمه Compiler) يترجم الكتاب كله مرة واحدة ويطبعلك نسخة جديدة بالعربي (ملف EXE أو APK). لما تيجي تشغل البرنامج، الجهاز بيقرأ النسخة الجاهزة فوراً من غير أي تأخير! عشان كده الألعاب الثقيلة بتتعمل باللغات دي."}, {"h": "2. اللغات المُفسَّرة (Interpreted) — زي Python و JavaScript و Lua", "p": "في الحالة دي، مفيش نسخة مطبوعة مسبقاً. المترجم (اسمه Interpreter) قاعد جنبك، كل ما تفتح البرنامج، يقرأ سطر واحد من الكود، يترجمه للجهاز، ينفذه، وبعدين يروح للي بعده. الميزة إنك تقدر تعدل وتشغل فوراً من غير ما تستنى وقت 'البناء'، بس العيب إن وجود الوسيط وقت التشغيل بيخليها أبطأ شوية."}]}, {"title": "الـ 5 أدوات اللي موجودة في كل لغات البرمجة", "summary": "شرح تفصيلي لـ Variables و if/else و Loops و Functions و Arrays.", "tags": ["أساسيات", "كود"], "blocks": [{"h": "1. المتغيرات (Variables)", "p": "تخيل صندوق فاضي في ذاكرة الجهاز، بتلزق عليه ورقة باسم معين (مثلاً score) وتحط جواه قيمة (مثلاً 0). كل ما اللاعب يكسب نقطة، بتفتح الصندوق وتزود الرقم. المتغير ممكن يشيل رقم، أو نص (String)، أو صح وغلط (Boolean)."}, {"h": "2. الشروط (if / else)", "p": "دي اللي بتخلي البرنامج 'ياخد قرار'. معناها الحرفي: لو (if) الشرط ده حصل، اعمل كذا.. غير كده (else)، اعمل كذا تاني. مثال: لو دم اللاعب أقل من أو يساوي 0، اطبع 'Game Over'، غير كده كمل اللعب."}, {"h": "3. الحلقات التكرارية (Loops)", "p": "بدل ما تكتب سطر الطباعة 100 مرة بإيدك، بتستخدم حلقة زي for أو while وتقول للجهاز: كررلي الأمر ده 100 مرة. دي اللي بتخلي اللعبة ترسم الشاشة 60 مرة في كل ثانية من غير ما تقف."}, {"h": "4. الدوال (Functions)", "p": "لو عندك 10 سطور كود بتستخدمهم في أكتر من مكان (مثلاً كود حساب الضربة في لعبة)، بتجمعهم في 'مجموعة' واحدة وتسميها attack(). بعد كده أي وقت تحتاج تحسب ضربة، تكتب attack() بس، وده بينظم كودك جداً."}, {"h": "5. القوائم والمصفوفات (Arrays / Lists)", "p": "بدل ما تعمل متغير player1 و player2 و player3، بتعمل قائمة واحدة اسمها players وتحطهم كلهم فيها بالترتيب. تقدر تضيف فيها أو تمسح منها أو تدور جواها بسهولة."}]}]}, {"id": "languages", "title": "لغات البرمجة", "lessons": [{"title": "Python (بايثون) — البداية الأسهل والأقوى", "summary": "لغة سهلة القراءة ومشهورة جداً في بوتات ديسكورد والذكاء الاصطناعي وتحليل البيانات.", "tags": ["Python", "مبتدئين"], "blocks": [{"h": "إيه هي بايثون؟", "p": "لغة برمجة عالية المستوى (قريبة من لغة البشر جداً)، بتعتمد على المسافات عشان تنظم الكود بدل الأقواس المعقدة. لغة مُفسَّرة (Interpreted)."}, {"h": "بتُستخدم في إيه؟", "p": "بوتات ديسكورد (زي مكتبة discord.py)، الذكاء الاصطناعي وتدريب النماذج، تحليل البيانات (يعني إنك تجيب ملف فيه آلاف الأرقام والمعلومات وتطلع منه إحصائيات ورسوم بيانية)، والأتمتة (سكربتات تخلصلك شغل ممل تلقائياً)."}, {"h": "مثال كود حقيقي", "p": "name = 'Ali'\nscore = 100\nif score >= 50:\n    print('مبروك يا ' + name + ' كسبت!')"}, {"h": "مميزاتها وعيوبها", "p": "ميزتها: أسرع لغة تتعلمها وتبني بيها مشاريع حقيقية في وقت قصير. عيبها: أبطأ في الأداء من C++ لأنها مُفسَّرة، فمش بنستخدمها في محركات الألعاب 3D الثقيلة."}]}, {"title": "Kotlin (كوتلن) — لغة تطبيقات أندرويد الحديثة", "summary": "اللغة الرسمية والمفضلة من جوجل لبناء تطبيقات أندرويد.", "tags": ["Kotlin", "Android"], "blocks": [{"h": "إيه هي كوتلن؟", "p": "لغة حديثة وقوية ومُترجمة (Compiled)، بتشتغل فوق بيئة Java. جوجل أعلنت إنها اللغة الأساسية لتطوير أندرويد لأنها أقصر وأنظف وأقل في الأخطاء من Java القديمة."}, {"h": "ليه بنحتاجها في أندرويد؟", "p": "لأنها بتتعامل مع نظام أندرويد مباشرة (Native): الشاشة، الإشعارات، الكاميرا، الـ WebView، الصلاحيات، والملفات. أي تطبيق أندرويد احترافي بتلاقيه غالباً مكتوب بيها."}, {"h": "مثال كود حقيقي", "p": "val appName = \"Peak's Engine\"\nprintln(\"أهلاً بيك في $appName\")"}]}, {"title": "Java (جافا) — العملاق القديم اللي لسه شغال", "summary": "لغة تطبيقات أندرويد القديمة، وماينكرافت Java Edition، والسيرفرات الضخمة.", "tags": ["Java", "Backend"], "blocks": [{"h": "إيه هي جافا؟", "p": "واحدة من أشهر لغات التاريخ. شعارها 'اكتبها مرة، وشغلها في أي مكان'. الكود بتاعها بيتحول لـ Bytecode يشتغل جوه آلة افتراضية اسمها JVM موجودة على ويندوز ولينكس وأندرويد."}, {"h": "بتُستخدم في إيه؟", "p": "الأنظمة البنكية الضخمة، سيرفرات الشركات الكبيرة، تعديلات (Mods) ماينكرافت، وتطبيقات أندرويد القديمة."}]}, {"title": "HTML — الهيكل العظمي لأي صفحة ويب", "summary": "مش لغة برمجة حقيقية، دي لغة ترميز بترتب شكل المحتوى.", "tags": ["HTML", "Web"], "blocks": [{"h": "يعني إيه HTML أصلاً؟", "p": "اختصار HyperText Markup Language. وهي اللي بتحدد إيه اللي يظهر في الصفحة: فين العنوان، فين الصورة، فين الزرار، فين مربع البحث. من غيرها مفيش موقع ويب في الدنيا."}, {"h": "ملاحظة مهمة", "p": "HTML مش بتعرف تاخد قرارات ولا تحسب أرقام (مفيهاش if ولا حلقات تكرار). هي بس 'الهيكل'. عشان تديها ألوان بتضيف CSS، وعشان تخليها تتحرك وتتفاعل بتضيف JavaScript."}, {"h": "مثال كود حقيقي", "p": "<h1>أهلاً بيك في موقعي</h1>\n<button>اضغط هنا</button>"}]}, {"title": "CSS — الشكل والألوان والتصميم", "summary": "اللغة اللي بتخلي مواقع الويب والتطبيقات شكلها نضيف ومريح للعين.", "tags": ["CSS", "Design"], "blocks": [{"h": "بتعمل إيه بالظبط؟", "p": "بعد ما تكتب الزرار بـ HTML، بيكون شكله رمادي وممل. هنا بتيجي CSS (Cascading Style Sheets) عشان تقول: خلي خلفية الزرار زرقاء، الخط أبيض، الحواف دائرية، والوضع الليلي داكن وهادئ."}]}, {"title": "JavaScript (JS) — مخ وحركة الويب", "summary": "اللغة الوحيدة اللي بتشتغل جوه كل المتصفحات عشان تخلي الصفحات تتفاعل.", "tags": ["JavaScript", "Web"], "blocks": [{"h": "إيه هي JavaScript؟", "p": "لغة برمجة كاملة ومُفسَّرة (Interpreted)، ملهاش علاقة بلغة Java خالص غير تشابه الاسم. لما تضغط على زرار 'تشغيل' أو تبحث في مربع البحث، كود JS هو اللي بيشتغل في اللحظة دي ويغيرلك الصفحة من غير ما تعمل Refresh."}, {"h": "بتُستخدم في إيه تاني؟", "p": "مش بس الويب! تقدر تعمل بيها ألعاب 2D بـ Canvas، صوتيات بـ Web Audio، وحتى سيرفرات وبوتات ديسكورد (باستخدام Node.js)."}]}, {"title": "Lua (لوا) — لغة السكربتات الخفيفة والألعاب", "summary": "اللغة الأساسية اللي بتتحكم بيها في ألعاب Roblox.", "tags": ["Lua", "Games"], "blocks": [{"h": "إيه هي Lua؟", "p": "لغة برمجة خفيفة جداً وسريعة وسهلة التعلم. مصممة مخصوص عشان 'تتركب' جوه محركات ألعاب ضخمة مبنية بلغات تقيلة زي C++."}, {"h": "مثال Roblox", "p": "محرك Roblox نفسه مبني بـ C++ عشان الجرافيك والفيزياء، لكن إنت كمطور بتكتب قوانين لعبتك بلغة Lua (زي: لو اللاعب لمس اللافا يموت)."}, {"h": "مثال كود حقيقي", "p": "local health = 100\nhealth = health - 20\nprint('دمك الباقي: ' .. health)"}]}, {"title": "C++ — الوحش الأسرع في عالم البرمجة", "summary": "لغة الألعاب الثقيلة والمحركات وأنظمة التشغيل.", "tags": ["C++", "أداء عالي"], "blocks": [{"h": "ليه C++ صعبة بس محدش بيستغنى عنها؟", "p": "لأنها قريبة جداً من العتاد (Hardware) والذاكرة (RAM). بتديك تحكم كامل في كل بايت، وبتترجم مباشرة للغة الآلة (Compiled). ده بيخليها أسرع لغة تقريباً، وعشان كده Unreal Engine وأنظمة التشغيل وألعاب الباتل رويال الضخمة مبنية بيها."}]}, {"title": "Swift — لغة آيفون و iOS", "summary": "اللغة الرسمية من شركة Apple.", "tags": ["Swift", "iOS"], "blocks": [{"h": "إمتى بتتعلمها؟", "p": "لو هدفك تبني تطبيقات لآيفون أو آيباد أو ماك مباشرة (Native). هي سريعة جداً وحديثة، بس عيبها الأساسي إنك غالباً بتحتاج جهاز Mac عشان تبني بيها تطبيقات iOS."}]}]}, {"id": "apps", "title": "التطبيقات والبناء", "lessons": [{"title": "الفرق بين Native و Cross-Platform و WebView", "summary": "إزاي تختار الطريقة الصح لبناء تطبيقك؟", "tags": ["Android", "iOS", "Hybrid"], "blocks": [{"h": "1. Native (أصلي)", "p": "يعني بتبني التطبيق بلغة النظام نفسه: Kotlin أو Java لأندرويد، و Swift لآيفون. الأداء بيكون 100%، بس عيبها إنك هتكتب التطبيق مرتين لو عايزه على الجهازين."}, {"h": "2. Cross-Platform / هجين (زي Flutter و React Native)", "p": "إطارات عمل (Frameworks) بتكتب فيها الكود مرة واحدة، وهي بتحوّله لتطبيق يشتغل على أندرويد وآيفون مع بعض."}, {"h": "3. WebView (التطبيق الهجين الخفيف)", "p": "ده بالظبط اللي بنعمله في مشاريعنا السريعة: غلاف Kotlin بسيط على أندرويد، وجواه شاشة متصفح مخفية (WebView) بتشغل ملفات HTML و CSS و JS. ممتاز للتطبيقات التعليمية والأدوات والشات الخفيف لأنك تقدر تعدل الواجهة وتبنيها بسهولة جداً."}]}, {"title": "يعني إيه APK و Gradle و XML؟", "summary": "المصطلحات اللي بتظهرلك وأنت بتبني أي تطبيق أندرويد.", "tags": ["Android", "Build"], "blocks": [{"h": "ملف APK", "p": "ده الملف النهائي اللي بتنزله وتثبته على موبايل أندرويد (زي ملف .exe على الكمبيوتر). جواه كل الكود المترجم والصور والأصوات مضغوطة."}, {"h": "أداة Gradle", "p": "ده 'المدير' اللي بياخد كودك (Kotlin و XML و HTML)، وينزل المكتبات اللي التطبيق محتاجها، ويجمع كل ده ويحوله لملف APK جاهز."}, {"h": "ملفات XML", "p": "لغة ترميز شبه HTML، كانت بتُستخدم في أندرويد لترتيب أماكن الأزرار والنصوص في الشاشة، أو كتابة ملف الإعدادات الأساسي AndroidManifest.xml اللي بيقول لأندرويد اسم تطبيقك وصلاحياته."}, {"h": "التوقيع الرقمي (Keystore)", "p": "عشان أندرويد يتأكد إن التحديث الجديد جاي من نفس المطور الأصلي مش هكر، لازم كل ملف APK ياخد بصمة إلكترونية (Signature). لو البصمة اتغيرت، الموبايل هيرفض يثبت التحديث فوق النسخة القديمة."}]}]}, {"id": "data", "title": "البيانات والقواعد", "lessons": [{"title": "الفرق بين JSON و SQL و SQLite (من الصفر)", "summary": "إزاي البرامج والبوتات بتحفظ المعلومات وتبحث فيها بسرعة؟", "tags": ["JSON", "SQL", "SQLite"], "blocks": [{"h": "1. يعني إيه JSON؟", "p": "ملف نصي عادي خالص بيكتب البيانات على شكل 'مفتاح : قيمة' (مثلاً: {\"name\": \"Ahmed\", \"level\": 5}). سهل جداً تقراه بعينك وممتاز لإعدادات البرامج أو نقل البيانات بين التطبيق والسيرفر."}, {"h": "2. يعني إيه تحليل البيانات؟", "p": "ببساطة: لو عندك ملف فيه بيانات 5000 شخص في سيرفر ديسكورد (مين أكتر واحد بيتكلم، إمتى الناس بتدخل)، تكتب سكربت صغير (غالباً ببايثون) يقرأ البيانات دي ويطلعلك ملخص مفيد."}, {"h": "3. يعني إيه SQL؟", "p": "لغة مخصوصة للتعامل مع قواعد البيانات الكبيرة المنظمة (جداول وصفوف وأعمدة زي الإكسل بس أذكى بكتير). بدل ما البرنامج يفتح ملف نصي ويقرأ 10 آلاف سطر عشان يلاقي اسم واحد، SQL بتقول للقاعدة: 'هاتيلي الصف اللي فيه ID فلان' فتجيبه في جزء من الثانية."}, {"h": "4. يعني إيه SQLite؟", "p": "أشهر وأخف محرك قواعد بيانات SQL في العالم! الميزة الخرافية فيه إنه مش محتاج سيرفر لوحده — قاعدة البيانات كلها بتتحفظ في ملف واحد صغير (.db) جوه مشروعك أو موبايلك. مثالي جداً لبوتات ديسكورد وتطبيقات الموبايل."}]}]}, {"id": "tools", "title": "المواقع والأدوات", "lessons": [{"title": "GitHub و GitHub Actions (المصنع السحابي)", "summary": "ليه المبرمجين كلهم بيستخدموا GitHub وإزاي بنبني منه APK من غير كمبيوتر؟", "tags": ["GitHub", "مجاني"], "blocks": [{"h": "GitHub بيعمل إيه؟", "p": "موقع بيحفظ كود مشروعك على الإنترنت (جوه مجلد اسمه Repo). كل مرة تعدل حاجة وتعمل Commit، بيسجل نسخة بتاريخها عشان لو بوظت حاجة ترجع للنسخة السليمة بضغطة زرار."}, {"h": "GitHub Actions", "p": "خدمة مجانية جوه GitHub بتديك كمبيوتر سحابي يشتغل تلقائياً كل ما ترفع كود. إحنا بنديله أوامر يبني مشروع الأندرويد ويطلع لنا ملف الـ APK جاهز للتحميل."}]}, {"title": "الاستضافة: Wispbyte و Firebase", "summary": "إزاي تخلي بوتك أو شاتك شغال 24 ساعة؟", "tags": ["Hosting", "Firebase"], "blocks": [{"h": "الاستضافة (Hosting)", "p": "سيرفر شغال 24 ساعة في شركة تانية عشان بوت ديسكورد بتاعك ما يقفش لما تقفل موبايلك. مواقع زي Wispbyte بتديك باقة مجانية برام محدود، وباقات مدفوعة لو مشروعك كبر."}, {"h": "Firebase من جوجل", "p": "بيديك قاعدة بيانات لحظية ومصادقة وتسجيل دخول جاهزة. أي رسالة بتتبعت تتخزن وتوصل للباقي في نفس الثانية، ومجاني لحد استهلاك كبير جداً في خطة Spark."}]}]}]};
   const academySections = ACADEMY_DATA.sections || [];
   let activeSectionId = "all";
 
@@ -341,23 +338,45 @@ player.color = '#5865f2';</textarea>
     const out = document.getElementById("academyContent");
     let html = "";
 
-    academySections.forEach(sec => {
+    academySections.forEach((sec, sIdx) => {
       if (activeSectionId !== "all" && sec.id !== activeSectionId) return;
-      sec.lessons.forEach(lesson => {
-        const textBlob = (sec.title + " " + lesson.title + " " + lesson.blocks.map(b => b.h + " " + b.p).join(" ")).toLowerCase();
+      sec.lessons.forEach((lesson, lIdx) => {
+        const textBlob = (sec.title + " " + lesson.title + " " + (lesson.summary || "") + " " + lesson.blocks.map(b => b.h + " " + b.p).join(" ")).toLowerCase();
         if (q && !textBlob.includes(q)) return;
 
-        html += `<div class="card">`;
-        html += `<div style="margin-bottom:4px;"><span class="pill">${sec.title}</span>` + (lesson.tags || []).map(t => `<span class="pill">${t}</span>`).join("") + `</div>`;
+        html += `<div class="lesson-card" onclick="openLesson(${sIdx}, ${lIdx})">`;
+        html += `<div><span class="pill">${sec.title}</span>` + (lesson.tags || []).map(t => `<span class="pill">${t}</span>`).join("") + `</div>`;
         html += `<h2>${lesson.title}</h2>`;
-        lesson.blocks.forEach(b => {
-          html += `<h3>${b.h}</h3><p>${b.p}</p>`;
-        });
+        html += `<p>${lesson.summary || ''}</p>`;
+        html += `<div class="card-footer"><span>اضغط لفتح الشرح الكامل</span><span>&larr;</span></div>`;
         html += `</div>`;
       });
     });
 
-    out.innerHTML = html || `<div class="card"><p>مفيش نتائج مطابقة للبحث.</p></div>`;
+    out.innerHTML = html || `<div class="reader-box"><p>مفيش نتائج مطابقة للبحث.</p></div>`;
+  }
+
+  function openLesson(sIdx, lIdx) {
+    const sec = academySections[sIdx];
+    const lesson = sec.lessons[lIdx];
+    let html = `<div><span class="pill">${sec.title}</span>` + (lesson.tags || []).map(t => `<span class="pill">${t}</span>`).join("") + `</div>`;
+    html += `<h1>${lesson.title}</h1>`;
+    lesson.blocks.forEach(b => {
+      html += `<h3>${b.h}</h3><p>${b.p}</p>`;
+    });
+    document.getElementById("readerBody").innerHTML = html;
+    document.getElementById("view-academy").classList.remove("active");
+    document.getElementById("view-reader").classList.add("active");
+    document.getElementById("viewTitle").textContent = sec.title;
+    document.getElementById("viewSub").textContent = lesson.title;
+    document.getElementById("view-reader").scrollTop = 0;
+  }
+
+  function closeReader() {
+    document.getElementById("view-reader").classList.remove("active");
+    document.getElementById("view-academy").classList.add("active");
+    document.getElementById("viewTitle").textContent = "الأكاديمية التعليمية";
+    document.getElementById("viewSub").textContent = "تعلم البرمجة من الصفر بالتفصيل";
   }
 
   function toggleSidebar() {
@@ -377,15 +396,15 @@ player.color = '#5865f2';</textarea>
   }
 
   const ideTemplates = {
-    js: `// محرر Peak's Engine\nconst name = "THE PEAK";\nfor (let i = 1; i <= 3; i++) {\n  console.log("Hello #" + i + " - " + name);\n}`,
-    python: `# Python (قالب جاهز للتشغيل السحابي)\nname = "THE PEAK"\nfor i in range(1, 4):\n    print(f"Hello #{i} - {name}")`,
-    cpp: `// C++ (قالب جاهز للتشغيل السحابي)\n#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << "Hello from C++" << endl;\n    return 0;\n}`,
-    lua: `-- Lua (قالب جاهز للتشغيل السحابي)\nlocal name = "THE PEAK"\nfor i = 1, 3 do\n    print("Hello #" .. i .. " - " .. name)\nend`
+    js: `const name = "THE PEAK";\nfor (let i = 1; i <= 3; i++) {\n  console.log("Hello #" + i + " - " + name);\n}`,
+    python: `name = "THE PEAK"\nfor i in range(1, 4):\n    print(f"Hello #{i} - {name}")`,
+    cpp: `#include <iostream>\nusing namespace std;\nint main() {\n    cout << "Hello from C++" << endl;\n    return 0;\n}`,
+    lua: `local name = "THE PEAK"\nfor i = 1, 3 do\n    print("Hello #" .. i .. " - " .. name)\nend`
   };
   function changeIdeLang() {
     const lang = document.getElementById('ideLang').value;
     document.getElementById('ideEditor').value = ideTemplates[lang] || '';
-    document.getElementById('headerBadge').textContent = lang === 'js' ? 'JS Ready' : lang.toUpperCase();
+    document.getElementById('headerBadge').textContent = lang.toUpperCase();
   }
   function insertSym(sym) {
     const el = document.getElementById('ideEditor');
