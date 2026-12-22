@@ -1,4 +1,4 @@
-/* Peak's Engine v3.6.3 — Safe Zero-Lag Coding Keyboard (NO div-hiding bug!) */
+/* Peak's Engine v3.6.4 — Safe Zero-Lag Coding Keyboard + Auto-Shrink Preview/Canvas */
 (() => {
   "use strict";
   function initCodingKeyboard() {
@@ -20,8 +20,12 @@
       ".pkb-del{background:#450a0a;color:#fca5a5;border-color:#7f1d1d;flex:1.35}",
       "#pkbToggleFab{position:fixed;right:10px;bottom:76px;z-index:2147483010;background:#0ea5e9;color:#020617;border:none;border-radius:999px;padding:7px 12px;font-size:11px;font-weight:800;display:none;box-shadow:0 4px 12px rgba(0,0,0,.5);cursor:pointer}",
       "#pkbToggleFab.show{display:block}",
-      "body.pkb-active textarea{min-height:190px!important;height:34vh!important;max-height:46vh!important;font-size:13.5px!important;line-height:1.5!important}",
-      "body.pkb-active #mathSynthFab,body.pkb-active #peakLabLangFab{display:none!important}",
+
+      /* عند فتح الكيبورد (كيبورد الكود أو كيبورد النظام): تصغير شاشة العرض/الرسم فقط وإعطاء الكود المساحة */
+      "body.pkb-active textarea, body.pkb-sys-open textarea{min-height:210px!important;height:40vh!important;max-height:48vh!important;font-size:13.5px!important;line-height:1.5!important;scroll-margin-bottom:260px!important}",
+      "body.pkb-active canvas, body.pkb-sys-open canvas{max-height:96px!important;height:96px!important;width:auto!important;max-width:100%!important;object-fit:contain!important;margin:0 auto!important;display:block!important;transition:height .18s ease, max-height .18s ease}",
+      "body.pkb-active iframe, body.pkb-sys-open iframe{max-height:96px!important;height:96px!important;transition:height .18s ease, max-height .18s ease}",
+      "body.pkb-active #mathSynthFab, body.pkb-active #peakLabLangFab, body.pkb-sys-open #mathSynthFab, body.pkb-sys-open #peakLabLangFab{display:none!important}",
       ".pkb-hidden-nav{visibility:hidden!important;pointer-events:none!important}"
     ].join("\n");
     document.head.appendChild(style);
@@ -46,7 +50,6 @@
     switchFab.textContent = "⌨ كود";
     document.body.appendChild(switchFab);
 
-    // تحديد الشريط السفلي فقط (أصغر عنصر fixed في الأسفل ارتفاعه < 95px)
     let bottomNavEl = null;
     function findBottomNav() {
       if (bottomNavEl && document.body.contains(bottomNavEl)) return bottomNavEl;
@@ -70,6 +73,25 @@
     let activeEl = null, isShift = false, preferSystem = false, blockGhostUntil = 0;
     const letterBtns = [];
 
+    function scrollEditorIntoView(el) {
+      if (!el) return;
+      setTimeout(() => {
+        try {
+          el.scrollIntoView({ behavior: "smooth", block: "center" });
+        } catch (_) {}
+      }, 60);
+    }
+
+    // اكتشاف فتح/إغلاق كيبورد النظام (في حالة التبديل إلى ع/En)
+    if (window.visualViewport) {
+      const baseH = window.visualViewport.height;
+      window.visualViewport.addEventListener("resize", () => {
+        const isOpen = baseH - window.visualViewport.height > 140;
+        document.body.classList.toggle("pkb-sys-open", isOpen);
+        if (isOpen && activeEl) scrollEditorIntoView(activeEl);
+      });
+    }
+
     document.addEventListener("click", (ev) => {
       if (Date.now() < blockGhostUntil) {
         ev.preventDefault();
@@ -87,6 +109,7 @@
       document.body.classList.add("pkb-active");
       const nav = findBottomNav();
       if (nav) nav.classList.add("pkb-hidden-nav");
+      scrollEditorIntoView(el);
     }
 
     function switchToSystemKb() {
@@ -101,6 +124,7 @@
       activeEl.setAttribute("inputmode", "text");
       activeEl.focus();
       switchFab.classList.add("show");
+      scrollEditorIntoView(activeEl);
     }
 
     function closeAll() {
@@ -108,6 +132,7 @@
       kb.classList.remove("open");
       guard.classList.remove("open");
       document.body.classList.remove("pkb-active");
+      document.body.classList.remove("pkb-sys-open");
       switchFab.classList.remove("show");
       const nav = findBottomNav();
       if (nav) nav.classList.remove("pkb-hidden-nav");
@@ -202,7 +227,7 @@
       if (t && t.tagName === "TEXTAREA" && !t.readOnly) {
         activeEl = t;
         if (!preferSystem) openCodeKb(t);
-        else switchFab.classList.add("show");
+        else { switchFab.classList.add("show"); scrollEditorIntoView(t); }
       }
     }, true);
   }
