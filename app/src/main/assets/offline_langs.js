@@ -1,4 +1,4 @@
-/* Peak's Engine v3.5.1 — Offline Python (Skulpt) & Lua (Fengari) */
+/* Peak's Engine v3.5.4 — Offline Python (Skulpt) & Lua (Fengari) Direct Hook */
 (() => {
   "use strict";
 
@@ -7,7 +7,7 @@
       let out = "";
       const push = (txt) => { out += txt; if (onOutput) onOutput(out); };
       if (typeof Sk === "undefined") {
-        const msg = "❌ مكتبة Skulpt غير محمّلة.";
+        const msg = "❌ مكتبة Skulpt (Python) غير محمّلة.";
         if (onOutput) onOutput(msg);
         return resolve({ output: msg, error: true });
       }
@@ -55,7 +55,39 @@
     }
   };
 
-  // ربط أي استدعاء سحابي لـ Python أو Lua بالوضع الأوفلاين تلقائياً
+  // اعتراض أي استدعاء سحابي لـ Python أو Lua وتشغيله أوفلاين فوراً
+  const _origFetch = window.fetch;
+  if (typeof _origFetch === "function") {
+    window.fetch = async function(input, init) {
+      try {
+        const url = typeof input === "string" ? input : (input && input.url) || "";
+        if (url.includes("emkc.org") || url.includes("piston")) {
+          const body = init && init.body ? JSON.parse(init.body) : null;
+          const lang = String((body && body.language) || "").toLowerCase();
+          const code = (body && body.files && body.files[0] && body.files[0].content) || (body && body.code) || "";
+          if (lang === "python" || lang === "py") {
+            const res = await window.runOfflinePython(code);
+            return new Response(JSON.stringify({
+              language: "python",
+              version: "offline-skulpt",
+              run: { stdout: res.error ? "" : res.output, stderr: res.error ? res.output : "", code: res.error ? 1 : 0, output: res.output }
+            }), { status: 200, headers: { "Content-Type": "application/json" } });
+          }
+          if (lang === "lua" || lang === "luau") {
+            const res = window.runOfflineLua(code);
+            return new Response(JSON.stringify({
+              language: "lua",
+              version: "offline-fengari",
+              run: { stdout: res.error ? "" : res.output, stderr: res.error ? res.output : "", code: res.error ? 1 : 0, output: res.output }
+            }), { status: 200, headers: { "Content-Type": "application/json" } });
+          }
+        }
+      } catch (_) {}
+      return _origFetch.apply(this, arguments);
+    };
+  }
+
+  // ربط runCloudCode أيضاً لو كان التطبيق يستدعيها مباشرة
   const origCloud = window.runCloudCode;
   window.runCloudCode = async function(langId, code, outEl) {
     const id = String(langId || "").toLowerCase();
