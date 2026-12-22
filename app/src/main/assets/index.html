@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0b0d13">
-<title>Peak's Engine v3.5.5 Pro</title>
+<title>Peak's Engine v3.5.8 Pro</title>
 <style>
 :root{
   --bg:#0b0d13;--panel:#121622;--elev:#191f2f;--elev2:#20273b;
@@ -153,7 +153,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--acc)}
   <div class="brand">
     <span class="dot"></span>
     <span>Peak's Engine</span>
-    <span class="badge">v3.5.5 Pro</span>
+    <span class="badge">v3.5.8 Pro</span>
   </div>
   <button class="btn btn-sm" onclick="openBackupModal()">💾 نسخ احتياطي</button>
 </header>
@@ -744,7 +744,7 @@ function sendLessonToIDE(secId,code){
 }
 
 const LANG_INFO={
-  javascript:{label:"JavaScript (محلي أوفلاين)",ext:"js",starter:`console.log("مرحباً من Peak's Engine v3.5.5 Pro!");\nconst arr = [1, 2, 3, 4, 5];\nconsole.log("المجموع:", arr.reduce((a,b)=>a+b, 0));\n`},
+  javascript:{label:"JavaScript (محلي أوفلاين)",ext:"js",starter:`console.log("مرحباً من Peak's Engine v3.5.8 Pro!");\nconst arr = [1, 2, 3, 4, 5];\nconsole.log("المجموع:", arr.reduce((a,b)=>a+b, 0));\n`},
   html:{label:"HTML / CSS / JS (معاينة حية)",ext:"html",starter:`<!DOCTYPE html>\n<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><style>\nbody{background:#0f172a;color:#fff;font-family:sans-serif;text-align:center;padding:30px}\nbutton{padding:10px 18px;border:0;border-radius:10px;background:#6366f1;color:#fff;font-size:15px}\n</style></head><body>\n<h2>موقع / تطبيق حيّ</h2><button id="b">اضغط: 0</button>\n<script>let c=0;b.onclick=()=>{c++;b.textContent="اضغط: "+c;console.log("click",c);};<\/script>
 
 
@@ -1558,5 +1558,7 @@ initCanvasUI(); initGameUI(); initMusicUI();
 
 <script src="mobile_toolbar.js"></script>
 <script src="labs_lang_switcher.js"></script>
+
+<script src="coding_keyboard.js"></script>
 </body>
 </html>
