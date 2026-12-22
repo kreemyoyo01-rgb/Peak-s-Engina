@@ -18,7 +18,6 @@
       ".pkb-del{background:#450a0a;color:#fca5a5;border-color:#7f1d1d;flex:1.35}",
       "#pkbToggleFab{position:fixed;right:10px;bottom:72px;z-index:20010;background:#0ea5e9;color:#020617;border:none;border-radius:999px;padding:7px 12px;font-size:11px;font-weight:800;display:none;box-shadow:0 4px 12px rgba(0,0,0,.5);cursor:pointer}",
       "#pkbToggleFab.show{display:block}",
-      /* تكبير مربع الكود ومنع أي شريط من حجبه وقت الكتابة */
       "body.pkb-active{padding-bottom:275px!important}",
       "body.pkb-active textarea{min-height:215px!important;height:36vh!important;max-height:48vh!important;font-size:13.5px!important;line-height:1.5!important}",
       "body.pkb-active #mathSynthFab,body.pkb-active #peakLabLangFab,body.pkb-active #peakSymBar{display:none!important}",
@@ -28,11 +27,8 @@
 
     const kb = document.createElement("div");
     kb.id = "peakCodeKb";
-    // منع أي ضغطة على خلفية الكيبورد من الوصول للعناصر اللي تحته
     ["pointerdown", "pointerup", "touchstart", "touchend", "mousedown", "click"].forEach(evt => {
-      kb.addEventListener(evt, (ev) => {
-        ev.stopPropagation();
-      }, false);
+      kb.addEventListener(evt, (ev) => { ev.stopPropagation(); }, false);
     });
     document.body.appendChild(kb);
 
@@ -42,21 +38,17 @@
     switchFab.textContent = "⌨ كود";
     document.body.appendChild(switchFab);
 
-    let activeEl = null;
-    let isShift = false;
-    let preferSystem = false;
+    let activeEl = null, isShift = false, preferSystem = false;
     const letterBtns = [];
 
     function openCodeKb(el) {
       if (!el) return;
-      activeEl = el;
-      preferSystem = false;
+      activeEl = el; preferSystem = false;
       switchFab.classList.remove("show");
       el.setAttribute("inputmode", "none");
       kb.classList.add("open");
       document.body.classList.add("pkb-active");
     }
-
     function switchToSystemKb() {
       if (!activeEl) return;
       preferSystem = true;
@@ -66,7 +58,6 @@
       activeEl.focus();
       switchFab.classList.add("show");
     }
-
     function closeAll() {
       kb.classList.remove("open");
       document.body.classList.remove("pkb-active");
@@ -75,12 +66,8 @@
     }
 
     switchFab.addEventListener("pointerdown", (ev) => {
-      ev.preventDefault();
-      ev.stopPropagation();
-      if (activeEl) {
-        openCodeKb(activeEl);
-        activeEl.focus();
-      }
+      ev.preventDefault(); ev.stopPropagation();
+      if (activeEl) { openCodeKb(activeEl); activeEl.focus(); }
     });
 
     function insert(txt) {
@@ -91,11 +78,9 @@
       activeEl.selectionStart = activeEl.selectionEnd = s + txt.length;
       activeEl.dispatchEvent(new Event("input", { bubbles: true }));
     }
-
     function backspace() {
       if (!activeEl) return;
-      const s = activeEl.selectionStart || 0;
-      const e = activeEl.selectionEnd || 0;
+      const s = activeEl.selectionStart || 0, e = activeEl.selectionEnd || 0;
       if (s === e && s > 0) {
         activeEl.value = activeEl.value.slice(0, s - 1) + activeEl.value.slice(e);
         activeEl.selectionStart = activeEl.selectionEnd = s - 1;
@@ -105,15 +90,11 @@
       }
       activeEl.dispatchEvent(new Event("input", { bubbles: true }));
     }
-
     function moveCursor(dir) {
       if (!activeEl) return;
       const p = activeEl.selectionStart || 0;
-      activeEl.selectionStart = activeEl.selectionEnd = dir === "left"
-        ? Math.max(0, p - 1)
-        : Math.min(activeEl.value.length, p + 1);
+      activeEl.selectionStart = activeEl.selectionEnd = dir === "left" ? Math.max(0, p - 1) : Math.min(activeEl.value.length, p + 1);
     }
-
     function toggleShift(btn) {
       isShift = !isShift;
       btn.textContent = isShift ? "⬆" : "⇧";
@@ -122,35 +103,22 @@
         item.el.textContent = isShift ? item.ch.toUpperCase() : item.ch;
       }
     }
-
     function makeBtn(label, cls, onPress) {
       const b = document.createElement("button");
       b.type = "button";
       b.className = "pkb-k " + (cls || "");
       b.textContent = label;
-      b.addEventListener("pointerdown", (ev) => {
-        ev.preventDefault();
-        ev.stopPropagation();
-        onPress();
-      });
-      b.addEventListener("click", (ev) => {
-        ev.preventDefault();
-        ev.stopPropagation();
-      });
+      b.addEventListener("pointerdown", (ev) => { ev.preventDefault(); ev.stopPropagation(); onPress(); });
+      b.addEventListener("click", (ev) => { ev.preventDefault(); ev.stopPropagation(); });
       return b;
     }
 
-    // صفّان ثابتان لكل الرموز البرمجية (بدون سكرول)
     const symRow1 = document.createElement("div"); symRow1.className = "pkb-row";
-    ["{","}","(",")","[","]","<",">",";",":","=","==","!="].forEach(s => {
-      symRow1.appendChild(makeBtn(s, "pkb-sym", () => insert(s)));
-    });
+    ["{","}","(",")","[","]","<",">",";",":","=","==","!="].forEach(s => symRow1.appendChild(makeBtn(s, "pkb-sym", () => insert(s))));
     kb.appendChild(symRow1);
 
     const symRow2 = document.createElement("div"); symRow2.className = "pkb-row";
-    ["+","-","*","/","%","**","=>","\"","'","_","$","#","@",",",".","&","|","!"].forEach(s => {
-      symRow2.appendChild(makeBtn(s, "pkb-sym", () => insert(s)));
-    });
+    ["+","-","*","/","%","**","=>","\"","'","_","$","#","@",",",".","&","|","!"].forEach(s => symRow2.appendChild(makeBtn(s, "pkb-sym", () => insert(s))));
     kb.appendChild(symRow2);
 
     const rNum = document.createElement("div"); rNum.className = "pkb-row";
@@ -160,22 +128,11 @@
     kb.appendChild(rNum);
 
     let shiftBtn = null;
-    const rows = [
-      ["q","w","e","r","t","y","u","i","o","p"],
-      ["a","s","d","f","g","h","j","k","l"],
-      ["z","x","c","v","b","n","m"]
-    ];
-    rows.forEach((row, idx) => {
+    [["q","w","e","r","t","y","u","i","o","p"],["a","s","d","f","g","h","j","k","l"],["z","x","c","v","b","n","m"]].forEach((row, idx) => {
       const r = document.createElement("div"); r.className = "pkb-row";
-      if (idx === 2) {
-        shiftBtn = makeBtn("⇧", "pkb-fn", () => toggleShift(shiftBtn));
-        r.appendChild(shiftBtn);
-      }
+      if (idx === 2) { shiftBtn = makeBtn("⇧", "pkb-fn", () => toggleShift(shiftBtn)); r.appendChild(shiftBtn); }
       row.forEach(ch => {
-        const b = makeBtn(ch, "", () => {
-          insert(isShift ? ch.toUpperCase() : ch);
-          if (isShift && shiftBtn) toggleShift(shiftBtn);
-        });
+        const b = makeBtn(ch, "", () => { insert(isShift ? ch.toUpperCase() : ch); if (isShift && shiftBtn) toggleShift(shiftBtn); });
         letterBtns.push({ el: b, ch });
         r.appendChild(b);
       });
