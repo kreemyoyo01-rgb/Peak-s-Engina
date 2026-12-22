@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0b0d13">
-<title>Peak's Engine v3.4.1 Fixed</title>
+<title>Peak's Engine v3.4.2 Phonk</title>
 <style>
 :root{
   --bg:#0b0d13;--panel:#121622;--elev:#191f2f;--elev2:#20273b;
@@ -153,7 +153,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--acc)}
   <div class="brand">
     <span class="dot"></span>
     <span>Peak's Engine</span>
-    <span class="badge">v3.4.1 Fixed</span>
+    <span class="badge">v3.4.2 Phonk</span>
   </div>
   <button class="btn btn-sm" onclick="openBackupModal()">💾 نسخ احتياطي</button>
 </header>
@@ -733,7 +733,7 @@ function sendLessonToIDE(secId,code){
 }
 
 const LANG_INFO={
-  javascript:{label:"JavaScript (محلي أوفلاين)",ext:"js",starter:`console.log("مرحباً من Peak's Engine v3.4.1 Fixed!");\nconst arr = [1, 2, 3, 4, 5];\nconsole.log("المجموع:", arr.reduce((a,b)=>a+b, 0));\n`},
+  javascript:{label:"JavaScript (محلي أوفلاين)",ext:"js",starter:`console.log("مرحباً من Peak's Engine v3.4.2 Phonk!");\nconst arr = [1, 2, 3, 4, 5];\nconsole.log("المجموع:", arr.reduce((a,b)=>a+b, 0));\n`},
   html:{label:"HTML / CSS / JS (معاينة حية)",ext:"html",starter:`<!DOCTYPE html>\n<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><style>\nbody{background:#0f172a;color:#fff;font-family:sans-serif;text-align:center;padding:30px}\nbutton{padding:10px 18px;border:0;border-radius:10px;background:#6366f1;color:#fff;font-size:15px}\n</style></head><body>\n<h2>موقع / تطبيق حيّ</h2><button id="b">اضغط: 0</button>\n<script>let c=0;b.onclick=()=>{c++;b.textContent="اضغط: "+c;console.log("click",c);};<\/script></body></html>`},
   python:{label:"Python (سحابي)",ext:"py",piston:"python",starter:`for i in range(1, 6):\n    print(i, "تربيع =", i * i)\n`},
   cpp:{label:"C++ (سحابي)",ext:"cpp",piston:"c++",starter:`#include <iostream>\nint main(){\n    std::cout << "Hello from C++!\\n";\n    return 0;\n}\n`},
@@ -1217,6 +1217,159 @@ function makeDistortionCurve(amount=35){
 }
 function createDrive(amount=25){ const s=audioCtx.createWaveShaper(); s.curve=makeDistortionCurve(amount); s.oversample="none"; return s; }
 
+
+
+/* ===== Peak's Engine v3.4.2: Multi-Soundfont + Real Phonk Kit ===== */
+window._sfBank = window._sfBank || {};
+
+window.loadSF = async function(instName, alias) {
+  const key = alias || instName;
+  if (window._sfBank[key]) return window._sfBank[key];
+  if (typeof Soundfont === "undefined" || !Soundfont.instrument) {
+    console.warn("[SF] مكتبة Soundfont غير متاحة حالياً (تأكد من الاتصال بالنت).");
+    return null;
+  }
+  try {
+    console.log("[SF] جاري تحميل آلة حقيقية:", instName, "...");
+    const player = await Soundfont.instrument(audioCtx, instName, {
+      soundfont: "FluidR3_GM",
+      destination: masterGain
+    });
+    window._sfBank[key] = player;
+    if (!window._sfPlayer) window._sfPlayer = player;
+    console.log("[SF] جاهز ✓:", key);
+    return player;
+  } catch (e) {
+    console.warn("[SF] فشل تحميل الآلة:", instName, e && e.message);
+    return null;
+  }
+};
+
+window.playSFLayer = function(key, note, dur = 0.5, gain = 0.8) {
+  const player = window._sfBank && window._sfBank[key];
+  if (!player) return false;
+  try {
+    player.play(note, audioCtx.currentTime, { duration: dur, gain: gain });
+    return true;
+  } catch (e) {
+    return false;
+  }
+};
+
+window.playSF = function(note, dur = 0.5, gain = 0.8) {
+  const player = window._sfPlayer || (window._sfBank && Object.values(window._sfBank)[0]);
+  if (!player) return false;
+  try {
+    player.play(note, audioCtx.currentTime, { duration: dur, gain: gain });
+    return true;
+  } catch (e) {
+    return false;
+  }
+};
+
+// ===== آلات الفونك والمونتاج الأصلية (808 Cowbell / Bass / Kick / Snare / Drop) =====
+window.cowbell = function(note = "G#5", dur = 0.16, gain = 0.32) {
+  const f = typeof note === "string" ? freq(note) : note;
+  const t = audioCtx.currentTime;
+  const g = audioCtx.createGain();
+  const bp = audioCtx.createBiquadFilter();
+  bp.type = "bandpass";
+  bp.frequency.setValueAtTime(f * 1.45, t);
+  bp.Q.setValueAtTime(1.8, t);
+
+  const o1 = audioCtx.createOscillator();
+  const o2 = audioCtx.createOscillator();
+  o1.type = "square";
+  o2.type = "square";
+  // النسبة الكلاسيكية للـ TR-808 Cowbell المعدني
+  o1.frequency.setValueAtTime(f, t);
+  o2.frequency.setValueAtTime(f * 1.481, t);
+
+  g.gain.setValueAtTime(0.001, t);
+  g.gain.linearRampToValueAtTime(gain, t + 0.004);
+  g.gain.exponentialRampToValueAtTime(0.001, t + Math.max(0.05, dur));
+
+  o1.connect(bp);
+  o2.connect(bp);
+  bp.connect(g);
+  g.connect(masterGain);
+
+  o1.start(t); o2.start(t);
+  o1.stop(t + dur + 0.02); o2.stop(t + dur + 0.02);
+};
+
+window.phonkBass = function(note = "E1", dur = 0.45, gain = 0.55, drive = 16) {
+  const f = typeof note === "string" ? freq(note) : note;
+  const t = audioCtx.currentTime;
+  const osc = audioCtx.createOscillator();
+  const g = audioCtx.createGain();
+  const shaper = audioCtx.createWaveShaper();
+
+  const k = Math.max(1, drive);
+  const curve = new Float32Array(256);
+  for (let i = 0; i < 256; i++) {
+    const x = (i * 2) / 255 - 1;
+    curve[i] = ((3 + k) * x * 20 * (Math.PI / 180)) / (Math.PI + k * Math.abs(x));
+  }
+  shaper.curve = curve;
+  shaper.oversample = "none";
+
+  osc.type = "sawtooth";
+  osc.frequency.setValueAtTime(Math.max(28, f), t);
+  g.gain.setValueAtTime(0.001, t);
+  g.gain.linearRampToValueAtTime(gain, t + 0.008);
+  g.gain.exponentialRampToValueAtTime(0.001, t + Math.max(0.08, dur));
+
+  const lp = audioCtx.createBiquadFilter();
+  lp.type = "lowpass";
+  lp.frequency.setValueAtTime(280, t);
+
+  osc.connect(shaper);
+  shaper.connect(lp);
+  lp.connect(g);
+  g.connect(masterGain);
+
+  osc.start(t);
+  osc.stop(t + dur + 0.03);
+};
+
+window.phonkKick = function(gain = 0.72) {
+  const t = audioCtx.currentTime;
+  const osc = audioCtx.createOscillator();
+  const g = audioCtx.createGain();
+  osc.type = "sine";
+  osc.frequency.setValueAtTime(155, t);
+  osc.frequency.exponentialRampToValueAtTime(42, t + 0.11);
+  g.gain.setValueAtTime(gain, t);
+  g.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
+  osc.connect(g);
+  g.connect(masterGain);
+  osc.start(t);
+  osc.stop(t + 0.26);
+};
+
+window.phonkSnare = function(gain = 0.34) {
+  noise(0.12, { type: "bandpass", filter: 1750, gain: gain });
+};
+
+window.phonkHat = function(gain = 0.08, dur = 0.035) {
+  noise(dur, { type: "highpass", filter: 7600, gain: gain });
+};
+
+window.subDrop = function(dur = 1.1, gain = 0.65) {
+  const t = audioCtx.currentTime;
+  const osc = audioCtx.createOscillator();
+  const g = audioCtx.createGain();
+  osc.type = "sine";
+  osc.frequency.setValueAtTime(110, t);
+  osc.frequency.exponentialRampToValueAtTime(28, t + dur);
+  g.gain.setValueAtTime(gain, t);
+  g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+  osc.connect(g);
+  g.connect(masterGain);
+  osc.start(t);
+  osc.stop(t + dur + 0.04);
+};
 
 const NM={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
 function freq(n){ if(typeof n==="number") return n; const m=String(n).trim().match(/^([A-Ga-g])([#b]?)(-?\\d+)$/); if(!m) return 440; return 440*Math.pow(2,(NM[m[1].toUpperCase()]+(m[2]==="#"?1:m[2]==="b"?-1:0)+(Number(m[3])+1)*12-69)/12); }
