@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0b0d13">
-<title>Peak's Engine v3.3</title>
+<title>Peak's Engine v3.1</title>
 <style>
 :root{
   --bg:#0b0d13;--panel:#121622;--elev:#191f2f;--elev2:#20273b;
@@ -41,15 +41,22 @@ input:focus,select:focus,textarea:focus{border-color:var(--acc)}
 
 .nav{display:grid;grid-template-columns:repeat(5,1fr);background:var(--panel);border-top:1px solid var(--border);padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px));flex-shrink:0}
 .nav button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 2px;border-radius:9px;color:var(--muted);font-size:10px;font-weight:700}
+.nav button .ico{font-size:16px;line-height:1.15}
 .nav button.active{color:#fff;background:rgba(99,102,241,.22)}
 
 .bar{display:flex;align-items:center;gap:5px;padding:5px 7px;background:var(--panel);border-bottom:1px solid var(--border);overflow-x:auto;flex-shrink:0}
 .bar::-webkit-scrollbar,.chips::-webkit-scrollbar,.symbar::-webkit-scrollbar,.tabs-strip::-webkit-scrollbar,.inst-bar::-webkit-scrollbar{display:none}
-.chips,.tabs-strip,.inst-bar{display:flex;gap:5px;padding:5px 7px;background:var(--bg);border-bottom:1px solid var(--border);overflow-x:auto;flex-shrink:0;align-items:center}
+.chips,.tabs-strip{display:flex;gap:5px;padding:5px 7px;background:var(--bg);border-bottom:1px solid var(--border);overflow-x:auto;flex-shrink:0;align-items:center}
 .chip{padding:4px 10px;border-radius:99px;background:var(--elev);border:1px solid var(--border);font-size:11px;font-weight:600;color:var(--muted);white-space:nowrap;flex-shrink:0}
 .chip.active{background:var(--acc);border-color:var(--acc);color:#fff}
-.inst-btn{padding:4px 9px;border-radius:8px;background:var(--elev);border:1px solid var(--border);font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap;flex-shrink:0;transition:all .12s}
-.inst-btn.active{background:rgba(99,102,241,.28);border-color:var(--acc2);color:#fff;box-shadow:0 0 8px rgba(99,102,241,.35)}
+
+/* شريط الآلات المتعددة */
+.inst-bar{display:flex;align-items:center;gap:5px;padding:5px 7px;background:#0e121c;border-bottom:1px solid var(--border);overflow-x:auto;flex-shrink:0}
+.inst-chip{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:99px;background:var(--elev);border:1px solid var(--border);font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap;flex-shrink:0;transition:all .15s}
+.inst-chip.on{background:rgba(34,197,94,.18);border-color:#22c55e;color:#fff;box-shadow:0 0 8px rgba(34,197,94,.22)}
+.inst-util{padding:3px 7px;border-radius:7px;background:var(--elev2);border:1px solid var(--border);font-size:10px;color:var(--muted);white-space:nowrap;flex-shrink:0}
+.inst-util:active{background:var(--acc);color:#fff}
+
 .ftab{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:7px;background:var(--elev);border:1px solid var(--border);font-size:11px;color:var(--muted);white-space:nowrap;flex-shrink:0;direction:ltr}
 .ftab.active{background:var(--elev2);border-color:var(--acc2);color:#fff}
 .ftab .x{color:var(--muted);font-size:12px;padding:0 2px}
@@ -142,9 +149,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--acc)}
   <div class="brand">
     <span class="dot"></span>
     <span>Peak's Engine</span>
-    <span class="badge">v3.3 Pro Audio</span>
+    <span class="badge">v3.1 Unlimited</span>
   </div>
-  <button class="btn btn-sm" onclick="openBackupModal()">نسخ احتياطي</button>
+  <button class="btn btn-sm" onclick="openBackupModal()">💾 نسخ احتياطي</button>
 </header>
 
 <main class="views">
@@ -163,10 +170,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--acc)}
       <select id="ideStarter"><option value="">+ قالب</option></select>
       <button class="btn btn-ok btn-sm" onclick="runIDE()">▶ تشغيل</button>
       <button class="btn btn-err btn-sm" onclick="stopIDE()">⏹</button>
-      <button class="btn btn-sm" onclick="openRunnerModal()">الربط السحابي</button>
+      <button class="btn btn-sm" onclick="openRunnerModal()">⚙ الربط السحابي</button>
       <button class="btn btn-sm" onclick="toggleStdin()">stdin</button>
-      <button class="btn btn-sm" onclick="ideImportFile()">استيراد</button>
-      <button class="btn btn-sm" onclick="ideExportFile()">تصدير</button>
+      <button class="btn btn-sm" onclick="ideImportFile()">📂</button>
+      <button class="btn btn-sm" onclick="ideExportFile()">⬇</button>
     </div>
     <div class="tabs-strip" id="ideTabs"></div>
     <div id="ideStdinWrap" style="display:none;padding:5px 7px;background:var(--elev);border-bottom:1px solid var(--border);gap:5px;flex-direction:column;flex-shrink:0">
@@ -233,7 +240,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--acc)}
       <button class="btn btn-sm" onclick="cvExportImg('jpeg')">JPG</button>
       <button class="btn btn-sm" onclick="cvExportImg('webp')">WebP</button>
       <button class="btn btn-sm" id="cvRecBtn" onclick="cvToggleRec()">⏺ WebM</button>
-      <button class="btn btn-sm" onclick="cvExportHTML()">HTML</button>
+      <button class="btn btn-sm" onclick="cvExportHTML()">⬇ HTML</button>
     </div>
     <div class="workspace">
       <div class="out-pane" id="cvOutPane" style="flex:1.1">
@@ -278,8 +285,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--acc)}
       <button class="btn btn-err btn-sm" onclick="stopGame()">⏹</button>
       <span style="font-size:10.5px;color:var(--muted)">W</span><input id="gmW" class="size-in" type="number" value="640" min="100" max="2560">
       <span style="font-size:10.5px;color:var(--muted)">H</span><input id="gmH" class="size-in" type="number" value="360" min="100" max="2560">
-      <button class="btn btn-sm" id="gmPadBtn" onclick="toggleGamepad()">أزرار: نعم</button>
-      <button class="btn btn-sm" onclick="gmExportHTML()">تصدير HTML</button>
+      <button class="btn btn-sm" id="gmPadBtn" onclick="toggleGamepad()">🎮 نعم</button>
+      <button class="btn btn-sm" onclick="gmExportHTML()">⬇ تصدير HTML</button>
     </div>
     <div class="workspace">
       <div class="out-pane" id="gmOutPane" style="flex:1.1">
@@ -338,13 +345,12 @@ input:focus,select:focus,textarea:focus{border-color:var(--acc)}
     <div class="bar">
       <button class="btn btn-ok btn-sm" onclick="runMusic()">▶ تشغيل</button>
       <button class="btn btn-err btn-sm" onclick="stopMusic()">⏹</button>
-      <div class="vol-wrap">صوت<input id="muVol" type="range" min="0" max="1" step="0.02" value="0.7" oninput="sendMusicVol()"></div>
-      <button class="btn btn-sm" id="muPianoBtn" onclick="togglePiano()">لوحة المفاتيح: نعم</button>
+      <div class="vol-wrap">🔊<input id="muVol" type="range" min="0" max="1" step="0.02" value="0.7" oninput="sendMusicVol()"></div>
+      <button class="btn btn-sm" id="muPianoBtn" onclick="togglePiano()">🎹 نعم</button>
       <button class="btn btn-sm" id="muRecBtn" onclick="muToggleRec()">⏺ WAV</button>
-      <button class="btn btn-sm" onclick="muOfflineWav()">WAV فوري</button>
-      <button class="btn btn-sm" onclick="muExportHTML()">HTML</button>
+      <button class="btn btn-sm" onclick="muOfflineWav()">⚡ WAV فوري</button>
+      <button class="btn btn-sm" onclick="muExportHTML()">⬇ HTML</button>
     </div>
-    <!-- شريط اختيار ودمج الآلات الموسيقية (واحدة، اثنتان، أو الكل معاً) -->
     <div id="instBar" class="inst-bar"></div>
     <div class="workspace">
       <div class="out-pane" id="muOutPane" style="flex:.92">
@@ -361,7 +367,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--acc)}
       </div>
       <div class="ed-pane" id="muEdPane" style="flex:1.08">
         <div class="pane-hdr">
-          <span>كود الصوت المفتوح (Web Audio API / ADSR / Filter / Distortion / Scheduler)</span>
+          <span>كود الصوت المفتوح (Web Audio API / Multi-Instrument / PCM)</span>
           <div class="grp">
             <button class="btn btn-sm" onclick="togglePane('muEdPane')">تصغير</button>
             <button class="btn btn-sm" onclick="toggleFS('muEdPane')">ملء</button>
@@ -374,18 +380,18 @@ input:focus,select:focus,textarea:focus{border-color:var(--acc)}
 </main>
 
 <nav class="nav">
-  <button class="active" data-tab="academy" onclick="switchTab('academy')"><span>الأكاديمية</span></button>
-  <button data-tab="ide" onclick="switchTab('ide')"><span>المحرر</span></button>
-  <button data-tab="canvas" onclick="switchTab('canvas')"><span>الرسم</span></button>
-  <button data-tab="game" onclick="switchTab('game')"><span>الألعاب</span></button>
-  <button data-tab="music" onclick="switchTab('music')"><span>الصوت</span></button>
+  <button class="active" data-tab="academy" onclick="switchTab('academy')"><span class="ico">📚</span><span>الأكاديمية</span></button>
+  <button data-tab="ide" onclick="switchTab('ide')"><span class="ico">💻</span><span>المحرر</span></button>
+  <button data-tab="canvas" onclick="switchTab('canvas')"><span class="ico">🎨</span><span>الرسم</span></button>
+  <button data-tab="game" onclick="switchTab('game')"><span class="ico">🎮</span><span>الألعاب</span></button>
+  <button data-tab="music" onclick="switchTab('music')"><span class="ico">🎵</span><span>الصوت</span></button>
 </nav>
 
 <div id="runnerModal" class="modal-bg" onclick="if(event.target===this)this.classList.remove('open')">
   <div class="modal">
     <div class="modal-hdr"><span>إعدادات التشغيل السحابي</span><button onclick="document.getElementById('runnerModal').classList.remove('open')">✖</button></div>
     <div class="modal-body">
-      <div class="note"><b>JavaScript</b> و <b>HTML/CSS/JS</b> يشتغلان <b>محلياً أوفلاين</b> بلا حدود. أما <b>Python / C++ / Lua</b> وغيرها فتحتاج API تشغيل سحابي — وبما أن السيرفرات العامة المجانية قد تحدّ الطلبات أو تطلب مفتاحاً، يمكنك تبديل السيرفر أو إضافة مفتاحك أو سيرفرك الخاص هنا في أي لحظة دون إعادة بناء التطبيق.</div>
+      <div class="note"><b>JavaScript</b> و <b>HTML/CSS/JS</b> يشتغلان <b>محلياً أوفلاين</b> بلا حدود. أما <b>Python / C++ / Lua</b> وغيرها فتحتاج API تشغيل سحابي — يمكنك تبديل السيرفر أو إضافة مفتاحك أو سيرفرك الخاص هنا في أي لحظة دون إعادة بناء التطبيق.</div>
       <div class="field"><label>نوع السيرفر (Provider)</label>
         <select id="cfgProvider" onchange="onProviderChange()">
           <option value="piston">Piston API (عام أو مستضاف ذاتياً)</option>
@@ -399,8 +405,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--acc)}
       <div class="field"><label>Timeout (ms)</label><input id="cfgTimeout" class="ltr" type="number" value="15000" min="2000" max="60000"></div>
       <div class="field"><label>Judge0 Language IDs (JSON)</label><textarea id="cfgJudgeMap" class="ltr" rows="3" style="font-family:var(--mono);font-size:11px"></textarea></div>
       <div style="display:flex;gap:6px;flex-wrap:wrap">
-        <button class="btn btn-acc" onclick="saveRunnerCfg()">حفظ</button>
-        <button class="btn" onclick="probeRunner()">فحص وجلب اللغات</button>
+        <button class="btn btn-acc" onclick="saveRunnerCfg()">💾 حفظ</button>
+        <button class="btn" onclick="probeRunner()">🔍 فحص وجلب اللغات</button>
       </div>
       <div id="cfgProbeOut" class="ltr" style="font-family:var(--mono);font-size:11px;color:var(--muted);white-space:pre-wrap;max-height:110px;overflow:auto"></div>
     </div>
@@ -414,9 +420,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--acc)}
       <div style="font-size:11.5px;color:var(--muted)">تمت محاولة التنزيل المباشر. لو WebView لم يحفظ الملف تلقائياً، استخدم النسخ أو المشاركة:</div>
       <textarea id="expPreview" class="ltr" rows="7" readonly style="font-family:var(--mono);font-size:11px"></textarea>
       <div style="display:flex;gap:6px;flex-wrap:wrap">
-        <button class="btn btn-acc" id="expCopyBtn" onclick="copyText(document.getElementById('expPreview').value)">نسخ الكل</button>
-        <button class="btn" onclick="shareExportFile()">مشاركة</button>
-        <button class="btn" onclick="retryDownload()">تنزيل مجدداً</button>
+        <button class="btn btn-acc" id="expCopyBtn" onclick="copyText(document.getElementById('expPreview').value)">📋 نسخ الكل</button>
+        <button class="btn" onclick="shareExportFile()">📤 مشاركة</button>
+        <button class="btn" onclick="retryDownload()">⬇ تنزيل مجدداً</button>
       </div>
     </div>
   </div>
@@ -426,10 +432,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--acc)}
   <div class="modal">
     <div class="modal-hdr"><span>نسخ احتياطي لكل المشاريع</span><button onclick="document.getElementById('backupModal').classList.remove('open')">✖</button></div>
     <div class="modal-body">
-      <div style="font-size:12px;color:var(--muted)">يحفظ ملفات المحرر، مشاريع الرسم، الألعاب، الصوت، وإعدادات السيرفر السحابي في ملف JSON واحد.</div>
+      <div style="font-size:12px;color:var(--muted)">يحفظ ملفات المحرر، مشاريع الرسم، الألعاب، الصوت، الآلات المفعلة، وإعدادات السيرفر السحابي في ملف JSON واحد.</div>
       <div style="display:flex;gap:6px;flex-wrap:wrap">
-        <button class="btn btn-acc" onclick="exportAllBackup()">تصدير Backup</button>
-        <button class="btn" onclick="importAllBackup()">استيراد Backup</button>
+        <button class="btn btn-acc" onclick="exportAllBackup()">⬇ تصدير Backup</button>
+        <button class="btn" onclick="importAllBackup()">📂 استيراد Backup</button>
       </div>
     </div>
   </div>
@@ -473,7 +479,7 @@ function switchTab(tab){
   $("view-"+tab).classList.add("active");
 }
 function escAttr(s){ return String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
-function safeTagClose(s){ return String(s).replace(/<\/script/gi,"<\/script"); }
+function safeTagClose(s){ return String(s).replace(/<\/script/gi,"<\\/script"); }
 
 let _lastExport=null;
 function triggerBlobDownload(filename, blob){
@@ -523,17 +529,17 @@ function pickLocalFile(accept, cb){
 function openBackupModal(){ $("backupModal").classList.add("open"); }
 function exportAllBackup(){
   exportFile("peaks_engine_backup.json", JSON.stringify({
-    app:"PeaksEngine", version:"3.3", exportedAt:new Date().toISOString(),
+    app:"PeaksEngine", version:"3.1", exportedAt:new Date().toISOString(),
     ideFiles:LS.get("pe3_ide_files",null), runnerCfg:LS.get("pe3_runner_cfg",null),
-    canvasProjs:LS.get("pe3_canvas_projs",null), games:LS.get("pe3_games",null), musicProjs:LS.get("pe3_music_projs",null),
-    activeInstruments:LS.get("pe3_inst_active",["piano"])
+    canvasProjs:LS.get("pe3_canvas_projs",null), games:LS.get("pe3_games",null),
+    musicProjs:LS.get("pe3_music_projs",null), activeInsts:LS.get("pe3_active_insts",null)
   }, null, 2), "application/json");
 }
 function importAllBackup(){
   pickLocalFile(".json",(name,txt)=>{
     try{
       const d=JSON.parse(txt);
-      ["ideFiles:pe3_ide_files","runnerCfg:pe3_runner_cfg","canvasProjs:pe3_canvas_projs","games:pe3_games","musicProjs:pe3_music_projs","activeInstruments:pe3_inst_active"].forEach(p=>{
+      ["ideFiles:pe3_ide_files","runnerCfg:pe3_runner_cfg","canvasProjs:pe3_canvas_projs","games:pe3_games","musicProjs:pe3_music_projs","activeInsts:pe3_active_insts"].forEach(p=>{
         const [a,b]=p.split(":"); if(d[a]) LS.set(b,d[a]);
       });
       toast("تم الاستيراد — جاري التحديث..."); setTimeout(()=>location.reload(),600);
@@ -541,7 +547,7 @@ function importAllBackup(){
   });
 }
 
-const SYMS=["{","}","(",")","[","]","<",">",";",":","=","==","===","!=","=>","->",".",",",'"',"'","`","_","#","$","?","!","&","|","+","-","*","/","%","\"];
+const SYMS=["{","}","(",")","[","]","<",">",";",":","=","==","===","!=","=>","->",".",",",'"',"'","`","_","#","$","?","!","&","|","+","-","*","/","%","\\"];
 function createCodeEditor(hostId, onChange){
   const host=$(hostId); host.innerHTML="";
   const tools=document.createElement("div"); tools.className="bar"; tools.style.cssText="padding:3px 6px;gap:4px";
@@ -555,9 +561,7 @@ function createCodeEditor(hostId, onChange){
   ta.setAttribute("autocorrect","off"); ta.setAttribute("autocapitalize","off"); ta.setAttribute("spellcheck","false"); ta.setAttribute("autocomplete","off");
   body.append(gutter,ta); host.append(tools,symbar,findbar,body);
   let fz=13, lastLines=1, fPos=0;
-  const updLines=()=>{ const c=ta.value.split("
-").length; if(c===lastLines) return; lastLines=c; let s=""; for(let i=1;i<=c;i++) s+=i+"
-"; gutter.textContent=s; };
+  const updLines=()=>{ const c=ta.value.split("\n").length; if(c===lastLines) return; lastLines=c; let s=""; for(let i=1;i<=c;i++) s+=i+"\n"; gutter.textContent=s; };
   const ins=(str)=>{
     ta.focus(); const s=ta.selectionStart??ta.value.length, e=ta.selectionEnd??s;
     if(ta.setRangeText) ta.setRangeText(str,s,e,"end");
@@ -570,11 +574,9 @@ function createCodeEditor(hostId, onChange){
   ta.addEventListener("keydown",ev=>{
     if(ev.key==="Tab"){ ev.preventDefault(); ins("    "); }
     else if(ev.key==="Enter"){
-      const b=ta.value.slice(0,ta.selectionStart), ln=b.slice(b.lastIndexOf("
-")+1);
-      const ind=(ln.match(/^[ 	]*/)||[""])[0], ext=/[{:(]$|then$|do$|else$/.test(ln.trim())?"    ":"";
-      if(ind||ext){ ev.preventDefault(); ins("
-"+ind+ext); }
+      const b=ta.value.slice(0,ta.selectionStart), ln=b.slice(b.lastIndexOf("\n")+1);
+      const ind=(ln.match(/^[ \t]*/)||[""])[0], ext=/[{:(]$|\bthen$|\bdo$|\belse$/.test(ln.trim())?"    ":"";
+      if(ind||ext){ ev.preventDefault(); ins("\n"+ind+ext); }
     }
   });
   tools.querySelector(".t-m").onclick=()=>{ fz=Math.max(10,fz-1); ta.style.fontSize=gutter.style.fontSize=fz+"px"; };
@@ -656,50 +658,20 @@ function sendLessonToIDE(secId,code){
 }
 
 const LANG_INFO={
-  javascript:{label:"JavaScript (محلي أوفلاين)",ext:"js",starter:`console.log("مرحباً من Peak's Engine v3.3!");
-const arr = [1, 2, 3, 4, 5];
-console.log("المجموع:", arr.reduce((a,b)=>a+b, 0));
-`},
-  html:{label:"HTML / CSS / JS (معاينة حية)",ext:"html",starter:`<!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><style>
-body{background:#0f172a;color:#fff;font-family:sans-serif;text-align:center;padding:30px}
-button{padding:10px 18px;border:0;border-radius:10px;background:#6366f1;color:#fff;font-size:15px}
-</style></head><body>
-<h2>موقع / تطبيق حيّ</h2><button id="b">اضغط: 0</button>
-<script>let c=0;b.onclick=()=>{c++;b.textContent="اضغط: "+c;console.log("click",c);};<\/script></body></html>`},
-  python:{label:"Python (سحابي)",ext:"py",piston:"python",starter:`for i in range(1, 6):
-    print(i, "تربيع =", i * i)
-`},
-  cpp:{label:"C++ (سحابي)",ext:"cpp",piston:"c++",starter:`#include <iostream>
-int main(){
-    std::cout << "Hello from C++!\n";
-    return 0;
-}
-`},
-  lua:{label:"Lua (سحابي)",ext:"lua",piston:"lua",starter:`for i = 1, 5 do print("Step " .. i) end
-`},
-  c:{label:"C (سحابي)",ext:"c",piston:"c",starter:`#include <stdio.h>
-int main(){ printf("Hello C!\n"); return 0; }
-`},
-  java:{label:"Java (سحابي)",ext:"java",piston:"java",starter:`public class Main{ public static void main(String[] a){ System.out.println("Hello Java!"); } }
-`},
-  kotlin:{label:"Kotlin (سحابي)",ext:"kt",piston:"kotlin",starter:`fun main(){ println("Hello Kotlin!") }
-`},
-  typescript:{label:"TypeScript (سحابي)",ext:"ts",piston:"typescript",starter:`const add=(a:number,b:number)=>a+b;
-console.log(add(10,32));
-`},
-  go:{label:"Go (سحابي)",ext:"go",piston:"go",starter:`package main
-import "fmt"
-func main(){ fmt.Println("Hello Go!") }
-`},
-  rust:{label:"Rust (سحابي)",ext:"rs",piston:"rust",starter:`fn main(){ println!("Hello Rust!"); }
-`},
-  php:{label:"PHP (سحابي)",ext:"php",piston:"php",starter:`<?php echo "Hello PHP!\n";
-`},
-  bash:{label:"Bash (سحابي)",ext:"sh",piston:"bash",starter:`echo "Peak's Engine Bash"
-`},
-  node:{label:"Node.js (سحابي)",ext:"js",piston:"javascript",starter:`console.log("Node:", process.version);
-`}
+  javascript:{label:"JavaScript (محلي أوفلاين)",ext:"js",starter:`console.log("مرحباً من Peak's Engine v3.1!");\nconst arr = [1, 2, 3, 4, 5];\nconsole.log("المجموع:", arr.reduce((a,b)=>a+b, 0));\n`},
+  html:{label:"HTML / CSS / JS (معاينة حية)",ext:"html",starter:`<!DOCTYPE html>\n<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><style>\nbody{background:#0f172a;color:#fff;font-family:sans-serif;text-align:center;padding:30px}\nbutton{padding:10px 18px;border:0;border-radius:10px;background:#6366f1;color:#fff;font-size:15px}\n</style></head><body>\n<h2>موقع / تطبيق حيّ</h2><button id="b">اضغط: 0</button>\n<script>let c=0;b.onclick=()=>{c++;b.textContent="اضغط: "+c;console.log("click",c);};<\/script></body></html>`},
+  python:{label:"Python (سحابي)",ext:"py",piston:"python",starter:`for i in range(1, 6):\n    print(i, "تربيع =", i * i)\n`},
+  cpp:{label:"C++ (سحابي)",ext:"cpp",piston:"c++",starter:`#include <iostream>\nint main(){\n    std::cout << "Hello from C++!\\n";\n    return 0;\n}\n`},
+  lua:{label:"Lua (سحابي)",ext:"lua",piston:"lua",starter:`for i = 1, 5 do print("Step " .. i) end\n`},
+  c:{label:"C (سحابي)",ext:"c",piston:"c",starter:`#include <stdio.h>\nint main(){ printf("Hello C!\\n"); return 0; }\n`},
+  java:{label:"Java (سحابي)",ext:"java",piston:"java",starter:`public class Main{ public static void main(String[] a){ System.out.println("Hello Java!"); } }\n`},
+  kotlin:{label:"Kotlin (سحابي)",ext:"kt",piston:"kotlin",starter:`fun main(){ println("Hello Kotlin!") }\n`},
+  typescript:{label:"TypeScript (سحابي)",ext:"ts",piston:"typescript",starter:`const add=(a:number,b:number)=>a+b;\nconsole.log(add(10,32));\n`},
+  go:{label:"Go (سحابي)",ext:"go",piston:"go",starter:`package main\nimport "fmt"\nfunc main(){ fmt.Println("Hello Go!") }\n`},
+  rust:{label:"Rust (سحابي)",ext:"rs",piston:"rust",starter:`fn main(){ println!("Hello Rust!"); }\n`},
+  php:{label:"PHP (سحابي)",ext:"php",piston:"php",starter:`<?php echo "Hello PHP!\\n";\n`},
+  bash:{label:"Bash (سحابي)",ext:"sh",piston:"bash",starter:`echo "Peak's Engine Bash"\n`},
+  node:{label:"Node.js (سحابي)",ext:"js",piston:"javascript",starter:`console.log("Node:", process.version);\n`}
 };
 const DEF_JMAP={python:71,cpp:54,c:50,lua:64,java:62,kotlin:78,typescript:74,go:60,rust:73,php:68,bash:46,node:63,javascript:63};
 const DEF_RCFG={provider:"piston",url:"https://emkc.org/api/v2/piston/execute",key:"",host:"",timeout:15000,judgeMap:DEF_JMAP,pistonVersions:{}};
@@ -778,14 +750,11 @@ async function probeRunner(){
       const list=await r.json(), map={};
       list.forEach(i=>{ if(!map[i.language]) map[i.language]=i.version; (i.aliases||[]).forEach(al=>{ if(!map[al]) map[al]=i.version; }); });
       runnerCfg.pistonVersions=map; LS.set("pe3_runner_cfg",runnerCfg);
-      out.textContent="متصل! "+list.length+" لغة:
-"+list.slice(0,25).map(x=>x.language+" "+x.version).join(", ");
+      out.textContent="متصل! "+list.length+" لغة:\n"+list.slice(0,25).map(x=>x.language+" "+x.version).join(", ");
     } else if(p==="judge0"){
       const r=await fetch(raw.replace(/\/+$/,"").replace(/\/submissions.*$/,"")+"/languages",{headers:h});
       if(!r.ok) throw new Error("HTTP "+r.status);
-      const list=await r.json(); out.textContent="متصل! "+list.length+" لغة:
-"+list.slice(0,25).map(x=>x.id+": "+x.name).join("
-");
+      const list=await r.json(); out.textContent="متصل! "+list.length+" لغة:\n"+list.slice(0,25).map(x=>x.id+": "+x.name).join("\n");
     } else out.textContent="Custom API جاهز — اضغط تشغيل لاختباره.";
   }catch(e){ out.textContent="تعذر الفحص: "+e.message; }
 }
@@ -832,8 +801,7 @@ async function runIDE(){
     if(ideRunToken!==token) return;
     const ms=Math.round(performance.now()-t0);
     if(runnerCfg.provider==="piston"){
-      if(d?.compile?.output&&d.compile.code!==0) appendLog("ideConsole","compile","[Compile]
-"+d.compile.output);
+      if(d?.compile?.output&&d.compile.code!==0) appendLog("ideConsole","compile","[Compile]\n"+d.compile.output);
       if(d?.run?.stdout) appendLog("ideConsole","log",d.run.stdout);
       if(d?.run?.stderr) appendLog("ideConsole","stderr",d.run.stderr);
       if(!d?.run?.stdout&&!d?.run?.stderr&&!d?.compile?.output) appendLog("ideConsole","info","(لا توجد مخرجات)");
@@ -855,61 +823,16 @@ async function runIDE(){
   }catch(e){
     if(ideRunToken!==token) return;
     $("ideStatus").textContent="خطأ";
-    appendLog("ideConsole","error",e.name==="AbortError"?"انتهى الوقت أو أُوقف الطلب.":"فشل الاتصال: "+e.message+"
-راجع زر [الربط السحابي] لتبديل السيرفر أو إضافة مفتاح.");
+    appendLog("ideConsole","error",e.name==="AbortError"?"انتهى الوقت أو أُوقف الطلب.":"فشل الاتصال: "+e.message+"\nراجع زر [الربط السحابي] لتبديل السيرفر أو إضافة مفتاح.");
   }finally{ clearTimeout(tm); ideAbort=null; }
 }
 
 const CV_STARTERS={
-  blank:`ctx.fillStyle="#0b0d13"; ctx.fillRect(0,0,W,H);
-ctx.fillStyle="#818cf8"; ctx.font="bold 26px sans-serif"; ctx.textAlign="center";
-ctx.fillText("ارسم أي شيء هنا", W/2, H/2);
-`,
-  anim:`let t=0;
-function draw(){
-  t+=0.03; ctx.fillStyle="rgba(11,13,19,0.18)"; ctx.fillRect(0,0,W,H);
-  for(let i=0;i<60;i++){
-    const a=t+i*0.24, r=40+i*2.6;
-    ctx.fillStyle=\`hsl(\${(i*6+t*60)%360},90%,60%)\`;
-    ctx.beginPath(); ctx.arc(W/2+Math.cos(a*1.3)*r, H/2+Math.sin(a*2)*r*0.7, 4+Math.sin(t+i)*2, 0, Math.PI*2); ctx.fill();
-  }
-  requestAnimationFrame(draw);
-}
-draw();
-`,
-  particles:`const pts=Array.from({length:110},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-0.5)*2,vy:(Math.random()-0.5)*2,r:2+Math.random()*2}));
-function loop(){
-  ctx.fillStyle="#07090f"; ctx.fillRect(0,0,W,H);
-  for(const p of pts){
-    if(MOUSE.down){ const dx=MOUSE.x-p.x,dy=MOUSE.y-p.y,d=Math.hypot(dx,dy)+1; p.vx+=dx/d*0.35; p.vy+=dy/d*0.35; }
-    p.x+=p.vx; p.y+=p.vy; p.vx*=0.98; p.vy*=0.98;
-    if(p.x<0||p.x>W) p.vx*=-1; if(p.y<0||p.y>H) p.vy*=-1;
-    ctx.fillStyle="#38bdf8"; ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill();
-  }
-  requestAnimationFrame(loop);
-}
-loop();
-`,
-  pixels:`const img=ctx.createImageData(W,H), d=img.data;
-for(let y=0;y<H;y++) for(let x=0;x<W;x++){
-  const i=(y*W+x)*4; d[i]=(x^y)&255; d[i+1]=127+127*Math.sin(x*0.04); d[i+2]=127+127*Math.cos(y*0.04); d[i+3]=255;
-}
-ctx.putImageData(img,0,0);
-`,
-  webgl:`const gl=canvas.getContext("webgl",{preserveDrawingBuffer:true});
-if(!gl) log("WebGL غير مدعوم"); else {
-  const mk=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o;};
-  const pr=gl.createProgram();
-  gl.attachShader(pr,mk(gl.VERTEX_SHADER,"attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}"));
-  gl.attachShader(pr,mk(gl.FRAGMENT_SHADER,"precision mediump float;uniform float t;uniform vec2 r;void main(){vec2 u=(gl_FragCoord.xy-.5*r)/r.y;vec3 c=.5+.5*cos(t+length(u)*10.+vec3(0,2,4));gl_FragColor=vec4(c,1.);}"));
-  gl.linkProgram(pr); gl.useProgram(pr);
-  const b=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,b); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
-  const loc=gl.getAttribLocation(pr,"p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
-  const ut=gl.getUniformLocation(pr,"t"), ur=gl.getUniformLocation(pr,"r");
-  gl.viewport(0,0,W,H); gl.uniform2f(ur,W,H); const s=performance.now();
-  (function f(){ gl.uniform1f(ut,(performance.now()-s)/1000); gl.drawArrays(gl.TRIANGLE_STRIP,0,4); requestAnimationFrame(f); })();
-}
-`
+  blank:`ctx.fillStyle="#0b0d13"; ctx.fillRect(0,0,W,H);\nctx.fillStyle="#818cf8"; ctx.font="bold 26px sans-serif"; ctx.textAlign="center";\nctx.fillText("ارسم أي شيء هنا", W/2, H/2);\n`,
+  anim:`let t=0;\nfunction draw(){\n  t+=0.03; ctx.fillStyle="rgba(11,13,19,0.18)"; ctx.fillRect(0,0,W,H);\n  for(let i=0;i<60;i++){\n    const a=t+i*0.24, r=40+i*2.6;\n    ctx.fillStyle=\`hsl(\${(i*6+t*60)%360},90%,60%)\`;\n    ctx.beginPath(); ctx.arc(W/2+Math.cos(a*1.3)*r, H/2+Math.sin(a*2)*r*0.7, 4+Math.sin(t+i)*2, 0, Math.PI*2); ctx.fill();\n  }\n  requestAnimationFrame(draw);\n}\ndraw();\n`,
+  particles:`const pts=Array.from({length:110},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-0.5)*2,vy:(Math.random()-0.5)*2,r:2+Math.random()*2}));\nfunction loop(){\n  ctx.fillStyle="#07090f"; ctx.fillRect(0,0,W,H);\n  for(const p of pts){\n    if(MOUSE.down){ const dx=MOUSE.x-p.x,dy=MOUSE.y-p.y,d=Math.hypot(dx,dy)+1; p.vx+=dx/d*0.35; p.vy+=dy/d*0.35; }\n    p.x+=p.vx; p.y+=p.vy; p.vx*=0.98; p.vy*=0.98;\n    if(p.x<0||p.x>W) p.vx*=-1; if(p.y<0||p.y>H) p.vy*=-1;\n    ctx.fillStyle="#38bdf8"; ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill();\n  }\n  requestAnimationFrame(loop);\n}\nloop();\n`,
+  pixels:`const img=ctx.createImageData(W,H), d=img.data;\nfor(let y=0;y<H;y++) for(let x=0;x<W;x++){\n  const i=(y*W+x)*4; d[i]=(x^y)&255; d[i+1]=127+127*Math.sin(x*0.04); d[i+2]=127+127*Math.cos(y*0.04); d[i+3]=255;\n}\nctx.putImageData(img,0,0);\n`,
+  webgl:`const gl=canvas.getContext("webgl",{preserveDrawingBuffer:true});\nif(!gl) log("WebGL غير مدعوم"); else {\n  const mk=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o;};\n  const pr=gl.createProgram();\n  gl.attachShader(pr,mk(gl.VERTEX_SHADER,"attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}"));\n  gl.attachShader(pr,mk(gl.FRAGMENT_SHADER,"precision mediump float;uniform float t;uniform vec2 r;void main(){vec2 u=(gl_FragCoord.xy-.5*r)/r.y;vec3 c=.5+.5*cos(t+length(u)*10.+vec3(0,2,4));gl_FragColor=vec4(c,1.);}"));\n  gl.linkProgram(pr); gl.useProgram(pr);\n  const b=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,b); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);\n  const loc=gl.getAttribLocation(pr,"p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);\n  const ut=gl.getUniformLocation(pr,"t"), ur=gl.getUniformLocation(pr,"r");\n  gl.viewport(0,0,W,H); gl.uniform2f(ur,W,H); const s=performance.now();\n  (function f(){ gl.uniform1f(ut,(performance.now()-s)/1000); gl.drawArrays(gl.TRIANGLE_STRIP,0,4); requestAnimationFrame(f); })();\n}\n`
 };
 let cvProjs=LS.get("pe3_canvas_projs",null)||[{id:uid(),name:"موجة نيون 2D",mode:"2d",w:512,h:512,transparent:false,code:CV_STARTERS.anim}];
 let cvActiveId=cvProjs[0].id, cvRunToken=null, cvPaused=false, cvRecActive=false;
@@ -972,54 +895,13 @@ function cvToggleRec(){ if(!cvRunToken){ toast("شغّل الرسم أولاً")
 function cvExportHTML(){ const p=getCvProj(); exportFile((p.name.replace(/\s+/g,"_")||"canvas")+".html",buildCanvasHTML(cvEditor.value,$("cvMode").value,Number($("cvW").value)||512,Number($("cvH").value)||512,p.transparent,null),"text/html;charset=utf-8"); }
 
 const GM_STARTERS={
-  blank:{mode:"js",files:[{id:"f1",name:"main.js",code:`let x=W/2, y=H/2;
-createLoop((dt)=>{
-  const sp=220;
-  x+=((INPUT.right?1:0)-(INPUT.left?1:0))*sp*dt;
-  y+=((INPUT.down?1:0)-(INPUT.up?1:0))*sp*dt;
-},()=>{
-  ctx.fillStyle="#0b0d13"; ctx.fillRect(0,0,W,H);
-  ctx.fillStyle="#22c55e"; ctx.fillRect(x-16,y-16,32,32);
-  ctx.fillStyle="#fff"; ctx.font="14px sans-serif"; ctx.fillText("ابدأ ببناء لعبتك!",12,24);
-});
-`}]},
+  blank:{mode:"js",files:[{id:"f1",name:"main.js",code:`let x=W/2, y=H/2;\ncreateLoop((dt)=>{\n  const sp=220;\n  x+=((INPUT.right?1:0)-(INPUT.left?1:0))*sp*dt;\n  y+=((INPUT.down?1:0)-(INPUT.up?1:0))*sp*dt;\n},()=>{\n  ctx.fillStyle="#0b0d13"; ctx.fillRect(0,0,W,H);\n  ctx.fillStyle="#22c55e"; ctx.fillRect(x-16,y-16,32,32);\n  ctx.fillStyle="#fff"; ctx.font="14px sans-serif"; ctx.fillText("ابدأ ببناء لعبتك!",12,24);\n});\n`}]},
   platformer:{mode:"js",files:[
-    {id:"f1",name:"entities.js",code:`function makeWorld(){
-  return {
-    score:0, hp:3, over:false, win:false, inv:0,
-    player:{x:40,y:240,w:24,h:28,vx:0,vy:0,grounded:false},
-    plats:[{x:0,y:320,w:640,h:40},{x:120,y:250,w:110,h:14},{x:290,y:200,w:120,h:14},{x:460,y:150,w:130,h:14}],
-    enemies:[{x:150,y:226,w:24,h:24,vx:65,min:120,max:206,alive:true},{x:320,y:176,w:24,h:24,vx:-75,min:290,max:386,alive:true},{x:380,y:296,w:24,h:24,vx:90,min:180,max:590,alive:true}],
-    coins:[{x:170,y:225,got:false},{x:350,y:175,got:false},{x:520,y:125,got:false},{x:560,y:125,got:false}]
-  };
-}
-function hit(a,b){ return a.x<b.x+b.w && a.x+a.w>b.x && a.y<b.y+b.h && a.y+a.h>b.y; }
-`},
-    {id:"f2",name:"main.js",code:`let g=makeWorld();
-createLoop((dt)=>{
-  if(g.over||g.win){ if(INPUT.start||INPUT.a) g=makeWorld(); return; }
-  const p=g.player; if(g.inv>0) g.inv-=dt;
-  p.vx=((INPUT.right?1:0)-(INPUT.left?1:0))*210;
-  if((INPUT.a||INPUT.up)&&p.grounded){ p.vy=-440; p.grounded=false; }
-  p.vy+=1100*dt; p.x=Math.max(0,Math.min(W-p.w,p.x+p.vx*dt)); p.y+=p.vy*dt; p.grounded=false;
-  for(const pl of g.plats){ if(hit(p,pl)&&p.vy>=0&&p.y+p.h-p.vy*dt<=pl.y+8){ p.y=pl.y-p.h; p.vy=0; p.grounded=true; } }
-  for(const c of g.coins){ if(!c.got&&Math.hypot(p.x+p.w/2-c.x,p.y+p.h/2-c.y)<20){ c.got=true; g.score+=50; } }
-  for(const e of g.enemies){
-    if(!e.alive) continue; e.x+=e.vx*dt; if(e.x<e.min||e.x>e.max) e.vx*=-1;
-    if(hit(p,e)){ if(p.vy>40&&p.y+p.h-p.vy*dt<e.y+12){ e.alive=false; p.vy=-280; g.score+=100; } else if(g.inv<=0){ g.hp--; g.inv=1.2; p.vy=-200; if(g.hp<=0) g.over=true; } }
-  }
-  if(g.coins.every(c=>c.got)) g.win=true;
-},()=>{
-  ctx.fillStyle="#0d1324"; ctx.fillRect(0,0,W,H);
-  ctx.fillStyle="#334155"; for(const pl of g.plats) ctx.fillRect(pl.x,pl.y,pl.w,pl.h);
-  ctx.fillStyle="#facc15"; for(const c of g.coins) if(!c.got){ ctx.beginPath(); ctx.arc(c.x,c.y,8,0,Math.PI*2); ctx.fill(); }
-  ctx.fillStyle="#ef4444"; for(const e of g.enemies) if(e.alive) ctx.fillRect(e.x,e.y,e.w,e.h);
-  if(g.inv<=0||Math.floor(g.inv*10)%2===0){ ctx.fillStyle="#22c55e"; ctx.fillRect(g.player.x,g.player.y,g.player.w,g.player.h); }
-  ctx.fillStyle="#fff"; ctx.font="bold 15px sans-serif"; ctx.fillText("Score: "+g.score+"   HP: "+g.hp,12,24);
-  if(g.over||g.win){ ctx.fillStyle="rgba(0,0,0,.6)"; ctx.fillRect(0,0,W,H); ctx.fillStyle=g.win?"#4ade80":"#f87171"; ctx.font="bold 26px sans-serif"; ctx.textAlign="center"; ctx.fillText(g.win?"فزت! A للإعادة":"خسرت! A للإعادة",W/2,H/2); ctx.textAlign="left"; }
-});
-`}
-  ]}
+    {id:"f1",name:"entities.js",code:`function makeWorld(){\n  return {\n    score:0, hp:3, over:false, win:false, inv:0,\n    player:{x:40,y:240,w:24,h:28,vx:0,vy:0,grounded:false},\n    plats:[{x:0,y:320,w:640,h:40},{x:120,y:250,w:110,h:14},{x:290,y:200,w:120,h:14},{x:460,y:150,w:130,h:14}],\n    enemies:[{x:150,y:226,w:24,h:24,vx:65,min:120,max:206,alive:true},{x:320,y:176,w:24,h:24,vx:-75,min:290,max:386,alive:true},{x:380,y:296,w:24,h:24,vx:90,min:180,max:590,alive:true}],\n    coins:[{x:170,y:225,got:false},{x:350,y:175,got:false},{x:520,y:125,got:false},{x:560,y:125,got:false}]\n  };\n}\nfunction hit(a,b){ return a.x<b.x+b.w && a.x+a.w>b.x && a.y<b.y+b.h && a.y+a.h>b.y; }\n`},
+    {id:"f2",name:"main.js",code:`let g=makeWorld();\ncreateLoop((dt)=>{\n  if(g.over||g.win){ if(INPUT.start||INPUT.a) g=makeWorld(); return; }\n  const p=g.player; if(g.inv>0) g.inv-=dt;\n  p.vx=((INPUT.right?1:0)-(INPUT.left?1:0))*210;\n  if((INPUT.a||INPUT.up)&&p.grounded){ p.vy=-440; p.grounded=false; }\n  p.vy+=1100*dt; p.x=Math.max(0,Math.min(W-p.w,p.x+p.vx*dt)); p.y+=p.vy*dt; p.grounded=false;\n  for(const pl of g.plats){ if(hit(p,pl)&&p.vy>=0&&p.y+p.h-p.vy*dt<=pl.y+8){ p.y=pl.y-p.h; p.vy=0; p.grounded=true; } }\n  for(const c of g.coins){ if(!c.got&&Math.hypot(p.x+p.w/2-c.x,p.y+p.h/2-c.y)<20){ c.got=true; g.score+=50; } }\n  for(const e of g.enemies){\n    if(!e.alive) continue; e.x+=e.vx*dt; if(e.x<e.min||e.x>e.max) e.vx*=-1;\n    if(hit(p,e)){ if(p.vy>40&&p.y+p.h-p.vy*dt<e.y+12){ e.alive=false; p.vy=-280; g.score+=100; } else if(g.inv<=0){ g.hp--; g.inv=1.2; p.vy=-200; if(g.hp<=0) g.over=true; } }\n  }\n  if(g.coins.every(c=>c.got)) g.win=true;\n},()=>{\n  ctx.fillStyle="#0d1324"; ctx.fillRect(0,0,W,H);\n  ctx.fillStyle="#334155"; for(const pl of g.plats) ctx.fillRect(pl.x,pl.y,pl.w,pl.h);\n  ctx.fillStyle="#facc15"; for(const c of g.coins) if(!c.got){ ctx.beginPath(); ctx.arc(c.x,c.y,8,0,Math.PI*2); ctx.fill(); }\n  ctx.fillStyle="#ef4444"; for(const e of g.enemies) if(e.alive) ctx.fillRect(e.x,e.y,e.w,e.h);\n  if(g.inv<=0||Math.floor(g.inv*10)%2===0){ ctx.fillStyle="#22c55e"; ctx.fillRect(g.player.x,g.player.y,g.player.w,g.player.h); }\n  ctx.fillStyle="#fff"; ctx.font="bold 15px sans-serif"; ctx.fillText("Score: "+g.score+"   HP: "+g.hp,12,24);\n  if(g.over||g.win){ ctx.fillStyle="rgba(0,0,0,.6)"; ctx.fillRect(0,0,W,H); ctx.fillStyle=g.win?"#4ade80":"#f87171"; ctx.font="bold 26px sans-serif"; ctx.textAlign="center"; ctx.fillText(g.win?"فزت! A للإعادة":"خسرت! A للإعادة",W/2,H/2); ctx.textAlign="left"; }\n});\n`}
+  ]},
+  shooter:{mode:"js",files:[{id:"f1",name:"main.js",code:`let p={x:W/2,y:H/2}, bullets=[], enemies=[], spawn=0, cd=0, score=0, hp=100;\ncreateLoop((dt)=>{\n  if(hp<=0){ if(INPUT.start||INPUT.a){ bullets=[]; enemies=[]; score=0; hp=100; p={x:W/2,y:H/2}; } return; }\n  p.x=Math.max(12,Math.min(W-12,p.x+((INPUT.right?1:0)-(INPUT.left?1:0))*220*dt));\n  p.y=Math.max(12,Math.min(H-12,p.y+((INPUT.down?1:0)-(INPUT.up?1:0))*220*dt));\n  cd-=dt; spawn-=dt;\n  if((INPUT.a||INPUT.pointerDown)&&cd<=0){ cd=0.16; const a=Math.atan2(INPUT.pointerY-p.y,INPUT.pointerX-p.x); bullets.push({x:p.x,y:p.y,vx:Math.cos(a)*460,vy:Math.sin(a)*460}); }\n  if(spawn<=0){ spawn=Math.max(0.35,1.1-score*0.002); const s=Math.floor(Math.random()*4); enemies.push({x:s===0?0:s===1?W:Math.random()*W,y:s===2?0:s===3?H:Math.random()*H,sp:75+Math.min(100,score*0.1)}); }\n  for(let i=bullets.length-1;i>=0;i--){ const b=bullets[i]; b.x+=b.vx*dt; b.y+=b.vy*dt; if(b.x<0||b.x>W||b.y<0||b.y>H) bullets.splice(i,1); }\n  for(let i=enemies.length-1;i>=0;i--){\n    const e=enemies[i], a=Math.atan2(p.y-e.y,p.x-e.x); e.x+=Math.cos(a)*e.sp*dt; e.y+=Math.sin(a)*e.sp*dt;\n    if(Math.hypot(e.x-p.x,e.y-p.y)<18){ hp-=10; enemies.splice(i,1); continue; }\n    for(let j=bullets.length-1;j>=0;j--){ if(Math.hypot(e.x-bullets[j].x,e.y-bullets[j].y)<16){ enemies.splice(i,1); bullets.splice(j,1); score+=10; break; } }\n  }\n},()=>{\n  ctx.fillStyle="#070a12"; ctx.fillRect(0,0,W,H);\n  ctx.fillStyle="#38bdf8"; ctx.beginPath(); ctx.arc(p.x,p.y,11,0,Math.PI*2); ctx.fill();\n  ctx.fillStyle="#facc15"; for(const b of bullets) ctx.fillRect(b.x-3,b.y-3,6,6);\n  ctx.fillStyle="#f43f5e"; for(const e of enemies){ ctx.beginPath(); ctx.arc(e.x,e.y,12,0,Math.PI*2); ctx.fill(); }\n  ctx.fillStyle="#fff"; ctx.font="bold 14px sans-serif"; ctx.fillText("Score: "+score+"  HP: "+hp,10,22);\n  if(hp<=0){ ctx.fillStyle="rgba(0,0,0,.65)"; ctx.fillRect(0,0,W,H); ctx.fillStyle="#fb7185"; ctx.font="bold 26px sans-serif"; ctx.textAlign="center"; ctx.fillText("GAME OVER — A للإعادة",W/2,H/2); ctx.textAlign="left"; }\n});\n`}]},
+  boss:{mode:"js",files:[{id:"f1",name:"main.js",code:`let box={x:170,y:150,w:300,h:170}, p={x:320,y:250,hp:100,inv:0}, boss={hp:100,max:100,phase:1,t:0,atkCd:0.9}, orbs=[], st="FIGHT";\nfunction reset(){ p={x:320,y:250,hp:100,inv:0}; boss={hp:100,max:100,phase:1,t:0,atkCd:0.9}; orbs=[]; st="FIGHT"; }\ncreateLoop((dt)=>{\n  if(st!=="FIGHT"){ if(INPUT.a||INPUT.start) reset(); return; }\n  p.x=Math.max(box.x+8,Math.min(box.x+box.w-8,p.x+((INPUT.right?1:0)-(INPUT.left?1:0))*190*dt));\n  p.y=Math.max(box.y+8,Math.min(box.y+box.h-8,p.y+((INPUT.down?1:0)-(INPUT.up?1:0))*190*dt));\n  if(p.inv>0) p.inv-=dt; boss.t+=dt; boss.atkCd-=dt;\n  if(INPUT.b&&boss.t>0.35){ boss.hp-=8; boss.t=0; if(boss.hp<=50) boss.phase=2; if(boss.hp<=0){ boss.hp=0; st="WIN"; } }\n  if(boss.atkCd<=0){\n    boss.atkCd=boss.phase===1?0.7:0.42; const n=boss.phase===1?5:9;\n    for(let i=0;i<n;i++){ const a=Math.PI*2*(i/n)+performance.now()*0.001; orbs.push({x:W/2,y:95,vx:Math.cos(a)*(120+boss.phase*35),vy:Math.sin(a)*(120+boss.phase*35)}); }\n  }\n  for(let i=orbs.length-1;i>=0;i--){ const o=orbs[i]; o.x+=o.vx*dt; o.y+=o.vy*dt; if(o.x<0||o.x>W||o.y<0||o.y>H){ orbs.splice(i,1); continue; } if(p.inv<=0&&Math.hypot(o.x-p.x,o.y-p.y)<12){ p.hp-=12; p.inv=0.8; orbs.splice(i,1); if(p.hp<=0) st="LOSE"; } }\n},()=>{\n  ctx.fillStyle="#050508"; ctx.fillRect(0,0,W,H);\n  ctx.fillStyle=boss.phase===1?"#a855f7":"#ef4444"; ctx.fillRect(W/2-34,56,68,54);\n  ctx.fillStyle="#27272a"; ctx.fillRect(190,22,260,12); ctx.fillStyle="#ef4444"; ctx.fillRect(190,22,260*(boss.hp/boss.max),12);\n  ctx.strokeStyle="#fff"; ctx.lineWidth=3; ctx.strokeRect(box.x,box.y,box.w,box.h);\n  ctx.fillStyle="#fff"; for(const o of orbs){ ctx.beginPath(); ctx.arc(o.x,o.y,6,0,Math.PI*2); ctx.fill(); }\n  if(p.inv<=0||Math.floor(p.inv*12)%2===0){ ctx.fillStyle="#ef4444"; ctx.beginPath(); ctx.arc(p.x,p.y,8,0,Math.PI*2); ctx.fill(); }\n  ctx.fillStyle="#fff"; ctx.font="bold 13px sans-serif"; ctx.fillText("HP: "+p.hp+" | Phase "+boss.phase+" | B للهجوم",14,H-14);\n  if(st!=="FIGHT"){ ctx.fillStyle="rgba(0,0,0,.7)"; ctx.fillRect(0,0,W,H); ctx.fillStyle=st==="WIN"?"#4ade80":"#f87171"; ctx.font="bold 26px sans-serif"; ctx.textAlign="center"; ctx.fillText(st==="WIN"?"هزمت الزعيم! A للإعادة":"سقطت! A للإعادة",W/2,H/2); ctx.textAlign="left"; }\n});\n`}]}
 };
 let games=LS.get("pe3_games",null)||[{id:uid(),name:"منصات + أعداء",mode:"js",w:640,h:360,showPad:true,files:JSON.parse(JSON.stringify(GM_STARTERS.platformer.files))}];
 let gmActiveId=games[0].id, gmActiveFileId=games[0].files[0].id, gmRunToken=null, gmPaused=false;
@@ -1028,7 +910,7 @@ function getGame(){ return games.find(g=>g.id===gmActiveId)||games[0]; }
 function getGmFile(){ const g=getGame(); return g.files.find(f=>f.id===gmActiveFileId)||g.files[0]; }
 function saveGames(){ LS.set("pe3_games",games); }
 function initGameUI(){
-  [["blank","لعبة فارغة"],["platformer","منصات + أعداء"]].forEach(([k,l])=>{ const o=document.createElement("option"); o.value=k; o.textContent=l; $("gmStarter").appendChild(o); });
+  [["blank","لعبة فارغة"],["platformer","منصات + أعداء"],["shooter","قتال موجات Shooter"],["boss","قتال زعيم بمراحل"]].forEach(([k,l])=>{ const o=document.createElement("option"); o.value=k; o.textContent=l; $("gmStarter").appendChild(o); });
   $("gmStarter").onchange=()=>{ const k=$("gmStarter").value; if(!k) return; if(!confirm("استبدال ملفات اللعبة الحالية بقالب "+k+"؟")){ $("gmStarter").value=""; return; } const g=getGame(); g.mode=GM_STARTERS[k].mode; g.files=JSON.parse(JSON.stringify(GM_STARTERS[k].files)); gmActiveFileId=g.files[0].id; saveGames(); syncGmUI(); $("gmStarter").value=""; };
   $("gmMode").onchange=()=>{ getGame().mode=$("gmMode").value; saveGames(); };
   $("gmW").onchange=()=>{ getGame().w=Number($("gmW").value)||640; saveGames(); };
@@ -1053,7 +935,7 @@ function gmMoveFile(dir){
   if(idx<0||ni<0||ni>=g.files.length) return;
   const [it]=g.files.splice(idx,1); g.files.splice(ni,0,it); saveGames(); renderGmTabs();
 }
-function syncGmUI(){ const g=getGame(); $("gmMode").value=g.mode||"js"; $("gmW").value=g.w||640; $("gmH").value=g.h||360; $("gmPadBtn").textContent="أزرار: "+(g.showPad?"نعم":"لا"); $("gpad").classList.toggle("show",!!g.showPad); renderGmTabs(); const f=getGmFile(); $("gmFileLabel").textContent=f.name; gmEditor.value=f.code||""; }
+function syncGmUI(){ const g=getGame(); $("gmMode").value=g.mode||"js"; $("gmW").value=g.w||640; $("gmH").value=g.h||360; $("gmPadBtn").textContent="🎮 "+(g.showPad?"نعم":"لا"); $("gpad").classList.toggle("show",!!g.showPad); renderGmTabs(); const f=getGmFile(); $("gmFileLabel").textContent=f.name; gmEditor.value=f.code||""; }
 function gmNewProj(){ const n=prompt("اسم اللعبة:","لعبة_"+(games.length+1)); if(!n) return; const g={id:uid(),name:n.trim(),mode:"js",w:640,h:360,showPad:true,files:JSON.parse(JSON.stringify(GM_STARTERS.blank.files))}; games.push(g); gmActiveId=g.id; gmActiveFileId=g.files[0].id; saveGames(); renderGmProjs(); syncGmUI(); }
 function gmRenameProj(){ const g=getGame(), n=prompt("الاسم الجديد:",g.name); if(!n) return; g.name=n.trim(); saveGames(); renderGmProjs(); }
 function gmDelProj(){ if(games.length<=1){ toast("آخر لعبة"); return; } if(!confirm("حذف "+getGame().name+"؟")) return; games=games.filter(x=>x.id!==gmActiveId); gmActiveId=games[0].id; gmActiveFileId=games[0].files[0].id; saveGames(); renderGmProjs(); syncGmUI(); }
@@ -1072,20 +954,14 @@ function buildGameHTML(game,token,embedPad){
   const w=Number(game.w)||640, h=Number(game.h)||360, css=[], html=[], js=[];
   game.files.forEach(f=>{ const e=(f.name.split(".").pop()||"").toLowerCase(); if(e==="css") css.push(f.code); else if(e==="html"||e==="htm") html.push(f.code); else js.push(f); });
   if(game.mode==="html"){
-    const raw=html.join("
-")||js.map(j=>j.code).join("
-"), sh=token?buildConsoleShim(token,"game"):"", cs=css.length?`<style>${css.join("
-")}</style>`:"";
+    const raw=html.join("\n")||js.map(j=>j.code).join("\n"), sh=token?buildConsoleShim(token,"game"):"", cs=css.length?`<style>${css.join("\n")}</style>`:"";
     return /<head[^>]*>/i.test(raw)?raw.replace(/<head[^>]*>/i,m=>m+sh+cs):sh+cs+raw;
   }
   const br=token?buildConsoleShim(token,"game"):"";
   const fpsC=token?`fr++;const _n=performance.now();if(_n-lf>=600){parent.postMessage({pe:1,src:"game",id:${JSON.stringify(token)},cmd:"fps",fps:Math.round(fr*1000/(_n-lf))},"*");fr=0;lf=_n;}`:"";
   const pad=embedPad?`<div style="position:fixed;inset:auto 0 8px 0;display:flex;justify-content:space-between;padding:0 12px;pointer-events:none;z-index:20"><div style="display:grid;grid-template-columns:repeat(3,42px);grid-template-rows:repeat(3,42px);gap:4px;pointer-events:auto"><span></span><button class="pb" data-i="up">▲</button><span></span><button class="pb" data-i="left">◀</button><span></span><button class="pb" data-i="right">▶</button><span></span><button class="pb" data-i="down">▼</button><span></span></div><div style="display:flex;gap:8px;align-items:flex-end;pointer-events:auto"><button class="pb" data-i="b">B</button><button class="pb" data-i="a">A</button></div></div><style>.pb{background:rgba(30,41,59,.68);color:#fff;border:1px solid #94a3b8;border-radius:12px;font-weight:800;font-size:15px;min-width:44px;min-height:44px;touch-action:none}</style><script>document.querySelectorAll(".pb").forEach(b=>{b.onpointerdown=e=>{e.preventDefault();INPUT[b.dataset.i]=true};b.onpointerup=b.onpointercancel=e=>{e.preventDefault();INPUT[b.dataset.i]=false};});<\/script>`:"";
-  const scripts=js.map(j=>`<script data-file="${escAttr(j.name)}">${safeTagClose(j.code)}<\/script>`).join("
-");
-  return `<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no"><style>html,body{margin:0;width:100%;height:100%;background:#050608;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none;user-select:none}canvas{max-width:100%;max-height:100%;object-fit:contain;background:#0b0d13;touch-action:none;display:block}${css.join("
-")}</style></head><body><canvas id="c" width="${w}" height="${h}"></canvas>${html.join("
-")}${br}<script>
+  const scripts=js.map(j=>`<script data-file="${escAttr(j.name)}">${safeTagClose(j.code)}<\/script>`).join("\n");
+  return `<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no"><style>html,body{margin:0;width:100%;height:100%;background:#050608;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none;user-select:none}canvas{max-width:100%;max-height:100%;object-fit:contain;background:#0b0d13;touch-action:none;display:block}${css.join("\n")}</style></head><body><canvas id="c" width="${w}" height="${h}"></canvas>${html.join("\n")}${br}<script>
 const canvas=document.getElementById("c"), ctx=canvas.getContext("2d"), W=${w}, H=${h};
 const KEYS={}, INPUT={left:false,right:false,up:false,down:false,a:false,b:false,x:false,y:false,start:false,pointerX:W/2,pointerY:H/2,pointerDown:false};
 const _km={ArrowLeft:"left",KeyA:"left",ArrowRight:"right",KeyD:"right",ArrowUp:"up",KeyW:"up",ArrowDown:"down",KeyS:"down"," ":"a",Space:"a",KeyZ:"b",KeyX:"x",ShiftLeft:"y",Enter:"start"};
@@ -1108,120 +984,69 @@ window.createLoop=(u,d)=>{ let last=performance.now(); (function tk(n){ const dt
 function runGame(){ stopGame(); gmPaused=false; $("gmPauseBtn").textContent="⏸"; clearConsole("gmConsole"); const g=getGame(); g.mode=$("gmMode").value; g.w=Number($("gmW").value)||640; g.h=Number($("gmH").value)||360; saveGames(); gmRunToken=uid(); $("gmFrame").srcdoc=buildGameHTML(g,gmRunToken,false); }
 function gmExportHTML(){ const g=getGame(); exportFile((g.name.replace(/\s+/g,"_")||"game")+".html",buildGameHTML(g,null,true),"text/html;charset=utf-8"); }
 
-/* ------------------------------------------------------------------
-   مختبر الصوت v3.3 Pro Audio — 5 تطويرات Web Audio + دمج الآلات
------------------------------------------------------------------- */
+/* ===== معمل الموسيقى المتعدد الآلات ===== */
 const INSTRUMENTS=[
-  {id:"piano", label:"Piano (بيانو)"},
-  {id:"synth", label:"Warm Synth (سينث)"},
-  {id:"bass808", label:"808 Bass (بيس)"},
-  {id:"cowbell", label:"Cowbell (فونك)"},
-  {id:"guitar", label:"Pluck (جيتار)"},
-  {id:"pad", label:"Pad (أوتار ناعمة)"},
-  {id:"organ", label:"Organ (أورغن)"},
-  {id:"kick", label:"Kick (درام)"},
-  {id:"snare", label:"Snare (ضوضاء)"},
-  {id:"hihat", label:"Hi-Hat (هايهات)"}
+  {id:"piano", label:"🎹 Piano"},
+  {id:"chiptune", label:"⚡ Chiptune"},
+  {id:"synth", label:"🎛 Synth"},
+  {id:"bass", label:"🎸 Bass"},
+  {id:"pad", label:"☁ Pad"},
+  {id:"bell", label:"🔔 Bell"},
+  {id:"drum", label:"🥁 Kick"}
 ];
-let activeInstruments=LS.get("pe3_inst_active",["piano"]);
-if(!Array.isArray(activeInstruments)||!activeInstruments.length) activeInstruments=["piano"];
+let activeInsts=LS.get("pe3_active_insts",["piano","pad"]);
+if(!Array.isArray(activeInsts)) activeInsts=["piano"];
+
+function saveInsts(){ LS.set("pe3_active_insts",activeInsts); }
+function renderInstBar(){
+  const bar=$("instBar"); bar.innerHTML="";
+  INSTRUMENTS.forEach(ins=>{
+    const b=document.createElement("button");
+    b.className="inst-chip"+(activeInsts.includes(ins.id)?" on":"");
+    b.textContent=ins.label;
+    b.onclick=()=>{
+      if(activeInsts.includes(ins.id)){
+        activeInsts=activeInsts.filter(x=>x!==ins.id);
+      } else {
+        activeInsts.push(ins.id);
+      }
+      saveInsts(); renderInstBar(); sendInstsUpdate();
+    };
+    bar.appendChild(b);
+  });
+  const allB=document.createElement("button"); allB.className="inst-util"; allB.textContent="الكل";
+  allB.onclick=()=>{ activeInsts=INSTRUMENTS.map(x=>x.id); saveInsts(); renderInstBar(); sendInstsUpdate(); toast("تم تفعيل كل الآلات"); };
+  const clrB=document.createElement("button"); clrB.className="inst-util"; clrB.textContent="مسح";
+  clrB.onclick=()=>{ activeInsts=[]; saveInsts(); renderInstBar(); sendInstsUpdate(); };
+  bar.append(allB,clrB);
+}
+function sendInstsUpdate(){
+  $("muFrame").contentWindow?.postMessage({pe:1,cmd:"setInsts",list:activeInsts},"*");
+}
 
 const MU_STARTERS={
-  blank:`// 1) استخدم الآلات المفعلة من الشريط العلوي (واحدة أو عدة آلات معاً)
-// أو استدعِ playInstrument("piano", freq("C4"), 0.5, { gain:0.35 })
-scheduleBeat(120, 8, (step, t) => {
-  const notes = ["C4", "E4", "G4", "B4", "C5", "B4", "G4", "E4"];
-  playActive(freq(notes[step % notes.length]), 0.35, { start: t, gain: 0.28, filter: 1800 });
-});
-`,
-  phonk:`// مثال Phonk بدقة ساعة الصوت (audioCtx.currentTime) + Distortion + White Noise Drums
-const cow = ["F#4","F#4",null,"A4","F#4","E4","C#4","E4"];
-const bas = ["F#1",null,null,"F#1",null,"A1",null,"E1"];
-scheduleBeat(140, 16, (step, t) => {
-  const s = step % 8;
-  if (s === 0 || s === 4 || s === 6) playInstrument("kick", 150, 0.2, { start: t, gain: 0.7 });
-  if (s === 2 || s === 6) playInstrument("snare", 1800, 0.14, { start: t, gain: 0.38 });
-  playInstrument("hihat", 7500, 0.04, { start: t, gain: 0.18 });
-  if (cow[s]) playInstrument("cowbell", freq(cow[s]), 0.18, { start: t, gain: 0.26, drive: 35 });
-  if (bas[s]) playInstrument("bass808", freq(bas[s]), 0.32, { start: t, gain: 0.52, drive: 22, filter: 420 });
-});
-`,
-  trance:`// مثال Trance دافئ بفلتر Lowpass + Pad + White Noise Hi-Hat
-const arp = ["A3","C4","E4","A4","G4","E4","C4","G3"];
-scheduleBeat(136, 16, (step, t) => {
-  if (step % 4 === 0) playInstrument("kick", 140, 0.18, { start: t, gain: 0.65 });
-  if (step % 2 === 1) playInstrument("hihat", 8500, 0.045, { start: t, gain: 0.16 });
-  playInstrument("synth", freq(arp[step % arp.length]), 0.16, { start: t, gain: 0.22, filter: 1400, attack: 0.01, release: 0.14 });
-  if (step % 8 === 0) playInstrument("pad", freq("A2"), 1.6, { start: t, gain: 0.18, filter: 900, attack: 0.25, release: 0.45 });
-});
-`,
-  layered:`// عزف دافئ بدمج عدة آلات معاً على كل ضغطة كيبورد
-scheduleBeat(100, 8, (step, t) => {
-  const prog = ["C4","E4","G4","A4","F4","A4","C5","G4"];
-  playActive(freq(prog[step % prog.length]), 0.45, { start: t, gain: 0.24, filter: 1600, attack: 0.012, release: 0.25 });
-});
-`,
-  drums:`// ماكينة إيقاعات بضوضاء بيضاء حقيقية (White Noise)
-scheduleBeat(128, 16, (step, t) => {
-  const s = step % 8;
-  if (s === 0 || s === 3 || s === 4) playInstrument("kick", 150, 0.2, { start: t, gain: 0.72 });
-  if (s === 2 || s === 6) playInstrument("snare", 2200, 0.13, { start: t, gain: 0.42 });
-  playInstrument("hihat", 8000, 0.038, { start: t, gain: 0.18 });
-});
-`
+  blank:`// يعزف كل الآلات المحددة من الشريط أعلاه معاً\nplayInstruments(freq("C4"), 0.35);\nsetTimeout(()=>playInstruments(freq("E4"), 0.35), 320);\nsetTimeout(()=>playInstruments(freq("G4"), 0.55), 640);\n`,
+  layering:`// دمج الآلات المفعّلة في لحن متكرر — جرّب تفعيل/إلغاء أي آلة أثناء التشغيل!\nconst notes=["C4","E4","G4","B4","A4","G4","E4","D4"];\nlet i=0;\nconst tick=()=>{ playInstruments(freq(notes[i%notes.length]), 0.38); i++; };\ntick();\nsetInterval(tick, 340);\n`,
+  chiptune:`const mel=["E4","G4","A4","G4","E4","D4","C4","D4","E4","G4","B4","A4","G4","E4","D4","C4"];\nconst bas=["C3","C3","A2","A2","F2","F2","G2","G2"]; let st=0;\nconst step=()=>{ tone(freq(mel[st%mel.length]),0.16,{type:"square",gain:0.18}); if(st%2===0) tone(freq(bas[Math.floor(st/2)%bas.length]),0.28,{type:"sawtooth",gain:0.16,filter:520}); st++; };\nstep(); setInterval(step,185);\nregisterOffline(3.0,(off,dest)=>{\n  for(let i=0;i<16;i++){ const t=i*0.185,o=off.createOscillator(),g=off.createGain(); o.type="square"; o.frequency.value=freq(mel[i%mel.length]); g.gain.setValueAtTime(0.18,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.16); o.connect(g); g.connect(dest); o.start(t); o.stop(t+0.17); }\n});\n`,
+  drums:`const kick=()=>{ const t=audioCtx.currentTime,o=audioCtx.createOscillator(),g=audioCtx.createGain(); o.frequency.setValueAtTime(150,t); o.frequency.exponentialRampToValueAtTime(42,t+0.12); g.gain.setValueAtTime(0.85,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.18); o.connect(g); g.connect(masterGain); o.start(t); o.stop(t+0.19); };\nlet i=0; setInterval(()=>{ const s=i%8; if(s===0||s===3||s===4) kick(); if(s===2||s===6) noise(0.12,{filter:1800,gain:0.35}); noise(0.04,{filter:6500,type:"highpass",gain:0.18}); i++; },145);\n`,
+  sfx:`const sfx={\n  coin:()=>{ tone(987,0.08,{type:"square",gain:0.2}); setTimeout(()=>tone(1318,0.22,{type:"square",gain:0.2}),80); },\n  jump:()=>{ const t=audioCtx.currentTime,o=audioCtx.createOscillator(),g=audioCtx.createGain(); o.type="square"; o.frequency.setValueAtTime(220,t); o.frequency.exponentialRampToValueAtTime(660,t+0.14); g.gain.setValueAtTime(0.2,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.15); o.connect(g); g.connect(masterGain); o.start(t); o.stop(t+0.16); },\n  laser:()=>{ const t=audioCtx.currentTime,o=audioCtx.createOscillator(),g=audioCtx.createGain(); o.type="sawtooth"; o.frequency.setValueAtTime(980,t); o.frequency.exponentialRampToValueAtTime(140,t+0.18); g.gain.setValueAtTime(0.22,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.19); o.connect(g); g.connect(masterGain); o.start(t); o.stop(t+0.2); },\n  hit:()=>noise(0.18,{filter:600,gain:0.5})\n};\nsfx.coin(); setTimeout(sfx.jump,450); setTimeout(sfx.laser,850); setTimeout(sfx.hit,1250);\nregisterPiano(n=>sfx[Object.keys(sfx)[n.charCodeAt(0)%4]]());\n`
 };
-let muProjs=LS.get("pe3_music_projs",null)||[{id:uid(),name:"Phonk Pro Engine",code:MU_STARTERS.phonk}];
+let muProjs=LS.get("pe3_music_projs",null)||[{id:uid(),name:"دمج الآلات (Layering)",code:MU_STARTERS.layering}];
 let muActiveId=muProjs[0].id, muRunToken=null, muRecActive=false, pendingPiano=null;
 const muEditor=createCodeEditor("muEditorHost",val=>{ const p=getMuProj(); if(p){ p.code=val; saveMu(); } });
 function getMuProj(){ return muProjs.find(x=>x.id===muActiveId)||muProjs[0]; }
 function saveMu(){ LS.set("pe3_music_projs",muProjs); }
-
-function renderInstrumentBar(){
-  const bar=$("instBar"); bar.innerHTML="";
-  const allBtn=document.createElement("button");
-  const isAll = activeInstruments.length===INSTRUMENTS.length;
-  allBtn.className="inst-btn"+(isAll?" active":"");
-  allBtn.textContent="الكل ("+activeInstruments.length+"/"+INSTRUMENTS.length+")";
-  allBtn.onclick=()=>{
-    activeInstruments = isAll ? ["piano"] : INSTRUMENTS.map(x=>x.id);
-    LS.set("pe3_inst_active",activeInstruments);
-    renderInstrumentBar(); syncInstrumentsToFrame();
-    toast(isAll?"تم تحديد البيانو فقط":"تم تفعيل جميع الآلات معاً");
-  };
-  bar.appendChild(allBtn);
-
-  INSTRUMENTS.forEach(inst=>{
-    const b=document.createElement("button");
-    const on=activeInstruments.includes(inst.id);
-    b.className="inst-btn"+(on?" active":"");
-    b.textContent=inst.label;
-    b.onclick=()=>{
-      if(activeInstruments.includes(inst.id)){
-        if(activeInstruments.length===1){ toast("لازم تبقى آلة واحدة على الأقل"); return; }
-        activeInstruments=activeInstruments.filter(x=>x!==inst.id);
-      } else {
-        activeInstruments.push(inst.id);
-      }
-      LS.set("pe3_inst_active",activeInstruments);
-      renderInstrumentBar(); syncInstrumentsToFrame();
-    };
-    bar.appendChild(b);
-  });
-}
-function syncInstrumentsToFrame(){
-  $("muFrame").contentWindow?.postMessage({pe:1,cmd:"setInstruments",list:activeInstruments},"*");
-}
-
 function initMusicUI(){
-  [["blank","قالب فارغ (الآلات المفعّلة)"],["phonk","Phonk Pro (Distortion + 808)"],["trance","Trance Warm (Lowpass + Pad)"],["layered","دمج الآلات (Multi-Layer)"],["drums","درامز White Noise"]].forEach(([k,l])=>{ const o=document.createElement("option"); o.value=k; o.textContent=l; $("muStarter").appendChild(o); });
+  renderInstBar();
+  [["blank","نغمة بالآلات المحددة"],["layering","دمج حي (Layering)"],["chiptune","Chiptune Sequencer"],["drums","ماكينة إيقاعات Drums"],["sfx","بنك مؤثرات SFX"]].forEach(([k,l])=>{ const o=document.createElement("option"); o.value=k; o.textContent=l; $("muStarter").appendChild(o); });
   $("muStarter").onchange=()=>{ const k=$("muStarter").value; if(!k) return; muEditor.value=MU_STARTERS[k]; getMuProj().code=muEditor.value; saveMu(); $("muStarter").value=""; };
-  renderMuProjs(); muEditor.value=getMuProj().code||""; buildPiano(); renderInstrumentBar();
+  renderMuProjs(); muEditor.value=getMuProj().code||""; buildPiano();
 }
 function renderMuProjs(){ const s=$("muProj"); s.innerHTML=""; muProjs.forEach(p=>{ const o=document.createElement("option"); o.value=p.id; o.textContent=p.name; s.appendChild(o); }); s.value=muActiveId; s.onchange=()=>{ muActiveId=s.value; muEditor.value=getMuProj().code||""; }; }
 function muNewProj(){ const n=prompt("اسم مشروع الصوت:","تراك_"+(muProjs.length+1)); if(!n) return; const p={id:uid(),name:n.trim(),code:MU_STARTERS.blank}; muProjs.push(p); muActiveId=p.id; saveMu(); renderMuProjs(); muEditor.value=p.code; }
 function muRenameProj(){ const p=getMuProj(), n=prompt("الاسم الجديد:",p.name); if(!n) return; p.name=n.trim(); saveMu(); renderMuProjs(); }
 function muDelProj(){ if(muProjs.length<=1){ toast("آخر مشروع"); return; } if(!confirm("حذف "+getMuProj().name+"؟")) return; muProjs=muProjs.filter(x=>x.id!==muActiveId); muActiveId=muProjs[0].id; saveMu(); renderMuProjs(); muEditor.value=getMuProj().code||""; }
-function togglePiano(){ const p=$("piano"); p.classList.toggle("show"); $("muPianoBtn").textContent="لوحة المفاتيح: "+(p.classList.contains("show")?"نعم":"لا"); }
+function togglePiano(){ const p=$("piano"); p.classList.toggle("show"); $("muPianoBtn").textContent="🎹 "+(p.classList.contains("show")?"نعم":"لا"); }
 function buildPiano(){
   const wrap=document.createElement("div"); wrap.className="pkey-wrap";
   const ws=["C","D","E","F","G","A","B"], sh={C:"C#",D:"D#",F:"F#",G:"G#",A:"A#"};
@@ -1245,184 +1070,78 @@ function triggerPiano(note){
 }
 function sendMusicVol(){ $("muFrame").contentWindow?.postMessage({pe:1,cmd:"vol",value:Number($("muVol").value)},"*"); }
 function stopMusic(){ muRunToken=null; muRecActive=false; $("muRecBtn").textContent="⏺ WAV"; $("muFrame").srcdoc=""; $("muStatus").textContent="متوقف"; }
-
-function buildMusicHTML(code,vol,token,instList){
+function buildMusicHTML(code,vol,token){
   const sh=token?buildConsoleShim(token,"music"):"";
+  const initInsts=JSON.stringify(activeInsts);
   return `<!DOCTYPE html><html><head><meta charset="UTF-8"><style>html,body{margin:0;height:100%;background:#07090f;overflow:hidden}canvas{width:100%;height:100%;display:block}</style></head><body><canvas id="vis"></canvas>${sh}<script>
 const tok=${JSON.stringify(token||"")}, send=m=>tok&&parent.postMessage(Object.assign({pe:1,src:"music",id:tok},m),"*");
 const audioCtx=new (window.AudioContext||window.webkitAudioContext)();
-
-// 4) DynamicsCompressorNode لمنع الـ Clipping عند دمج عدة آلات
-const masterComp=audioCtx.createDynamicsCompressor();
-masterComp.threshold.setValueAtTime(-10, audioCtx.currentTime);
-masterComp.knee.setValueAtTime(18, audioCtx.currentTime);
-masterComp.ratio.setValueAtTime(6, audioCtx.currentTime);
-masterComp.attack.setValueAtTime(0.004, audioCtx.currentTime);
-masterComp.release.setValueAtTime(0.18, audioCtx.currentTime);
-
 const masterGain=audioCtx.createGain(); masterGain.gain.value=${Number(vol)||0.7};
-const analyser=audioCtx.createAnalyser(); analyser.fftSize=1024;
-masterComp.connect(masterGain); masterGain.connect(analyser); analyser.connect(audioCtx.destination);
-
-let activeInsts=${JSON.stringify(instList||["piano"])};
-
-// منحنى تشبّع صوتي (WaveShaperNode / Distortion) للـ 808 والـ Cowbell
-function makeDistortionCurve(amount=25){
-  const k=typeof amount==="number"?amount:25, n=1024, curve=new Float32Array(n), deg=Math.PI/180;
-  for(let i=0;i<n;i++){ const x=(i*2)/n-1; curve[i]=((3+k)*x*20*deg)/(Math.PI+k*Math.abs(x)); }
-  return curve;
-}
-
-// 3) ذاكرة ضوضاء بيضاء (White Noise Buffer) للدرامز الحقيقية (Snare / Hi-hat)
-const _noiseBuf=audioCtx.createBuffer(1, audioCtx.sampleRate*1.2, audioCtx.sampleRate);
-{ const ch=_noiseBuf.getChannelData(0); for(let i=0;i<ch.length;i++) ch[i]=Math.random()*2-1; }
-
+const analyser=audioCtx.createAnalyser(); analyser.fftSize=1024; masterGain.connect(analyser); analyser.connect(audioCtx.destination);
 const NM={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
-function freq(n){ if(typeof n==="number") return n; const m=String(n).trim().match(/^([A-Ga-g])([#b]?)(-?\d+)$/); if(!m) return 440; return 440*Math.pow(2,(NM[m[1].toUpperCase()]+(m[2]==="#"?1:m[2]==="b"?-1:0)+(Number(m[3])+1)*12-69)/12); }
+function freq(n){ if(typeof n==="number") return n; const m=String(n).trim().match(/^([A-Ga-g])([#b]?)(-?\\d+)$/); if(!m) return 440; return 440*Math.pow(2,(NM[m[1].toUpperCase()]+(m[2]==="#"?1:m[2]==="b"?-1:0)+(Number(m[3])+1)*12-69)/12); }
+function tone(f=440,dur=0.25,o={}){
+  const t=o.start??audioCtx.currentTime, osc=audioCtx.createOscillator(), g=audioCtx.createGain();
+  osc.type=o.type||"sine"; osc.frequency.setValueAtTime(f,t);
+  if(o.detune) osc.detune.value=o.detune;
+  let last=osc;
+  if(o.filter){ const fl=audioCtx.createBiquadFilter(); fl.type=o.filterType||"lowpass"; fl.frequency.value=o.filter; osc.connect(fl); last=fl; }
+  g.gain.setValueAtTime(0.0001,t); g.gain.linearRampToValueAtTime(o.gain??0.25,t+(o.attack??0.008)); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  last.connect(g); g.connect(masterGain); osc.start(t); osc.stop(t+dur+0.03);
+}
+function noise(dur=0.15,o={}){
+  const t=audioCtx.currentTime, buf=audioCtx.createBuffer(1,Math.max(1,Math.floor(audioCtx.sampleRate*dur)),audioCtx.sampleRate), ch=buf.getChannelData(0);
+  for(let i=0;i<ch.length;i++) ch[i]=Math.random()*2-1;
+  const s=audioCtx.createBufferSource(); s.buffer=buf; const fl=audioCtx.createBiquadFilter(); fl.type=o.type||"bandpass"; fl.frequency.value=o.filter||1200;
+  const g=audioCtx.createGain(); g.gain.setValueAtTime(o.gain??0.3,t); g.gain.exponentialRampToValueAtTime(0.001,t+dur);
+  s.connect(fl); fl.connect(g); g.connect(masterGain); s.start(t); s.stop(t+dur+0.02);
+}
 
-// 1 & 2 & 4) دالة tone() المطورة بـ ADSR Envelope + BiquadFilterNode + WaveShaperNode Distortion
-function tone(f=440,dur=0.28,o={}){
-  const t=o.start??audioCtx.currentTime;
-  const gainPeak=Math.max(0.0005, o.gain??0.26);
-  const attack=Math.max(0.002, o.attack??0.01);
-  const decay=Math.max(0.005, o.decay??0.06);
-  const sustain=Math.max(0.0001, Math.min(1, o.sustain??0.72));
-  const release=Math.max(0.015, o.release??0.12);
-
-  const osc=audioCtx.createOscillator();
-  osc.type=o.type||"triangle";
-  osc.frequency.setValueAtTime(f,t);
-  if(o.detune) osc.detune.setValueAtTime(o.detune,t);
-
-  let chain=osc;
-  // فلتر ترددات (Lowpass / Highpass / Bandpass)
-  if(o.filter){
-    const fl=audioCtx.createBiquadFilter();
-    fl.type=o.filterType||"lowpass";
-    fl.frequency.setValueAtTime(o.filter,t);
-    fl.Q.setValueAtTime(o.q??1.4,t);
-    chain.connect(fl); chain=fl;
+/* ===== محرك الآلات المتعددة (Layered Synthesizer) ===== */
+let _activeInsts=${initInsts};
+const INST_FN={
+  piano:(f,d=0.42)=>{
+    tone(f,d,{type:"triangle",gain:0.24,attack:0.006});
+    tone(f*2,d*0.6,{type:"sine",gain:0.08,attack:0.004});
+  },
+  chiptune:(f,d=0.22)=>{
+    tone(f,d,{type:"square",gain:0.14,attack:0.004});
+  },
+  synth:(f,d=0.38)=>{
+    tone(f,d,{type:"sawtooth",gain:0.11,detune:-7,filter:1600,attack:0.015});
+    tone(f,d,{type:"sawtooth",gain:0.11,detune:7,filter:1600,attack:0.015});
+  },
+  bass:(f,d=0.34)=>{
+    tone(f/2,d,{type:"sawtooth",gain:0.24,filter:380,attack:0.01});
+  },
+  pad:(f,d=0.9)=>{
+    tone(f,d,{type:"sine",gain:0.16,attack:0.16});
+    tone(f*1.004,d,{type:"triangle",gain:0.09,filter:900,attack:0.2});
+  },
+  bell:(f,d=0.65)=>{
+    const t=audioCtx.currentTime, car=audioCtx.createOscillator(), mod=audioCtx.createOscillator(), mg=audioCtx.createGain(), g=audioCtx.createGain();
+    car.frequency.value=f; mod.frequency.value=f*2.4; mg.gain.value=f*0.9;
+    g.gain.setValueAtTime(0.0001,t); g.gain.linearRampToValueAtTime(0.18,t+0.005); g.gain.exponentialRampToValueAtTime(0.0001,t+d);
+    mod.connect(mg); mg.connect(car.frequency); car.connect(g); g.connect(masterGain);
+    car.start(t); mod.start(t); car.stop(t+d+0.02); mod.stop(t+d+0.02);
+  },
+  drum:()=>{
+    const t=audioCtx.currentTime, o=audioCtx.createOscillator(), g=audioCtx.createGain();
+    o.frequency.setValueAtTime(145,t); o.frequency.exponentialRampToValueAtTime(42,t+0.12);
+    g.gain.setValueAtTime(0.55,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.18);
+    o.connect(g); g.connect(masterGain); o.start(t); o.stop(t+0.19);
   }
-  // تشبّع صوتي (Distortion / Saturation)
-  if(o.drive && o.drive>0){
-    const shaper=audioCtx.createWaveShaper();
-    shaper.curve=makeDistortionCurve(o.drive);
-    shaper.oversample="2x";
-    chain.connect(shaper); chain=shaper;
-  }
-  // غلاف ADSR كامل يمنع التكتكة ويفرق بين البيانو الناعم والـ 808 العنيف
-  const g=audioCtx.createGain();
-  g.gain.setValueAtTime(0.0001, t);
-  g.gain.linearRampToValueAtTime(gainPeak, t+attack);
-  g.gain.exponentialRampToValueAtTime(Math.max(0.0001, gainPeak*sustain), t+attack+decay);
-  g.gain.setValueAtTime(Math.max(0.0001, gainPeak*sustain), t+Math.max(attack+decay, dur));
-  g.gain.exponentialRampToValueAtTime(0.0001, t+Math.max(attack+decay, dur)+release);
-
-  chain.connect(g); g.connect(masterComp);
-  osc.start(t); osc.stop(t+Math.max(attack+decay, dur)+release+0.03);
+};
+function playInstrument(id,f,dur){ if(INST_FN[id]) INST_FN[id](f,dur); }
+function playInstruments(f,dur){
+  if(!_activeInsts.length) return;
+  _activeInsts.forEach(id=>{ if(INST_FN[id]) INST_FN[id](f,dur); });
 }
 
-// 3) دالة noise() مطورة بالـ White Noise Buffer + Highpass/Bandpass
-function noise(dur=0.12,o={}){
-  const t=o.start??audioCtx.currentTime;
-  const src=audioCtx.createBufferSource(); src.buffer=_noiseBuf;
-  const fl=audioCtx.createBiquadFilter();
-  fl.type=o.type||"highpass";
-  fl.frequency.setValueAtTime(o.filter||4500,t);
-  fl.Q.setValueAtTime(o.q??1.0,t);
-  const g=audioCtx.createGain();
-  g.gain.setValueAtTime(o.gain??0.28,t);
-  g.gain.exponentialRampToValueAtTime(0.0001,t+Math.max(0.02,dur));
-  src.connect(fl); fl.connect(g); g.connect(masterComp);
-  src.start(t); src.stop(t+Math.max(0.02,dur)+0.02);
-}
-
-// مكتبة الآلات الموسيقية الجاهزة (10 آلات احترافية)
-function playInstrument(name, f=440, dur=0.32, o={}){
-  const t=o.start??audioCtx.currentTime;
-  const gn=o.gain??0.3;
-  switch(name){
-    case "piano":
-      tone(f, dur, Object.assign({type:"triangle", gain:gn*0.9, attack:0.006, decay:0.12, sustain:0.45, release:0.28, filter:2200}, o));
-      tone(f*2, dur*0.6, {start:t, type:"sine", gain:gn*0.28, attack:0.004, decay:0.08, sustain:0.2, release:0.16});
-      break;
-    case "synth":
-      tone(f, dur, Object.assign({type:"sawtooth", gain:gn*0.65, attack:0.015, decay:0.08, sustain:0.65, release:0.2, filter:1350, q:2.2}, o));
-      tone(f, dur, {start:t, type:"sawtooth", detune:7, gain:gn*0.35, attack:0.02, decay:0.08, sustain:0.6, release:0.2, filter:1350});
-      break;
-    case "bass808": {
-      const osc=audioCtx.createOscillator(), sh=audioCtx.createWaveShaper(), fl=audioCtx.createBiquadFilter(), g=audioCtx.createGain();
-      osc.type="sine"; osc.frequency.setValueAtTime(f*2.2,t); osc.frequency.exponentialRampToValueAtTime(Math.max(28,f),t+0.07);
-      sh.curve=makeDistortionCurve(o.drive??22); fl.type="lowpass"; fl.frequency.setValueAtTime(o.filter??420,t);
-      g.gain.setValueAtTime(0.0001,t); g.gain.linearRampToValueAtTime(gn*1.15,t+0.006); g.gain.exponentialRampToValueAtTime(0.0001,t+Math.max(0.18,dur)+0.18);
-      osc.connect(sh); sh.connect(fl); fl.connect(g); g.connect(masterComp); osc.start(t); osc.stop(t+Math.max(0.18,dur)+0.22);
-      break;
-    }
-    case "cowbell":
-      tone(f, dur*0.7, Object.assign({type:"square", gain:gn*0.6, attack:0.003, decay:0.05, sustain:0.2, release:0.09, filter:1800, drive:o.drive??32}, o));
-      tone(f*1.48, dur*0.7, {start:t, type:"square", gain:gn*0.45, attack:0.003, decay:0.05, sustain:0.2, release:0.09, filter:1800, drive:o.drive??32});
-      break;
-    case "guitar":
-      tone(f, dur, Object.assign({type:"sawtooth", gain:gn*0.65, attack:0.004, decay:0.15, sustain:0.15, release:0.18, filter:1900, q:3}, o));
-      break;
-    case "pad":
-      tone(f, dur, Object.assign({type:"sawtooth", gain:gn*0.35, attack:0.22, decay:0.2, sustain:0.8, release:0.45, filter:850}, o));
-      tone(f*1.5, dur, {start:t, type:"triangle", gain:gn*0.25, attack:0.26, decay:0.2, sustain:0.75, release:0.45, filter:950});
-      break;
-    case "organ":
-      tone(f, dur, Object.assign({type:"sine", gain:gn*0.6, attack:0.01, decay:0.02, sustain:0.9, release:0.08}, o));
-      tone(f*2, dur, {start:t, type:"sine", gain:gn*0.32, attack:0.01, decay:0.02, sustain:0.9, release:0.08});
-      tone(f*3, dur, {start:t, type:"sine", gain:gn*0.18, attack:0.01, decay:0.02, sustain:0.9, release:0.08});
-      break;
-    case "kick": {
-      const osc=audioCtx.createOscillator(), g=audioCtx.createGain();
-      osc.frequency.setValueAtTime(155,t); osc.frequency.exponentialRampToValueAtTime(42,t+0.11);
-      g.gain.setValueAtTime(gn*1.3,t); g.gain.exponentialRampToValueAtTime(0.0001,t+0.2);
-      osc.connect(g); g.connect(masterComp); osc.start(t); osc.stop(t+0.22);
-      break;
-    }
-    case "snare":
-      noise(0.14, {start:t, type:"highpass", filter:1600, gain:gn*0.85});
-      tone(190, 0.08, {start:t, type:"triangle", gain:gn*0.5, attack:0.002, decay:0.03, sustain:0.1, release:0.06});
-      break;
-    case "hihat":
-      noise(dur>0.1?0.05:dur, {start:t, type:"highpass", filter:7500, gain:gn*0.65});
-      break;
-    default:
-      tone(f, dur, o);
-  }
-}
-
-// يعزف جميع الآلات المحددة حالياً معاً (واحدة، اثنتين، أو الكل!)
-function playActive(f=440, dur=0.32, o={}){
-  const list=activeInsts.length?activeInsts:["piano"];
-  const scale=1/Math.sqrt(list.length); // توازن تلقائي للصوت عند دمج عدة آلات
-  const opts=Object.assign({}, o, {gain:(o.gain??0.32)*scale});
-  list.forEach(inst=>playInstrument(inst, f, dur, opts));
-}
-
-// 5) مُجدول إيقاع دقيق يعتمد على audioCtx.currentTime (Lookahead Scheduler) بدل setInterval الخام
-let _schedTimers=[];
-function stopSchedulers(){ _schedTimers.forEach(id=>clearInterval(id)); _schedTimers=[]; }
-function scheduleBeat(bpm=120, stepsPerBar=8, cb){
-  const stepDur=60/Math.max(30,bpm)/2;
-  let nextTime=audioCtx.currentTime+0.08, step=0;
-  const id=setInterval(()=>{
-    const horizon=audioCtx.currentTime+0.14;
-    while(nextTime<horizon){
-      try{ cb(step, nextTime, stepDur); }catch(err){ console.error(err.message||err); }
-      nextTime+=stepDur; step=(step+1)%Math.max(1,stepsPerBar*64);
-    }
-  }, 25);
-  _schedTimers.push(id);
-  return id;
-}
-
-let _pFn=(n,f)=>playActive(f, 0.36, {gain:0.35}), _oDur=null, _oFn=null;
+let _pFn=(n,f)=>playInstruments(f), _oDur=null, _oFn=null;
 function registerPiano(fn){ _pFn=fn; }
 function registerOffline(d,fn){ _oDur=d; _oFn=fn; }
 window.log=(...a)=>console.log(...a);
-
 function encodeWav(s,sr){
   const buf=new ArrayBuffer(44+s.length*2), v=new DataView(buf), ws=(o,t)=>{ for(let i=0;i<t.length;i++) v.setUint8(o+i,t.charCodeAt(i)); };
   ws(0,"RIFF"); v.setUint32(4,36+s.length*2,true); ws(8,"WAVE"); ws(12,"fmt "); v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true);
@@ -1434,7 +1153,7 @@ let _cn=null, _cc=[], _cl=0;
 window.addEventListener("message",async e=>{
   const d=e.data; if(!d||!d.pe) return;
   if(d.cmd==="vol") masterGain.gain.value=d.value;
-  else if(d.cmd==="setInstruments"){ activeInsts=Array.isArray(d.list)&&d.list.length?d.list:["piano"]; }
+  else if(d.cmd==="setInsts") _activeInsts=Array.isArray(d.list)?d.list:[];
   else if(d.cmd==="piano"){ if(audioCtx.state==="suspended") await audioCtx.resume(); _pFn(d.note,freq(d.note)); }
   else if(d.cmd==="recStart"){
     _cc=[]; _cl=0; _cn=audioCtx.createScriptProcessor(4096,1,1);
@@ -1463,10 +1182,10 @@ const vc=document.getElementById("vis"), vx=vc.getContext("2d"), td=new Uint8Arr
 if(audioCtx.state==="suspended") audioCtx.resume().catch(()=>{});
 <\/script><script>${safeTagClose(code)}<\/script><script>send({cmd:"ready"});<\/script></body></html>`;
 }
-function runMusic(){ stopMusic(); clearConsole("muConsole"); const p=getMuProj(); p.code=muEditor.value; saveMu(); muRunToken=uid(); $("muStatus").textContent="يعمل الآن ♪ ("+activeInstruments.length+" آلة)"; $("muFrame").srcdoc=buildMusicHTML(p.code,$("muVol").value,muRunToken,activeInstruments); }
+function runMusic(){ stopMusic(); clearConsole("muConsole"); const p=getMuProj(); p.code=muEditor.value; saveMu(); muRunToken=uid(); $("muStatus").textContent="يعمل الآن ♪"; $("muFrame").srcdoc=buildMusicHTML(p.code,$("muVol").value,muRunToken); }
 function muToggleRec(){ if(!muRunToken){ toast("شغّل الصوت أولاً"); return; } if(!muRecActive){ muRecActive=true; $("muRecBtn").innerHTML='<span class="rec-dot"></span> إيقاف'; $("muFrame").contentWindow?.postMessage({pe:1,cmd:"recStart"},"*"); } else { muRecActive=false; $("muRecBtn").textContent="⏺ WAV"; $("muFrame").contentWindow?.postMessage({pe:1,cmd:"recStop"},"*"); } }
 function muOfflineWav(){ if(!muRunToken){ toast("شغّل الصوت أولاً"); return; } $("muFrame").contentWindow?.postMessage({pe:1,cmd:"offlineWav"},"*"); }
-function muExportHTML(){ const p=getMuProj(); exportFile((p.name.replace(/\s+/g,"_")||"synth")+".html",buildMusicHTML(muEditor.value,$("muVol").value,null,activeInstruments),"text/html;charset=utf-8"); }
+function muExportHTML(){ const p=getMuProj(); exportFile((p.name.replace(/\s+/g,"_")||"synth")+".html",buildMusicHTML(muEditor.value,$("muVol").value,null),"text/html;charset=utf-8"); }
 
 function dataUrlToBlob(du){
   const [h,b]=du.split(","), mime=(h.match(/:(.*?);/)||["","application/octet-stream"])[1];
