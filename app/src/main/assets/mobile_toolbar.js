@@ -1,4 +1,4 @@
-/* Peak's Engine v3.6.0 — Old symbol bar removed (replaced by built-in keyboard) */
+/* Peak's Engine v3.6.0 — Old symbol bar removed */
 (() => {
   "use strict";
   const style = document.createElement("style");
