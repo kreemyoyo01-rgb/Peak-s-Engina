@@ -1,4 +1,4 @@
-/* Peak's Engine v3.5.9 — Zero-Lag Coding Keyboard (Full Visible Symbols, No Scroll) */
+/* Peak's Engine v3.6.0 — Zero-Lag Coding Keyboard (No Click-Through + Large Editor) */
 (() => {
   "use strict";
   function initCodingKeyboard() {
@@ -6,25 +6,34 @@
 
     const style = document.createElement("style");
     style.textContent = [
-      "#peakCodeKb{position:fixed;left:0;right:0;bottom:0;z-index:10050;background:#070c18;border-top:1px solid #334155;padding:4px 3px 6px;display:none;flex-direction:column;gap:3px;user-select:none;-webkit-user-select:none;direction:ltr;box-shadow:0 -8px 24px rgba(0,0,0,.65);will-change:transform}",
+      "#peakCodeKb{position:fixed;left:0;right:0;bottom:0;z-index:20000;background:#070c18;border-top:2px solid #334155;padding:5px 3px 8px;display:none;flex-direction:column;gap:3px;user-select:none;-webkit-user-select:none;direction:ltr;box-shadow:0 -10px 28px rgba(0,0,0,.78);touch-action:none}",
       "#peakCodeKb.open{display:flex}",
       ".pkb-row{display:flex;gap:2.5px;justify-content:center;align-items:center;flex-wrap:nowrap}",
       ".pkb-k{flex:1;min-width:0;height:33px;background:#1e293b;color:#f1f5f9;border:1px solid #334155;border-radius:5px;font-family:monospace;font-size:12.5px;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0 1px;touch-action:manipulation}",
       ".pkb-k:active{background:#38bdf8;color:#020617}",
-      ".pkb-sym{background:#0f172a;color:#7dd3fc;border-color:#1e3a5f;height:25px;font-size:11px;font-weight:700}",
+      ".pkb-sym{background:#0f172a;color:#7dd3fc;border-color:#1e3a5f;height:26px;font-size:11px;font-weight:700}",
       ".pkb-fn{background:#0f172a;color:#38bdf8;border-color:#0284c7;font-family:system-ui,sans-serif;font-size:10.5px;flex:1.25}",
       ".pkb-wide{flex:3.2}",
       ".pkb-ok{background:#059669;color:#ecfdf5;border-color:#10b981;flex:1.35}",
       ".pkb-del{background:#450a0a;color:#fca5a5;border-color:#7f1d1d;flex:1.35}",
-      "#pkbToggleFab{position:fixed;right:10px;bottom:16px;z-index:10060;background:#0ea5e9;color:#020617;border:none;border-radius:999px;padding:7px 12px;font-size:11px;font-weight:800;display:none;box-shadow:0 4px 12px rgba(0,0,0,.5);cursor:pointer}",
+      "#pkbToggleFab{position:fixed;right:10px;bottom:72px;z-index:20010;background:#0ea5e9;color:#020617;border:none;border-radius:999px;padding:7px 12px;font-size:11px;font-weight:800;display:none;box-shadow:0 4px 12px rgba(0,0,0,.5);cursor:pointer}",
       "#pkbToggleFab.show{display:block}",
-      "body.pkb-active{padding-bottom:265px!important}",
-      "body.pkb-active #mathSynthFab,body.pkb-active #peakLabLangFab,body.pkb-active #peakSymBar{display:none!important}"
+      /* تكبير مربع الكود ومنع أي شريط من حجبه وقت الكتابة */
+      "body.pkb-active{padding-bottom:275px!important}",
+      "body.pkb-active textarea{min-height:215px!important;height:36vh!important;max-height:48vh!important;font-size:13.5px!important;line-height:1.5!important}",
+      "body.pkb-active #mathSynthFab,body.pkb-active #peakLabLangFab,body.pkb-active #peakSymBar{display:none!important}",
+      "body.pkb-active nav,body.pkb-active .bottom-nav,body.pkb-active [class*='tab-bar'],body.pkb-active [class*='bottomNav']{pointer-events:none!important;opacity:0!important}"
     ].join("\n");
     document.head.appendChild(style);
 
     const kb = document.createElement("div");
     kb.id = "peakCodeKb";
+    // منع أي ضغطة على خلفية الكيبورد من الوصول للعناصر اللي تحته
+    ["pointerdown", "pointerup", "touchstart", "touchend", "mousedown", "click"].forEach(evt => {
+      kb.addEventListener(evt, (ev) => {
+        ev.stopPropagation();
+      }, false);
+    });
     document.body.appendChild(kb);
 
     const switchFab = document.createElement("button");
@@ -62,15 +71,17 @@
       kb.classList.remove("open");
       document.body.classList.remove("pkb-active");
       switchFab.classList.remove("show");
+      if (activeEl) activeEl.blur();
     }
 
-    switchFab.onclick = () => {
+    switchFab.addEventListener("pointerdown", (ev) => {
+      ev.preventDefault();
+      ev.stopPropagation();
       if (activeEl) {
         openCodeKb(activeEl);
-        activeEl.blur();
         activeEl.focus();
       }
-    };
+    });
 
     function insert(txt) {
       if (!activeEl) return;
@@ -119,12 +130,17 @@
       b.textContent = label;
       b.addEventListener("pointerdown", (ev) => {
         ev.preventDefault();
+        ev.stopPropagation();
         onPress();
+      });
+      b.addEventListener("click", (ev) => {
+        ev.preventDefault();
+        ev.stopPropagation();
       });
       return b;
     }
 
-    // صفّان ثابتان لكل الرموز البرمجية (ظاهرين كاملين أمامك بدون سكرول)
+    // صفّان ثابتان لكل الرموز البرمجية (بدون سكرول)
     const symRow1 = document.createElement("div"); symRow1.className = "pkb-row";
     ["{","}","(",")","[","]","<",">",";",":","=","==","!="].forEach(s => {
       symRow1.appendChild(makeBtn(s, "pkb-sym", () => insert(s)));
@@ -137,7 +153,6 @@
     });
     kb.appendChild(symRow2);
 
-    // صف الأرقام + الأسهم
     const rNum = document.createElement("div"); rNum.className = "pkb-row";
     ["1","2","3","4","5","6","7","8","9","0"].forEach(n => rNum.appendChild(makeBtn(n, "", () => insert(n))));
     rNum.appendChild(makeBtn("←", "pkb-fn", () => moveCursor("left")));
