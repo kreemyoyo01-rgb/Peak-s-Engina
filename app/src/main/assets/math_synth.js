@@ -1,4 +1,4 @@
-/* Peak's Engine v3.5.1 — Math Synth Pro (Offline) */
+/* Peak's Engine v3.5.4 — Math Synth Pro + Full Video Track Recreation */
 (() => {
   "use strict";
   function initMathSynth() {
@@ -9,6 +9,7 @@
       "#mathSynthFab{position:fixed;left:12px;bottom:74px;z-index:9998;background:linear-gradient(135deg,#0ea5e9,#6366f1);color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:8px 13px;font-size:12px;font-weight:700;box-shadow:0 6px 18px rgba(14,165,233,.35);cursor:pointer}",
       "#mathSynthModal{position:fixed;inset:0;z-index:9999;background:rgba(2,6,23,.94);display:none;flex-direction:column;padding:10px;box-sizing:border-box;overflow-y:auto;color:#e2e8f0;font-family:system-ui,-apple-system,sans-serif;direction:rtl}",
       "#mathSynthModal.open{display:flex}",
+      "#mathSynthModal:not(.open){display:none!important;pointer-events:none!important}",
       ".ms-card{background:#0f172a;border:1px solid #334155;border-radius:14px;padding:10px;margin-bottom:8px}",
       ".ms-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}",
       ".ms-title{font-size:14px;font-weight:800;color:#38bdf8}",
@@ -21,6 +22,7 @@
       ".ms-btn-play{background:#10b981;color:#022c22}",
       ".ms-btn-stop{background:#ef4444;color:#fff}",
       ".ms-btn-draw{background:#3b82f6;color:#fff}",
+      ".ms-btn-video{background:linear-gradient(135deg,#f59e0b,#ec4899);color:#fff}",
       ".ms-preset{background:#1e293b;color:#cbd5e1;border:1px solid #334155;border-radius:7px;padding:4px 8px;font-size:11px;font-family:monospace;direction:ltr;cursor:pointer}",
       "#msStatus{font-size:11px;color:#94a3b8;margin-top:6px;direction:ltr;text-align:left}"
     ].join("\n");
@@ -45,6 +47,9 @@
           '<button type="button" class="ms-btn ms-btn-stop" id="msStopBtn">■ إيقاف</button>' +
         '</div>' +
         '<div class="ms-row">' +
+          '<button type="button" class="ms-btn ms-btn-video" id="msVideoTrackBtn" style="flex:1">🎬 تشغيل تراك الفيديو كامل (22ث)</button>' +
+        '</div>' +
+        '<div class="ms-row">' +
           '<select id="msMode" class="ms-select"><option value="continuous">تردد مستمر (Wave)</option><option value="melody">نوتات على سلّم (BPM)</option></select>' +
           '<input id="msBpm" class="ms-num" type="number" min="40" max="220" value="88" style="width:62px">' +
           '<input id="msXMax" class="ms-num" type="number" min="4" max="60" value="12" style="width:54px">' +
@@ -57,7 +62,7 @@
           '<button type="button" class="ms-preset" data-expr="((x % 4) - 2) * sin(x)" data-mode="melody">mod wave</button>' +
           '<button type="button" class="ms-preset" data-expr="sin(exp(x/4))" data-mode="continuous">chirp</button>' +
         '</div>' +
-        '<div id="msStatus">جاهز — اكتب أي دالة بدلالة x واضغط تشغيل.</div>' +
+        '<div id="msStatus">جاهز — اكتب معادلة أو اضغط (تشغيل تراك الفيديو كامل).</div>' +
       '</div>';
     document.body.appendChild(modal);
 
@@ -70,7 +75,7 @@
     const waveSel = document.getElementById("msWave");
     const statusEl = document.getElementById("msStatus");
 
-    let msCtx = null, msOsc = null, msGain = null, msRaf = null, msTimer = null, msRunning = false, msCompiled = null;
+    let msCtx = null, msOsc = null, msGain = null, msBufSrc = null, msRaf = null, msTimer = null, msRunning = false, msCompiled = null;
     const SCALE = [0, 2, 3, 5, 7, 8, 10, 12, 14, 15, 17, 19];
 
     function ensureAudio() {
@@ -92,23 +97,24 @@
 
     function clampY(y) { return Number.isFinite(y) ? Math.max(-4, Math.min(4, y)) : 0; }
 
-    function draw(activeX) {
+    function draw(activeX, customFn, customXMax) {
       const r = canvas.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const w = Math.max(260, Math.floor(r.width)), h = Math.max(170, Math.floor(r.height));
       canvas.width = w * dpr; canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const xMax = Math.max(4, Math.min(60, Number(xMaxInput.value) || 12));
+      const xMax = customXMax || Math.max(4, Math.min(60, Number(xMaxInput.value) || 12));
+      const fn = customFn || msCompiled;
       const midY = h / 2, sy = (h * 0.4) / 4;
       ctx.clearRect(0, 0, w, h);
       ctx.strokeStyle = "#475569"; ctx.lineWidth = 1.2;
       ctx.beginPath(); ctx.moveTo(0, midY); ctx.lineTo(w, midY); ctx.stroke();
-      if (!msCompiled) return;
+      if (!fn) return;
       ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.2; ctx.beginPath();
       let st = false;
-      for (let i = 0; i <= 280; i++) {
-        const px = (i / 280) * w, x = (i / 280) * xMax;
-        let y = 0; try { y = msCompiled(x); } catch (_) { y = 0; }
+      for (let i = 0; i <= 300; i++) {
+        const px = (i / 300) * w, x = (i / 300) * xMax;
+        let y = 0; try { y = fn(x); } catch (_) { y = 0; }
         if (!Number.isFinite(y) || Math.abs(y) > 12) { st = false; continue; }
         const py = midY - clampY(y) * sy;
         if (!st) { ctx.moveTo(px, py); st = true; } else ctx.lineTo(px, py);
@@ -116,8 +122,10 @@
       ctx.stroke();
       if (activeX !== null) {
         const px = Math.max(0, Math.min(1, activeX / xMax)) * w;
-        let y = 0; try { y = msCompiled(activeX); } catch (_) { y = 0; }
+        let y = 0; try { y = fn(activeX); } catch (_) { y = 0; }
         const py = midY - clampY(y) * sy;
+        ctx.strokeStyle = "rgba(250,204,21,0.45)"; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(px, 0); ctx.lineTo(px, h); ctx.stroke();
         ctx.fillStyle = "#facc15"; ctx.beginPath(); ctx.arc(px, py, 5.5, 0, Math.PI * 2); ctx.fill();
       }
     }
@@ -128,7 +136,79 @@
       if (msTimer) { clearInterval(msTimer); msTimer = null; }
       if (msOsc) { try { msOsc.stop(); msOsc.disconnect(); } catch (_) {} msOsc = null; }
       if (msGain) { try { msGain.disconnect(); } catch (_) {} msGain = null; }
+      if (msBufSrc) { try { msBufSrc.stop(); msBufSrc.disconnect(); } catch (_) {} msBufSrc = null; }
       statusEl.textContent = "تم الإيقاف.";
+    }
+
+    function startVideoTrack() {
+      stop();
+      ensureAudio();
+      msRunning = true;
+
+      const sampleRate = msCtx.sampleRate;
+      const durationSec = 22;
+      const totalSamples = Math.floor(sampleRate * durationSec);
+      const buffer = msCtx.createBuffer(1, totalSamples, sampleRate);
+      const data = buffer.getChannelData(0);
+
+      const mod = (a, b) => ((a % b) + b) % b;
+      const scale = [0, 3, 5, 7, 10, 12, 15, 17];
+      const bassNotes = [55, 55, 48.99, 65.41];
+
+      for (let i = 0; i < totalSamples; i++) {
+        const t = i / sampleRate;
+        let out = 0;
+        if (t < 4.5) {
+          const x = t * 2.2;
+          const raw = Math.tan((x * x * x) / 9) / 2;
+          const clamped = Math.max(-1, Math.min(1, Number.isFinite(raw) ? raw : 0));
+          const freq = 260 + clamped * 210;
+          out = Math.sin(2 * Math.PI * freq * t) * 0.28;
+        } else {
+          const beat = (t - 4.5) * (88 / 60);
+          const step = Math.floor(beat * 2);
+          const v = mod(beat * 2, 1);
+          const vBeat = mod(beat, 1);
+          const kick = Math.sin(2 * Math.PI * (52 + 120 * Math.exp(-26 * vBeat)) * vBeat) * Math.exp(-14 * vBeat) * 0.55;
+          const hat = (Math.random() * 2 - 1) * Math.exp(-38 * v) * 0.14;
+          const bf = bassNotes[Math.floor(beat / 4) % bassNotes.length];
+          const bass = Math.tanh(Math.sin(2 * Math.PI * bf * t) * 1.8) * 0.22;
+          const mVal = Math.sin(step * 1.3) + 0.5 * Math.cos(step * 0.7);
+          const midi = 69 + scale[Math.floor(mod(Math.abs(mVal * 4), scale.length))];
+          const melFreq = 440 * Math.pow(2, (midi - 69) / 12);
+          const melody = Math.sin(2 * Math.PI * melFreq * t) * Math.exp(-8 * v) * 0.26;
+          out = (kick + hat + bass + melody) * 0.85;
+        }
+        data[i] = Math.tanh(out);
+      }
+
+      msBufSrc = msCtx.createBufferSource();
+      msBufSrc.buffer = buffer;
+      msBufSrc.connect(msCtx.destination);
+      msBufSrc.onended = () => { if (msRunning) stop(); };
+      msBufSrc.start();
+
+      const t0 = performance.now();
+      const visualFn = (t) => {
+        if (t < 4.5) {
+          const x = t * 2.2;
+          const raw = Math.tan((x * x * x) / 9) / 2;
+          return Number.isFinite(raw) ? raw : 0;
+        }
+        const beat = (t - 4.5) * (88 / 60);
+        return Math.sin(beat * 1.8) * 1.5 + Math.cos(beat * 3.1) * 0.9;
+      };
+
+      const loop = (now) => {
+        if (!msRunning) return;
+        const elapsed = (now - t0) / 1000;
+        if (elapsed >= durationSec) return;
+        draw(elapsed, visualFn, durationSec);
+        const part = elapsed < 4.5 ? "Part 1: tan(x^3/9)/2" : "Part 2: 88 BPM Kick + Melody";
+        statusEl.textContent = "🎬 " + part + " | " + elapsed.toFixed(1) + "s / " + durationSec + "s";
+        msRaf = requestAnimationFrame(loop);
+      };
+      msRaf = requestAnimationFrame(loop);
     }
 
     function start() {
@@ -145,7 +225,7 @@
         msGain = msCtx.createGain();
         msOsc.type = wave;
         msGain.gain.setValueAtTime(0.14, msCtx.currentTime);
-        msOsc.connect(msGain); msGain.connect(msCtx.__peakComp || msCtx.destination);
+        msOsc.connect(msGain); msGain.connect(msCtx.destination);
         msOsc.start();
         const t0 = performance.now(), durMs = Math.max(2600, (xMax / (bpm / 30)) * 1000);
         const loop = (now) => {
@@ -173,7 +253,7 @@
           osc.type = wave; osc.frequency.setValueAtTime(freq, t);
           g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(0.20, t + 0.015);
           g.gain.exponentialRampToValueAtTime(0.001, t + Math.max(0.06, stepMs / 1150));
-          osc.connect(g); g.connect(msCtx.__peakComp || msCtx.destination);
+          osc.connect(g); g.connect(msCtx.destination);
           osc.start(t); osc.stop(t + stepMs / 1000 + 0.02);
           draw(x);
           statusEl.textContent = "▶ Melody (" + bpm + " BPM) | x=" + x.toFixed(2) + " | MIDI=" + midi;
@@ -188,6 +268,7 @@
     document.getElementById("msDrawBtn").onclick = () => { try { msCompiled = compile(exprInput.value); draw(null); } catch (e) { statusEl.textContent = "❌ " + e.message; } };
     document.getElementById("msPlayBtn").onclick = start;
     document.getElementById("msStopBtn").onclick = stop;
+    document.getElementById("msVideoTrackBtn").onclick = startVideoTrack;
     modal.querySelectorAll(".ms-preset").forEach(b => {
       b.onclick = () => {
         exprInput.value = b.getAttribute("data-expr");
