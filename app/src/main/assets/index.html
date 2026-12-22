@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0b0d13">
-<title>Peak's Engine v3.3 Hybrid</title>
+<title>Peak's Engine v3.4 Worklet</title>
 <style>
 :root{
   --bg:#0b0d13;--panel:#121622;--elev:#191f2f;--elev2:#20273b;
@@ -153,7 +153,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--acc)}
   <div class="brand">
     <span class="dot"></span>
     <span>Peak's Engine</span>
-    <span class="badge">v3.3 Hybrid</span>
+    <span class="badge">v3.4 Worklet</span>
   </div>
   <button class="btn btn-sm" onclick="openBackupModal()">💾 نسخ احتياطي</button>
 </header>
@@ -733,7 +733,7 @@ function sendLessonToIDE(secId,code){
 }
 
 const LANG_INFO={
-  javascript:{label:"JavaScript (محلي أوفلاين)",ext:"js",starter:`console.log("مرحباً من Peak's Engine v3.3 Hybrid!");\nconst arr = [1, 2, 3, 4, 5];\nconsole.log("المجموع:", arr.reduce((a,b)=>a+b, 0));\n`},
+  javascript:{label:"JavaScript (محلي أوفلاين)",ext:"js",starter:`console.log("مرحباً من Peak's Engine v3.4 Worklet!");\nconst arr = [1, 2, 3, 4, 5];\nconsole.log("المجموع:", arr.reduce((a,b)=>a+b, 0));\n`},
   html:{label:"HTML / CSS / JS (معاينة حية)",ext:"html",starter:`<!DOCTYPE html>\n<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><style>\nbody{background:#0f172a;color:#fff;font-family:sans-serif;text-align:center;padding:30px}\nbutton{padding:10px 18px;border:0;border-radius:10px;background:#6366f1;color:#fff;font-size:15px}\n</style></head><body>\n<h2>موقع / تطبيق حيّ</h2><button id="b">اضغط: 0</button>\n<script>let c=0;b.onclick=()=>{c++;b.textContent="اضغط: "+c;console.log("click",c);};<\/script></body></html>`},
   python:{label:"Python (سحابي)",ext:"py",piston:"python",starter:`for i in range(1, 6):\n    print(i, "تربيع =", i * i)\n`},
   cpp:{label:"C++ (سحابي)",ext:"cpp",piston:"c++",starter:`#include <iostream>\nint main(){\n    std::cout << "Hello from C++!\\n";\n    return 0;\n}\n`},
@@ -1217,12 +1217,104 @@ function makeDistortionCurve(amount=35){
 }
 function createDrive(amount=25){ const s=audioCtx.createWaveShaper(); s.curve=makeDistortionCurve(amount); s.oversample="2x"; return s; }
 
+
+/* ===== Peak's AudioWorklet (Dedicated Thread) ===== */
+let _awNode = null, _awReady = false;
+const _AW_CODE = `
+class PeakSynthProcessor extends AudioWorkletProcessor {
+  constructor() {
+    super();
+    this.voices = [];
+    this.port.onmessage = (e) => {
+      const m = e.data;
+      if (m && m.type === "note") {
+        if (this.voices.length > 24) this.voices.shift();
+        this.voices.push({
+          phase: 0,
+          freq: Math.max(20, m.freq || 440),
+          targetFreq: Math.max(20, m.slideTo || m.freq || 440),
+          slideFrames: Math.max(1, Math.floor((m.slideTime || 0.001) * sampleRate)),
+          type: m.wave || "sine",
+          gain: m.gain ?? 0.22,
+          drive: m.drive || 0,
+          age: 0,
+          attack: Math.max(1, Math.floor((m.attack ?? 0.006) * sampleRate)),
+          total: Math.max(2, Math.floor((m.dur ?? 0.25) * sampleRate))
+        });
+      }
+    };
+  }
+  sampleWave(type, p) {
+    const t = p - Math.floor(p);
+    if (type === "square") return t < 0.5 ? 1 : -1;
+    if (type === "sawtooth") return t * 2 - 1;
+    if (type === "triangle") return 1 - 4 * Math.abs(Math.round(t - 0.25) - (t - 0.25));
+    return Math.sin(t * 6.283185307179586);
+  }
+  process(inputs, outputs) {
+    const out = outputs[0][0];
+    if (!out) return true;
+    const len = out.length;
+    for (let i = 0; i < len; i++) {
+      let s = 0;
+      for (let v = this.voices.length - 1; v >= 0; v--) {
+        const vc = this.voices[v];
+        const f = vc.age < vc.slideFrames
+          ? vc.freq + (vc.targetFreq - vc.freq) * (vc.age / vc.slideFrames)
+          : vc.targetFreq;
+        let w = this.sampleWave(vc.type, vc.phase);
+        if (vc.drive > 2) {
+          const k = 1 + vc.drive * 0.12;
+          w = Math.tanh(w * k) / Math.tanh(k);
+        }
+        let env = 1;
+        if (vc.age < vc.attack) env = vc.age / vc.attack;
+        else {
+          const rem = vc.total - vc.age;
+          env = rem / Math.max(1, vc.total - vc.attack);
+        }
+        s += w * vc.gain * env;
+        vc.phase += f / sampleRate;
+        vc.age++;
+        if (vc.age >= vc.total) this.voices.splice(v, 1);
+      }
+      out[i] = Math.max(-0.98, Math.min(0.98, s));
+    }
+    return true;
+  }
+}
+registerProcessor("peak-synth", PeakSynthProcessor);
+`;
+(async () => {
+  if (!audioCtx.audioWorklet) return;
+  try {
+    const blob = new Blob([_AW_CODE], { type: "application/javascript" });
+    const url = URL.createObjectURL(blob);
+    await audioCtx.audioWorklet.addModule(url);
+    URL.revokeObjectURL(url);
+    _awNode = new AudioWorkletNode(audioCtx, "peak-synth");
+    _awNode.connect(masterGain);
+    _awReady = true;
+    console.log("[AudioWorklet] مفعّل على مسار منفصل بدون تقطيع ✓");
+  } catch (e) {
+    _awReady = false;
+  }
+})();
+
 const NM={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
 function freq(n){ if(typeof n==="number") return n; const m=String(n).trim().match(/^([A-Ga-g])([#b]?)(-?\\d+)$/); if(!m) return 440; return 440*Math.pow(2,(NM[m[1].toUpperCase()]+(m[2]==="#"?1:m[2]==="b"?-1:0)+(Number(m[3])+1)*12-69)/12); }
 function clampFreq(f, minF, maxF){ while(f<minF) f*=2; while(f>maxF) f/=2; return f; }
 
 /* 4. tone مع Pitch Glide (slideTo / slideTime) و drive */
 function tone(f=440,dur=0.25,o={}){
+  if(_awReady && _awNode && !o.start && !o.filter){
+    _awNode.port.postMessage({
+      type:"note", freq:f, dur:dur, wave:o.type||"sine",
+      gain:o.gain??0.22, attack:o.attack??0.006, drive:o.drive||0,
+      slideTo:o.slideTo?freq(o.slideTo):0, slideTime:o.slideTime||0.08
+    });
+    return;
+  }
   const t=o.start??audioCtx.currentTime, osc=audioCtx.createOscillator(), g=audioCtx.createGain();
   osc.type=o.type||"sine"; osc.frequency.setValueAtTime(Math.max(20,f),t);
   if(o.slideTo){ const st=o.slideTime??Math.min(0.12,dur*0.6); osc.frequency.exponentialRampToValueAtTime(Math.max(20,freq(o.slideTo)),t+st); }
