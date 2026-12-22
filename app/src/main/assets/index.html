@@ -1127,7 +1127,7 @@ loadRealInst("acoustic_grand_piano").then(() => {
     i++;
   }, 360);
 });
-,
+`,
   blank:`// يعزف كل الآلات المحددة من الشريط أعلاه معاً\nplayInstruments(freq("C4"), 0.35);\nsetTimeout(()=>playInstruments(freq("E4"), 0.35), 320);\nsetTimeout(()=>playInstruments(freq("G4"), 0.55), 640);\n`,
   layering:`// دمج الآلات المفعّلة في لحن متكرر — جرّب تفعيل/إلغاء أي آلة أثناء التشغيل!\nconst notes=["C4","E4","G4","B4","A4","G4","E4","D4"];\nlet i=0;\nconst tick=()=>{ playInstruments(freq(notes[i%notes.length]), 0.38); i++; };\ntick();\nsetInterval(tick, 340);\n`,
   chiptune:`const mel=["E4","G4","A4","G4","E4","D4","C4","D4","E4","G4","B4","A4","G4","E4","D4","C4"];\nconst bas=["C3","C3","A2","A2","F2","F2","G2","G2"]; let st=0;\nconst step=()=>{ tone(freq(mel[st%mel.length]),0.16,{type:"square",gain:0.18}); if(st%2===0) tone(freq(bas[Math.floor(st/2)%bas.length]),0.28,{type:"sawtooth",gain:0.16,filter:520}); st++; };\nstep(); setInterval(step,185);\nregisterOffline(3.0,(off,dest)=>{\n  for(let i=0;i<16;i++){ const t=i*0.185,o=off.createOscillator(),g=off.createGain(); o.type="square"; o.frequency.value=freq(mel[i%mel.length]); g.gain.setValueAtTime(0.18,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.16); o.connect(g); g.connect(dest); o.start(t); o.stop(t+0.17); }\n});\n`,
