@@ -1,4 +1,4 @@
-/* Peak's Engine v3.6.2 — Full-Space Code Editor + Hide Output & Dead Gap While Typing */
+/* Peak's Engine v3.6.3 — Safe Zero-Lag Coding Keyboard (NO div-hiding bug!) */
 (() => {
   "use strict";
   function initCodingKeyboard() {
@@ -20,12 +20,9 @@
       ".pkb-del{background:#450a0a;color:#fca5a5;border-color:#7f1d1d;flex:1.35}",
       "#pkbToggleFab{position:fixed;right:10px;bottom:76px;z-index:2147483010;background:#0ea5e9;color:#020617;border:none;border-radius:999px;padding:7px 12px;font-size:11px;font-weight:800;display:none;box-shadow:0 4px 12px rgba(0,0,0,.5);cursor:pointer}",
       "#pkbToggleFab.show{display:block}",
-      /* إلغاء المساحة الفاضية وتكبير مربع الكود لأقصى ارتفاع ممكن فوق الكيبورد */
-      "body.pkb-active{padding-bottom:0!important;margin-bottom:0!important}",
-      "body.pkb-active textarea{min-height:42vh!important;height:44vh!important;max-height:58vh!important;font-size:13.5px!important;line-height:1.5!important;margin-bottom:260px!important}",
-      ".pkb-hidden-old{display:none!important}",
-      ".pkb-hidden-nav{visibility:hidden!important;pointer-events:none!important}",
-      ".pkb-hidden-out{display:none!important}"
+      "body.pkb-active textarea{min-height:190px!important;height:34vh!important;max-height:46vh!important;font-size:13.5px!important;line-height:1.5!important}",
+      "body.pkb-active #mathSynthFab,body.pkb-active #peakLabLangFab{display:none!important}",
+      ".pkb-hidden-nav{visibility:hidden!important;pointer-events:none!important}"
     ].join("\n");
     document.head.appendChild(style);
 
@@ -49,15 +46,19 @@
     switchFab.textContent = "⌨ كود";
     document.body.appendChild(switchFab);
 
+    // تحديد الشريط السفلي فقط (أصغر عنصر fixed في الأسفل ارتفاعه < 95px)
     let bottomNavEl = null;
     function findBottomNav() {
       if (bottomNavEl && document.body.contains(bottomNavEl)) return bottomNavEl;
-      const els = document.querySelectorAll("div, nav, footer, section");
+      const els = document.querySelectorAll("nav, footer, div");
       for (const el of els) {
-        const txt = (el.textContent || "").trim();
+        const rect = el.getBoundingClientRect();
+        if (rect.height > 95 || rect.height < 35) continue;
+        if (rect.bottom < window.innerHeight - 15) continue;
+        const txt = (el.textContent || "");
         if (txt.includes("الأكاديمية") && txt.includes("المحرر") && txt.includes("الرسم") && txt.includes("الصوت")) {
           const st = getComputedStyle(el);
-          if (st.position === "fixed" || st.position === "sticky" || el.getBoundingClientRect().bottom > window.innerHeight - 10) {
+          if (st.position === "fixed" || st.position === "sticky") {
             bottomNavEl = el;
             return el;
           }
@@ -65,32 +66,6 @@
       }
       return null;
     }
-
-    // إخفاء قسم "المخرجات (جاهز)" مؤقتاً وقت الكتابة حتى لا يحتل مساحة مربع الكود
-    function toggleOutputPanels(hide) {
-      const els = document.querySelectorAll("div, section");
-      for (const el of els) {
-        if (el.id === "peakCodeKb" || kb.contains(el)) continue;
-        const txt = (el.textContent || "").trim();
-        if ((txt.startsWith("المخرجات") || txt.includes("المخرجات (جاهز)")) && el.children.length <= 6 && txt.length < 300) {
-          if (hide) el.classList.add("pkb-hidden-out");
-          else el.classList.remove("pkb-hidden-out");
-        }
-      }
-    }
-
-    function hideOldSymbolBars() {
-      const els = document.querySelectorAll("div");
-      for (const el of els) {
-        if (el.id === "peakCodeKb" || kb.contains(el)) continue;
-        const txt = (el.textContent || "").replace(/\s+/g, "");
-        if (txt.includes("{}()[]<>") || (txt.startsWith("{}()") && txt.includes(";:") && el.children.length >= 6)) {
-          el.classList.add("pkb-hidden-old");
-        }
-      }
-    }
-    setTimeout(hideOldSymbolBars, 300);
-    setTimeout(hideOldSymbolBars, 1200);
 
     let activeEl = null, isShift = false, preferSystem = false, blockGhostUntil = 0;
     const letterBtns = [];
@@ -112,8 +87,6 @@
       document.body.classList.add("pkb-active");
       const nav = findBottomNav();
       if (nav) nav.classList.add("pkb-hidden-nav");
-      hideOldSymbolBars();
-      toggleOutputPanels(true);
     }
 
     function switchToSystemKb() {
@@ -125,7 +98,6 @@
       document.body.classList.remove("pkb-active");
       const nav = findBottomNav();
       if (nav) nav.classList.remove("pkb-hidden-nav");
-      toggleOutputPanels(false);
       activeEl.setAttribute("inputmode", "text");
       activeEl.focus();
       switchFab.classList.add("show");
@@ -139,7 +111,6 @@
       switchFab.classList.remove("show");
       const nav = findBottomNav();
       if (nav) nav.classList.remove("pkb-hidden-nav");
-      toggleOutputPanels(false);
       if (activeEl) activeEl.blur();
     }
 
