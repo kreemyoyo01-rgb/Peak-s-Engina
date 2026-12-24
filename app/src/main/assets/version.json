@@ -1,9 +1,9 @@
 {
-  "versionName": "3.7.4",
-  "versionCode": 374,
-  "title": "تحديث Peak's Engine v3.7.4 Pro",
+  "versionName": "3.7.5",
+  "versionCode": 375,
+  "title": "تحديث Peak's Engine v3.7.5 Pro",
   "notes": [
-    "إصلاح ظهور زر المسطرة (📐 مسطرة) بجانب الحساب التلقائي مع مراقبة تلقائية"
+    "إصلاح خطأ الأقواس في ruler_tool.js وإعادة إظهار زر 📐 مسطرة"
   ],
   "downloadUrl": "https://github.com/kreemyoyo01-rgb/Peak-s-Engina/releases/latest/download/Peaks-Engine.apk",
   "fallbackUrl": "https://github.com/kreemyoyo01-rgb/Peak-s-Engina/releases/latest",
