@@ -1,12 +1,12 @@
 {
-  "versionName": "3.6.8",
-  "versionCode": 368,
-  "title": "تحديث Peak's Engine v3.6.8 Pro",
+  "versionName": "3.6.9",
+  "versionCode": 369,
+  "title": "تحديث Peak's Engine v3.6.9 Pro",
   "notes": [
-    "إضافة حاسبة المطوّر الذكية (🧮) في الشريط العلوي",
-    "التعرف التلقائي على المعمل (رسم / ألعاب / صوت / أدوات / عام)",
-    "التقاط نقطة أو نقطتين باللمس + مولّد متتابعات + Lerp + مخرجات كود",
-    "ثوابت W/H/FPS ومتغيرات المشروع + إدراج مباشر في الكود"
+    "استبدال الحاسبة التقليدية بوضع الحساب التلقائي (⚡ حساب)",
+    "اضغط على أرقام الكود مباشرة للحساب والاستبدال بضغطة واحدة",
+    "دعم معادلات أساسي + 2D / رسم + 3D / ألعاب مع سطر شرح للمعادلة",
+    "زر تقسيم الرقم لنصفين أو قيمة مخصصة + تراجع + استبدال الكل"
   ],
   "downloadUrl": "https://github.com/kreemyoyo01-rgb/Peak-s-Engina/releases/latest/download/Peaks-Engine.apk",
   "fallbackUrl": "https://github.com/kreemyoyo01-rgb/Peak-s-Engina/releases/latest",
