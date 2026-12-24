@@ -5,6 +5,9 @@ on:
     branches: [ "main" ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -42,8 +45,40 @@ jobs:
       - name: Build Debug APK
         run: gradle assembleDebug --stacktrace
 
+      - name: Read Version Metadata
+        id: ver
+        run: |
+          python3 - <<'PY'
+          import json, os
+          p = "app/src/main/assets/version.json"
+          data = json.load(open(p, "r", encoding="utf-8"))
+          ver = str(data.get("versionName", "1.0.0")).strip()
+          code = str(data.get("versionCode", "1")).strip()
+          notes_list = data.get("notes", [])
+          body = "\n".join(f"- {n}" for n in notes_list) if notes_list else "تحديث جديد"
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+              f.write(f"version={ver}\n")
+              f.write(f"code={code}\n")
+              f.write("notes<<__PEAK_EOF__\n")
+              f.write(body + "\n")
+              f.write("__PEAK_EOF__\n")
+          print("Version:", ver, "Code:", code)
+          PY
+
+      - name: Copy APK with Stable Release Name
+        run: cp app/build/outputs/apk/debug/app-debug.apk Peaks-Engine.apk
+
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: Peaks-Engine-v1.0
           path: app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.ver.outputs.version }}
+          name: Peak's Engine v${{ steps.ver.outputs.version }}
+          body: ${{ steps.ver.outputs.notes }}
+          files: Peaks-Engine.apk
+          make_latest: "true"
