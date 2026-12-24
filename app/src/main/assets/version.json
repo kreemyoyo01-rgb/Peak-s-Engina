@@ -1,12 +1,12 @@
 {
-  "versionName": "3.6.9",
-  "versionCode": 369,
-  "title": "تحديث Peak's Engine v3.6.9 Pro",
+  "versionName": "3.7.0",
+  "versionCode": 370,
+  "title": "تحديث Peak's Engine v3.7.0 Pro",
   "notes": [
-    "استبدال الحاسبة التقليدية بوضع الحساب التلقائي (⚡ حساب)",
-    "اضغط على أرقام الكود مباشرة للحساب والاستبدال بضغطة واحدة",
-    "دعم معادلات أساسي + 2D / رسم + 3D / ألعاب مع سطر شرح للمعادلة",
-    "زر تقسيم الرقم لنصفين أو قيمة مخصصة + تراجع + استبدال الكل"
+    "إصلاح اتجاه المعادلات (LTR) لمنع انعكاس الطرح والقسمة نهائياً",
+    "دعم المعادلات الطويلة بأكثر من علامة وأقواس () مع أولوية العمليات",
+    "إمكانية تعديل أو حذف أي رقم داخل المربع بلمسة واحدة",
+    "إضافة خانة لإدخال الأرقام يدوياً وزر ✎ لتعديل السطر كاملاً"
   ],
   "downloadUrl": "https://github.com/kreemyoyo01-rgb/Peak-s-Engina/releases/latest/download/Peaks-Engine.apk",
   "fallbackUrl": "https://github.com/kreemyoyo01-rgb/Peak-s-Engina/releases/latest",
