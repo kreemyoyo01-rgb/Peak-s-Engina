@@ -5,7 +5,7 @@
   style.textContent = [
     "#peakSymBar{display:none!important}",
     "#mathSynthFab{bottom:78px!important;left:10px!important;z-index:9975!important}",
-    "#peakLabLangFab{bottom:78px!important;right:10px!important;z-index:9975!important}"
+    "#peakLabLangFab{bottom:124px!important;right:10px!important;z-index:9975!important}"
   ].join("\n");
   document.head.appendChild(style);
 })();
