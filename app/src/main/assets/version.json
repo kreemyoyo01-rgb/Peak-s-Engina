@@ -1,0 +1,14 @@
+{
+  "versionName": "3.6.6",
+  "versionCode": 366,
+  "title": "تحديث Peak's Engine v3.6.6 Pro",
+  "notes": [
+    "شريط تبويبات مفتوح في الرسم والألعاب والموسيقى لفتح عدة صفحات ومشاريع والتنقل بينها بدون مسح الأولى",
+    "زر نسخ سريع (⧉) لعمل نسخة من أي رسمة أو لعبة أو تراك والتعديل عليها بأمان",
+    "نظام فحص وإشعار التحديثات التلقائي مع التحميل المباشر للـ APK من GitHub Releases"
+  ],
+  "downloadUrl": "https://github.com/kreemyoyo01-rgb/Peak-s-Engina/releases/latest/download/Peaks-Engine.apk",
+  "fallbackUrl": "https://github.com/kreemyoyo01-rgb/Peak-s-Engina/releases/latest",
+  "force": false,
+  "minSupported": 1
+}
