@@ -489,5 +489,5 @@ var _peRulIv=setInterval(function(){
 },500);
 window.addEventListener("DOMContentLoaded", mountBtn);
 window.addEventListener("load", mountBtn);
-})}catch(__peErr){console.error("RulerError:",__peErr);setTimeout(function(){alert("خطأ في المسطرة: "+(__peErr.message||__peErr));},800);}
+}catch(__peErr){console.error("RulerError:",__peErr);setTimeout(function(){alert("خطأ في المسطرة: "+(__peErr.message||__peErr));},800);}
 })();
