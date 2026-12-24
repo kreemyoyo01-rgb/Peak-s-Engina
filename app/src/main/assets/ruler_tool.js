@@ -86,13 +86,54 @@ function toast(m,w){
   tTmr=setTimeout(function(){toastEl.classList.remove("show");},1500);
 }
 
+function getWHFallback(rect){
+  var w=Math.round(rect.width),h=Math.round(rect.height);
+  var ins=document.querySelectorAll('input[type="number"],input[type="text"]');
+  var nums=[];
+  for(var i=0;i<ins.length;i++){
+    var r=ins[i].getBoundingClientRect();
+    if(r.width>0&&r.top>40&&r.top<280){
+      var v=Number(ins[i].value);
+      if(v>=64&&v<=4096)nums.push(Math.round(v));
+    }
+  }
+  if(nums.length>=2){w=nums[0];h=nums[1];}
+  return{w:w,h:h};
+}
 function findCanvas(){
-  var ls=document.querySelectorAll("canvas"),best=null,bestA=0;
-  for(var i=0;i<ls.length;i++){
-    var c=ls[i];if(c===ov||c===loupe)continue;
-    var r=c.getBoundingClientRect(),cs=getComputedStyle(c);
-    if(r.width>30&&r.height>30&&cs.display!=="none"&&cs.visibility!=="hidden"&&Number(cs.opacity)>0){
-      var a=r.width*r.height;if(a>bestA){bestA=a;best=c;}
+  var best=null,bestA=0;
+  function scan(doc,isTop){
+    try{
+      var ls=doc.querySelectorAll("canvas");
+      for(var i=0;i<ls.length;i++){
+        var c=ls[i];if(isTop&&(c===ov||c===loupe))continue;
+        var r=c.getBoundingClientRect(),cs=doc.defaultView.getComputedStyle(c);
+        if(r.width>30&&r.height>30&&cs.display!=="none"&&cs.visibility!=="hidden"&&Number(cs.opacity)>0){
+          var a=r.width*r.height;if(a>bestA){bestA=a;best={el:c,isFrame:false,readable:true};}
+        }
+      }
+    }catch(e){}
+  }
+  scan(document,true);
+  if(best)return best;
+  var ifs=document.querySelectorAll("iframe");
+  for(var j=0;j<ifs.length;j++){
+    var f=ifs[j],fr=f.getBoundingClientRect(),fcs=getComputedStyle(f);
+    if(fr.width<40||fr.height<40||fcs.display==="none"||fcs.visibility==="hidden"||Number(fcs.opacity)<=0)continue;
+    var foundInside=false;
+    try{
+      var fdoc=f.contentDocument||f.contentWindow.document;
+      if(fdoc){
+        var prev=best;scan(fdoc,false);
+        if(best&&best!==prev){
+          foundInside=true;
+          best={el:f,innerCv:best.el,isFrame:true,readable:true};
+        }
+      }
+    }catch(e){}
+    if(!foundInside){
+      var fa=fr.width*fr.height;
+      if(fa>bestA){bestA=fa;best={el:f,innerCv:null,isFrame:true,readable:false};}
     }
   }
   return best;
@@ -107,20 +148,26 @@ function findEditor(){
 }
 
 function syncOv(){
-  var c=st.targetCv;if(!c)return false;
-  var r=c.getBoundingClientRect();
+  var t=st.targetCv;if(!t||!t.el)return false;
+  var r=t.el.getBoundingClientRect();
   if(r.width<20||r.height<20)return false;
   ov.style.left=r.left+"px";ov.style.top=r.top+"px";
   ov.style.width=r.width+"px";ov.style.height=r.height+"px";
-  ov.width=c.width||Math.round(r.width);
-  ov.height=c.height||Math.round(r.height);
+  if(!t.isFrame&&t.el.width>0&&t.el.height>0){
+    ov.width=t.el.width;ov.height=t.el.height;
+  }else if(t.innerCv&&t.innerCv.width>0&&t.innerCv.height>0){
+    ov.width=t.innerCv.width;ov.height=t.innerCv.height;
+  }else{
+    var wh=getWHFallback(r);ov.width=wh.w;ov.height=wh.h;
+  }
   return true;
 }
 
 function snapToEdge(px,py){
-  if(!st.snap||!st.targetCv)return{x:px,y:py,snapped:false};
-  var c=st.targetCv,ctx;
-  try{ctx=c.getContext("2d");if(!ctx)return{x:px,y:py,snapped:false};}catch(e){return{x:px,y:py,snapped:false};}
+  var t=st.targetCv;
+  var c=(!t)?null:(t.isFrame?t.innerCv:t.el);
+  if(!st.snap||!c)return{x:px,y:py,snapped:false};
+  var ctx;try{ctx=c.getContext("2d");if(!ctx)return{x:px,y:py,snapped:false};}catch(e){return{x:px,y:py,snapped:false};}
   var rad=10,w=c.width,h=c.height;
   var x0=clamp(px-rad,0,w-1),y0=clamp(py-rad,0,h-1);
   var sw=clamp(px+rad,0,w-1)-x0+1,sh=clamp(py+rad,0,h-1)-y0+1;
@@ -144,7 +191,8 @@ function snapToEdge(px,py){
 }
 
 function drawLoupe(clientX,clientY,px,py,snapped){
-  if(!st.targetCv)return;
+  var t=st.targetCv;if(!t)return;
+  var srcCv=t.isFrame?t.innerCv:t.el;
   var lx=clamp(clientX-52,6,window.innerWidth-110);
   var ly=clamp(clientY-138,6,window.innerHeight-110);
   loupe.style.left=lx+"px";loupe.style.top=ly+"px";loupe.style.display="block";
@@ -153,9 +201,16 @@ function drawLoupe(clientX,clientY,px,py,snapped){
   lctx.save();
   lctx.beginPath();lctx.arc(52,52,50,0,Math.PI*2);lctx.clip();
   lctx.fillStyle="#020617";lctx.fillRect(0,0,104,104);
-  lctx.imageSmoothingEnabled=false;
-  var z=4,src=104/z;
-  try{lctx.drawImage(st.targetCv,px-src/2,py-src/2,src,src,0,0,104,104);}catch(e){}
+  var drew=false;
+  if(srcCv){
+    lctx.imageSmoothingEnabled=false;
+    var z=4,src=104/z;
+    try{lctx.drawImage(srcCv,px-src/2,py-src/2,src,src,0,0,104,104);drew=true;}catch(e){}
+  }
+  if(!drew){
+    lctx.strokeStyle="rgba(148,163,184,.25)";lctx.lineWidth=1;
+    for(var g=12;g<104;g+=16){lctx.beginPath();lctx.moveTo(g,0);lctx.lineTo(g,104);lctx.moveTo(0,g);lctx.lineTo(104,g);lctx.stroke();}
+  }
   lctx.strokeStyle=snapped?"#34d399":"#a78bfa";lctx.lineWidth=1.5;
   lctx.beginPath();lctx.moveTo(52,0);lctx.lineTo(52,104);lctx.moveTo(0,52);lctx.lineTo(104,52);lctx.stroke();
   lctx.fillStyle="rgba(2,6,23,.82)";lctx.fillRect(14,78,76,18);
