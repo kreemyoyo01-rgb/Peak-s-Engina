@@ -1,4 +1,4 @@
-/* Peak's Engine v3.5.6 — Free Multi-Line Math Synth + soundfunc (piecewise & M(i) & multi-layer) */
+/* Peak's Engine v3.5.7 — Continuous Multi-Layer Math Synth (Smooth Glide + Exact Video soundfunc) */
 (() => {
   "use strict";
   function initMathSynth() {
@@ -37,7 +37,7 @@
     modal.id = "mathSynthModal";
     modal.innerHTML =
       '<div class="ms-card">' +
-        '<div class="ms-header"><div class="ms-title">📈 Math Synth — يدعم soundfunc و piecewise و M(i)</div><button type="button" class="ms-close" id="msCloseBtn">إغلاق ✕</button></div>' +
+        '<div class="ms-header"><div class="ms-title">📈 Math Synth v3.5.7 — تشغيل ناعم متعدد الطبقات</div><button type="button" class="ms-close" id="msCloseBtn">إغلاق ✕</button></div>' +
         '<canvas id="msCanvas"></canvas>' +
         '<div class="ms-row">' +
           '<textarea id="msExpr" spellcheck="false" placeholder="الصق أي معادلة متعددة السطور هنا (يدعم piecewise و M(i) و y, y2, y3...)"></textarea>' +
@@ -47,7 +47,7 @@
           '<button type="button" class="ms-btn ms-btn-play" id="msPlayBtn">▶ تشغيل</button>' +
           '<button type="button" class="ms-btn ms-btn-stop" id="msStopBtn">■ إيقاف</button>' +
           '<select id="msMode" class="ms-select">' +
-            '<option value="soundfunc">soundfunc (MIDI / BPM)</option>' +
+            '<option value="soundfunc">soundfunc (Smooth MIDI / BPM)</option>' +
             '<option value="buffer">توليد حر (Buffer / Song)</option>' +
             '<option value="continuous">تردد مستمر (Wave)</option>' +
           '</select>' +
@@ -56,17 +56,18 @@
           '<label style="font-size:11px;color:#94a3b8;">المدة (ث):</label>' +
           '<input id="msDur" class="ms-num" type="number" min="2" max="120" value="18" style="width:56px">' +
           '<label style="font-size:11px;color:#94a3b8;">BPM:</label>' +
-          '<input id="msBpm" class="ms-num" type="number" min="40" max="220" value="88" style="width:56px">' +
+          '<input id="msBpm" class="ms-num" type="number" min="40" max="240" value="140" style="width:56px">' +
           '<label style="font-size:11px;color:#94a3b8;">المدى X:</label>' +
           '<input id="msXMax" class="ms-num" type="number" min="2" max="120" value="16" style="width:54px">' +
-          '<select id="msWave" class="ms-select"><option value="triangle">triangle</option><option value="sine">sine</option><option value="sawtooth">sawtooth</option><option value="square">square</option></select>' +
+          '<select id="msWave" class="ms-select"><option value="sawtooth">sawtooth</option><option value="triangle">triangle</option><option value="square">square</option><option value="sine">sine</option></select>' +
         '</div>' +
         '<div class="ms-row">' +
-          '<button type="button" class="ms-preset" data-mode="soundfunc" data-bpm="88" data-id="sf1">🎵 soundfunc (الصورة 1)</button>' +
-          '<button type="button" class="ms-preset" data-mode="buffer" data-bpm="128" data-id="beat">قالب أغنية Buffer</button>' +
-          '<button type="button" class="ms-preset" data-mode="continuous" data-bpm="165" data-id="tan">tan(x^3/9)/2</button>' +
+          '<button type="button" class="ms-preset" data-mode="soundfunc" data-bpm="140" data-wave="sawtooth" data-id="vid3">🎬 لحن الفيديو (y,y2,y3)</button>' +
+          '<button type="button" class="ms-preset" data-mode="soundfunc" data-bpm="171" data-wave="sawtooth" data-id="vid1">⚡ ليزر الفيديو</button>' +
+          '<button type="button" class="ms-preset" data-mode="soundfunc" data-bpm="88" data-wave="triangle" data-id="sf1">🎵 soundfunc (1)</button>' +
+          '<button type="button" class="ms-preset" data-mode="buffer" data-bpm="128" data-wave="sine" data-id="beat">قالب أغنية Buffer</button>' +
         '</div>' +
-        '<div id="msStatus">جاهز — يدعم piecewise(...) و M(i)=... و 0/0 كـ سكتة!</div>' +
+        '<div id="msStatus">جاهز — v3.5.7 (تشغيل ناعم متعدد المسارات y, y2, y3 + دعم كامل لـ 0/0)!</div>' +
       '</div>';
     document.body.appendChild(modal);
 
@@ -81,6 +82,16 @@
     const statusEl = document.getElementById("msStatus");
 
     const PRESETS = {
+      vid3: [
+        "r = mod(4 * (x + 8), 16)",
+        "b = mod(2 * (x + 8), 16)",
+        "t = piecewise(b < 3, b - 0, b < 6, b - 3, b < 8, b - 6, b < 11, b - 8, b < 14, b - 11, b < 15, b - 14, b < 16, b - 15, 0)",
+        "g = piecewise(b < 3, 2.64, b < 6, 2.64, b < 8, 1.76, b < 11, 2.64, b < 14, 2.64, b < 15, 0.88, b < 16, 0.88, 0)",
+        "y = (piecewise(r < 1.6104, 87 + (-12) * piecewise(r < 0, 0, r < 1.75, (r - 0)/1.75, 1), r < 3, 0/0, r < 5.1648, 82, r < 6, 0/0, r < 7.628, 80, r < 8, 0/0, r < 9.76, 85, r < 10, 0/0, r < 11.76, 88, r < 12, 0/0, r < 13.76, 85, r < 14, 0/0, r < 15.76, 87, 0/0) - 53.27)/7.79",
+        "y2 = piecewise(t < g, -14.27 + 22.27 * exp(-8 * t/g), 0/0)/7.79",
+        "y3 = (piecewise(r < 1.6104, 82 + (-12) * piecewise(r < 0, 0, r < 1.75, (r - 0)/1.75, 1), r < 3, 0/0, r < 5.1648, 75, r < 6, 0/0, r < 7.628, 76, r < 10, 0/0, r < 11.76, 82, r < 14, 0/0, r < 15.76, 83, 0/0) - 53.27)/7.79"
+      ].join("\n"),
+      vid1: "y = tan(cosh(x / 2)) / 2",
       sf1: [
         "v = mod(2 * x, 1)",
         "k = floor(2 * x) + 16",
@@ -95,12 +106,12 @@
         "bass = tanh(sin(2 * pi * 55 * x) * 1.9) * 0.25",
         "mel = sin(2 * pi * (220 + 110 * floor(mod(x * 2, 4))) * x) * exp(-8 * v8) * 0.22",
         "y = tanh(kick + bass + mel)"
-      ].join("\n"),
-      tan: "y = tan(x^3 / 9) / 2"
+      ].join("\n")
     };
-    exprInput.value = PRESETS.sf1;
+    exprInput.value = PRESETS.vid3;
 
-    let msCtx = null, msOsc = null, msGain = null, msBufSrc = null, msRaf = null, msTimer = null, msRunning = false, msCompiled = null;
+    let msCtx = null, msOsc = null, msGain = null, msBufSrc = null, msRaf = null, msRunning = false, msCompiled = null;
+    let msLayerNodes = [];
     const COLORS = ["#38bdf8", "#f472b6", "#facc15", "#4ade80", "#fb923c"];
 
     async function ensureAudio() {
@@ -120,7 +131,6 @@
         .replace(/\^/g, "**");
     }
 
-    // مترجم ذكي يحوّل معادلات soundfunc (بما فيها piecewise و M(i)=... و y..y5) إلى JavaScript
     function compileSoundfunc(raw) {
       const lines = String(raw || "")
         .split(/\r?\n/)
@@ -140,20 +150,15 @@
       const varDefs = [];
       const layerNames = [];
 
-      // ترتيب الأسطر بحيث الدوال M(i) تتعرف الأول حتى لو اتكتبت بعد y = ...
       for (const line of lines) {
         const fnMatch = line.match(/^([a-zA-Z_][a-zA-Z0-9_]*)\s*\(([^)]*)\)\s*=\s*(.+)$/);
         if (fnMatch) {
-          const fname = fnMatch[1];
-          const args = fnMatch[2];
-          const rhs = fnMatch[3];
-          fnDefs.push("function " + fname + "(" + args + "){ try { return (" + rhs + "); } catch(_) { return NaN; } }");
+          fnDefs.push("function " + fnMatch[1] + "(" + fnMatch[2] + "){ try { return (" + fnMatch[3] + "); } catch(_) { return NaN; } }");
         } else {
           const assignMatch = line.match(/^([a-zA-Z_][a-zA-Z0-9_]*)\s*=\s*(.+)$/);
           if (assignMatch && !/^==/.test(line)) {
             const name = assignMatch[1];
-            const rhs = assignMatch[2];
-            varDefs.push({ name, rhs });
+            varDefs.push({ name, rhs: assignMatch[2] });
             if (/^y\d*$/.test(name) && !layerNames.includes(name)) layerNames.push(name);
           } else {
             varDefs.push({ name: "_last", rhs: line });
@@ -163,7 +168,6 @@
 
       if (!layerNames.length) layerNames.push("_last");
 
-      // استخدام var لتجنب مشاكل ترتيب التعريف بين y و v و k
       const varLines = varDefs.map(d => "var " + d.name + " = NaN;");
       const evalLines = varDefs.map(d => "try { " + d.name + " = (" + d.rhs + "); } catch(_) { " + d.name + " = NaN; }");
 
@@ -172,13 +176,12 @@
         fnDefs.join("\n") + "\n" +
         "var t = x;\n" +
         varLines.join("\n") + "\n" +
-        // تنفيذ مرتين عشان لو y اتكتبت قبل v و k زي صور soundfunc
         evalLines.join("\n") + "\n" +
         evalLines.join("\n") + "\n" +
         "return { " + layerNames.map(n => n + ":" + n).join(",") + " };";
 
       const fn = new Function("x", "bpm", code);
-      const test = fn(0.5, 88);
+      const test = fn(0.5, 140);
       if (!test || typeof test !== "object") throw new Error("خطأ في ترجمة المعادلة");
       return { fn, layers: layerNames };
     }
@@ -190,9 +193,9 @@
       canvas.width = w * dpr; canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       const xMax = customXMax || Math.max(2, Math.min(120, Number(xMaxInput.value) || 16));
-      const bpm = Math.max(40, Math.min(220, Number(bpmInput.value) || 88));
-      const midY = h * 0.58;
-      const sy = h * 0.20;
+      const bpm = Math.max(40, Math.min(240, Number(bpmInput.value) || 140));
+      const midY = h * 0.52;
+      const sy = h * 0.14;
 
       ctx.clearRect(0, 0, w, h);
       ctx.strokeStyle = "#334155"; ctx.lineWidth = 1.2;
@@ -204,14 +207,14 @@
         ctx.lineWidth = 2;
         ctx.beginPath();
         let st = false;
-        const samples = 300;
+        const samples = 420;
         for (let i = 0; i <= samples; i++) {
           const px = (i / samples) * w;
           const x = (i / samples) * xMax;
           let obj; try { obj = msCompiled.fn(x, bpm); } catch (_) { obj = {}; }
           const v = obj[lname];
           if (!Number.isFinite(v) || Math.abs(v) > 20) { st = false; continue; }
-          const py = midY - Math.max(-3, Math.min(3, v)) * sy;
+          const py = midY - Math.max(-5, Math.min(5, v)) * sy;
           if (!st) { ctx.moveTo(px, py); st = true; } else ctx.lineTo(px, py);
         }
         ctx.stroke();
@@ -219,7 +222,7 @@
 
       if (activeX !== null) {
         const px = Math.max(0, Math.min(1, activeX / xMax)) * w;
-        ctx.strokeStyle = "rgba(250,204,21,0.55)"; ctx.lineWidth = 1.8;
+        ctx.strokeStyle = "rgba(250,204,21,0.7)"; ctx.lineWidth = 1.8;
         ctx.beginPath(); ctx.moveTo(px, 0); ctx.lineTo(px, h); ctx.stroke();
       }
     }
@@ -227,66 +230,70 @@
     function stop() {
       msRunning = false;
       if (msRaf) { cancelAnimationFrame(msRaf); msRaf = null; }
-      if (msTimer) { clearInterval(msTimer); msTimer = null; }
+      msLayerNodes.forEach(n => {
+        try { n.osc.stop(); n.osc.disconnect(); } catch (_) {}
+        try { n.gain.disconnect(); } catch (_) {}
+      });
+      msLayerNodes = [];
       if (msOsc) { try { msOsc.stop(); msOsc.disconnect(); } catch (_) {} msOsc = null; }
       if (msGain) { try { msGain.disconnect(); } catch (_) {} msGain = null; }
       if (msBufSrc) { try { msBufSrc.stop(); msBufSrc.disconnect(); } catch (_) {} msBufSrc = null; }
       statusEl.textContent = "تم الإيقاف.";
     }
 
-    function triggerTone(freq, durSec, wave, vol) {
-      const t = msCtx.currentTime;
-      const osc = msCtx.createOscillator();
-      const g = msCtx.createGain();
-      osc.type = wave || "triangle";
-      osc.frequency.setValueAtTime(Math.max(55, Math.min(2200, freq)), t);
-      g.gain.setValueAtTime(0.001, t);
-      g.gain.linearRampToValueAtTime(vol || 0.2, t + 0.012);
-      g.gain.exponentialRampToValueAtTime(0.001, t + Math.max(0.05, durSec));
-      osc.connect(g);
-      g.connect(msCtx.destination);
-      osc.start(t);
-      osc.stop(t + durSec + 0.02);
-    }
-
     async function start() {
       stop();
       try { msCompiled = compileSoundfunc(exprInput.value); } catch (e) { statusEl.textContent = "❌ " + e.message; return; }
       await ensureAudio();
-      const bpm = Math.max(40, Math.min(220, Number(bpmInput.value) || 88));
+      const bpm = Math.max(40, Math.min(240, Number(bpmInput.value) || 140));
       const xMax = Math.max(2, Math.min(120, Number(xMaxInput.value) || 16));
       const durSec = Math.max(2, Math.min(120, Number(durInput.value) || 18));
       const wave = waveSel.value;
       msRunning = true;
 
       if (modeSel.value === "soundfunc") {
-        // تشغيل نوتات soundfunc بدقة على الـ BPM (كل خطوة 1/2 beat)
-        const stepMs = Math.round((60 / bpm / 2) * 1000);
-        let step = 0;
-        const tick = () => {
+        // تشغيل مستمر وناعم لكل طبقة (y, y2, y3...) مع انزلاق نغمة حقيقي + إسكات فوري عند 0/0
+        msLayerNodes = msCompiled.layers.map((lname) => {
+          const osc = msCtx.createOscillator();
+          const gain = msCtx.createGain();
+          // y2 يستخدم موجة sine/triangle للـ Bass/Kick، وباقي الطبقات بالموجة المختارة
+          osc.type = lname === "y2" ? "triangle" : wave;
+          gain.gain.setValueAtTime(0.0001, msCtx.currentTime);
+          osc.connect(gain);
+          gain.connect(msCtx.destination);
+          osc.start();
+          return { lname, osc, gain, baseVol: lname === "y2" ? 0.24 : 0.14 };
+        });
+
+        const t0 = performance.now();
+        const xPerSec = bpm / 60;
+        const loop = (now) => {
           if (!msRunning) return;
-          const x = ((step * 0.5) % xMax);
+          const x = ((now - t0) / 1000 * xPerSec) % xMax;
           let obj = {};
           try { obj = msCompiled.fn(x, bpm); } catch (_) {}
+          const nowT = msCtx.currentTime;
           const active = [];
-          msCompiled.layers.forEach((lname, li) => {
-            const v = obj[lname];
-            if (!Number.isFinite(v)) return;
-            // تحويل محور y في soundfunc (-3..3) إلى MIDI Pitch مسموع
-            const midi = Math.round(57 + v * 7.79);
-            if (midi >= 30 && midi <= 96) {
-              const freq = 440 * Math.pow(2, (midi - 69) / 12);
-              const vol = li === 0 ? 0.22 : 0.14;
-              triggerTone(freq, (stepMs / 1000) * 0.82, li === 0 ? wave : "sine", vol);
-              active.push(lname + ":" + midi);
+
+          msLayerNodes.forEach((node) => {
+            const v = obj[node.lname];
+            if (!Number.isFinite(v) || Math.abs(v) > 25) {
+              node.gain.gain.setTargetAtTime(0.0001, nowT, 0.008);
+              return;
             }
+            // مطابقة مركز الفيديو (53.27) ومعامل التوسيع (7.79)
+            const midi = 53.27 + v * 7.79;
+            const freq = Math.max(30, Math.min(3500, 440 * Math.pow(2, (midi - 69) / 12)));
+            node.osc.frequency.setTargetAtTime(freq, nowT, 0.006);
+            node.gain.gain.setTargetAtTime(node.baseVol, nowT, 0.008);
+            active.push(node.lname + ":" + Math.round(midi));
           });
+
           draw(x, xMax);
-          statusEl.textContent = "🎵 soundfunc (" + bpm + " BPM) | x=" + x.toFixed(2) + " | " + (active.length ? active.join(" ") : "سكتة (0/0)");
-          step++;
+          statusEl.textContent = "🎵 Smooth (" + bpm + " BPM) | x=" + x.toFixed(2) + " | " + (active.length ? active.join(" ") : "سكتة (0/0)");
+          msRaf = requestAnimationFrame(loop);
         };
-        tick();
-        msTimer = setInterval(tick, stepMs);
+        msRaf = requestAnimationFrame(loop);
       } else if (modeSel.value === "buffer") {
         const sr = msCtx.sampleRate;
         const total = Math.floor(sr * durSec);
@@ -328,8 +335,8 @@
           const x = (((now - t0) % durMs) / durMs) * xMax;
           let obj; try { obj = msCompiled.fn(x, bpm); } catch (_) { obj = {}; }
           const ry = Number.isFinite(obj[mainL]) ? obj[mainL] : 0;
-          const freq = Math.max(65, Math.min(1800, 320 + Math.max(-4, Math.min(4, ry)) * 110));
-          msOsc.frequency.setTargetAtTime(freq, msCtx.currentTime, 0.02);
+          const freq = Math.max(65, Math.min(2400, 320 + Math.max(-4, Math.min(4, ry)) * 110));
+          msOsc.frequency.setTargetAtTime(freq, msCtx.currentTime, 0.015);
           draw(x, xMax);
           statusEl.textContent = "▶ Wave | x=" + x.toFixed(2) + " | " + Math.round(freq) + " Hz";
           msRaf = requestAnimationFrame(loop);
@@ -346,9 +353,10 @@
     modal.querySelectorAll(".ms-preset").forEach(b => {
       b.onclick = () => {
         const id = b.getAttribute("data-id");
-        exprInput.value = PRESETS[id] || PRESETS.sf1;
+        exprInput.value = PRESETS[id] || PRESETS.vid3;
         modeSel.value = b.getAttribute("data-mode") || "soundfunc";
-        bpmInput.value = b.getAttribute("data-bpm") || "88";
+        bpmInput.value = b.getAttribute("data-bpm") || "140";
+        if (b.getAttribute("data-wave")) waveSel.value = b.getAttribute("data-wave");
         try { msCompiled = compileSoundfunc(exprInput.value); draw(null); } catch (_) {}
       };
     });
