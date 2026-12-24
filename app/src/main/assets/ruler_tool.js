@@ -56,7 +56,7 @@ panel.innerHTML=
   '<div class="per-row">'+
     '<button class="per-btn" data-md="line" type="button">خط</button>'+
     '<button class="per-btn on" data-md="tri" type="button">مثلث</button>'+
-    '<button class="per-btn" data-md="poly" type="button">مضلع</button>'+
+    '<button class="per-btn" data-md="poly" type="button">مضلع</button><button class="per-btn" data-md="circle" type="button">دائرة</button>'+
     '<button id="prEqY" class="per-btn" type="button">أفقياً =</button>'+
     '<button id="prCenter" class="per-btn" type="button">توسيط القمة</button>'+
     '<button id="prClear" class="per-btn del" type="button">مسح</button>'+
@@ -75,7 +75,7 @@ panel.innerHTML=
       '<button id="prIns" class="per-btn pri" type="button">إدراج</button>'+
     '</div>'+
   '</div>'+
-  '<div id="prInfo" class="per-info">المس المعاينة لوضع النقاط (العدسة تظهر فوق صباعك)</div>';
+  '<div id="prPtsRow" class="per-row"></div><div id="prInfo" class="per-info">المس المعاينة لوضع النقاط (العدسة تظهر فوق صباعك)</div>';
 document.body.appendChild(panel);
 
 
@@ -222,16 +222,27 @@ function drawLoupe(clientX,clientY,px,py,snapped){
 
 function genCode(){
   var p=st.pts;if(!p.length)return"";
+  if(st.mode==="circle"){
+    if(p.length<2)return"ctx.arc("+p[0].x+", "+p[0].y+", /* ضع P2 */, 0, Math.PI * 2);";
+    var r=Math.round(Math.hypot(p[1].x-p[0].x,p[1].y-p[0].y));
+    return"ctx.beginPath();
+ctx.arc("+p[0].x+", "+p[0].y+", "+r+", 0, Math.PI * 2);
+"+(st.fillMode==="fill"?"ctx.fill();":"ctx.stroke();");
+  }
   if(p.length===1)return"ctx.moveTo("+p[0].x+", "+p[0].y+");";
   if(st.mode==="line"&&p.length>=2){
     var d=Math.round(Math.hypot(p[1].x-p[0].x,p[1].y-p[0].y)*10)/10;
-    return"ctx.beginPath();\nctx.moveTo("+p[0].x+", "+p[0].y+");\nctx.lineTo("+p[1].x+", "+p[1].y+");\nctx.stroke(); // len="+d;
+    return"ctx.beginPath();
+ctx.moveTo("+p[0].x+", "+p[0].y+");
+ctx.lineTo("+p[1].x+", "+p[1].y+");
+ctx.stroke(); // "+d+"px";
   }
   var lines=["ctx.beginPath();","ctx.moveTo("+p[0].x+", "+p[0].y+");"];
   for(var i=1;i<p.length;i++)lines.push("ctx.lineTo("+p[i].x+", "+p[i].y+");");
   lines.push("ctx.closePath();");
   lines.push(st.fillMode==="fill"?"ctx.fill();":"ctx.stroke();");
-  return lines.join("\n");
+  return lines.join("
+");
 }
 
 function drawOv(){
@@ -239,23 +250,54 @@ function drawOv(){
   ctx.clearRect(0,0,ov.width,ov.height);
   var p=st.pts;if(!p.length)return;
   ctx.save();
-  ctx.strokeStyle="#a78bfa";ctx.lineWidth=2;ctx.setLineDash([6,4]);
-  ctx.beginPath();ctx.moveTo(p[0].x,p[0].y);
-  for(var i=1;i<p.length;i++)ctx.lineTo(p[i].x,p[i].y);
-  if(st.mode!=="line"&&p.length>=3)ctx.closePath();
-  ctx.stroke();
-  if(st.mode!=="line"&&p.length>=3&&st.fillMode==="fill"){
-    ctx.fillStyle="rgba(139,92,246,.22)";ctx.fill();
+  function segTag(a,b,level){
+    var len=Math.round(Math.hypot(b.x-a.x,b.y-a.y));
+    var mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
+    var txt=len+"px"+(level?" ✓":"");
+    ctx.font="bold 11px ui-monospace,monospace";
+    ctx.textAlign="center";ctx.strokeStyle="#020617";ctx.lineWidth=3;
+    ctx.strokeText(txt,mx,my-5);
+    ctx.fillStyle=level?"#4ade80":"#f8fafc";
+    ctx.fillText(txt,mx,my-5);
   }
-  ctx.setLineDash([]);
+  if(st.mode==="circle"&&p.length>=2){
+    var r=Math.hypot(p[1].x-p[0].x,p[1].y-p[0].y);
+    var lvl=(p[0].y===p[1].y||p[0].x===p[1].x);
+    ctx.beginPath();ctx.arc(p[0].x,p[0].y,r,0,Math.PI*2);
+    ctx.strokeStyle=lvl?"#22c55e":"#a78bfa";ctx.lineWidth=2.2;
+    ctx.setLineDash([6,4]);ctx.stroke();
+    if(st.fillMode==="fill"){ctx.fillStyle="rgba(139,92,246,.22)";ctx.fill();}
+    ctx.beginPath();ctx.moveTo(p[0].x,p[0].y);ctx.lineTo(p[1].x,p[1].y);
+    ctx.setLineDash([3,3]);ctx.strokeStyle=lvl?"#22c55e":"#38bdf8";ctx.stroke();
+    ctx.setLineDash([]);
+    segTag(p[0],p[1],lvl);
+  }else{
+    if(st.mode!=="line"&&p.length>=3&&st.fillMode==="fill"){
+      ctx.beginPath();ctx.moveTo(p[0].x,p[0].y);
+      for(var f=1;f<p.length;f++)ctx.lineTo(p[f].x,p[f].y);
+      ctx.closePath();ctx.fillStyle="rgba(139,92,246,.20)";ctx.fill();
+    }
+    var segCount=st.mode!=="line"&&p.length>=3?p.length:p.length-1;
+    for(var i=0;i<segCount;i++){
+      var a=p[i],b=p[(i+1)%p.length];
+      var level=(a.y===b.y||a.x===b.x);
+      ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
+      ctx.strokeStyle=level?"#22c55e":"#a78bfa";
+      ctx.lineWidth=level?2.8:2;
+      ctx.setLineDash(level?[]:[6,4]);ctx.stroke();
+      ctx.setLineDash([]);
+      segTag(a,b,level);
+    }
+  }
   for(var j=0;j<p.length;j++){
     var sel=(j===st.sel);
-    ctx.beginPath();ctx.arc(p[j].x,p[j].y,sel?7:5,0,Math.PI*2);
+    ctx.beginPath();ctx.arc(p[j].x,p[j].y,sel?7.5:5.5,0,Math.PI*2);
     ctx.fillStyle=sel?"#fbbf24":"#38bdf8";ctx.fill();
     ctx.strokeStyle="#020617";ctx.lineWidth=2;ctx.stroke();
-    ctx.font="bold 12px ui-monospace,monospace";
-    ctx.fillStyle="#fff";ctx.strokeStyle="#020617";ctx.lineWidth=3;
-    var lbl="P"+(j+1);ctx.strokeText(lbl,p[j].x+8,p[j].y-6);ctx.fillText(lbl,p[j].x+8,p[j].y-6);
+    ctx.font="bold 11px ui-monospace,monospace";ctx.textAlign="left";
+    var lbl="P"+(j+1)+"("+p[j].x+","+p[j].y+")";
+    ctx.strokeStyle="#020617";ctx.lineWidth=3;ctx.strokeText(lbl,p[j].x+9,p[j].y-6);
+    ctx.fillStyle=sel?"#fde68a":"#e0f2fe";ctx.fillText(lbl,p[j].x+9,p[j].y-6);
   }
   ctx.restore();
 }
@@ -269,12 +311,19 @@ function updateUI(){
   $("prUndo").disabled=!st.pts.length;
   var mbs=panel.querySelectorAll("[data-md]");
   for(var i=0;i<mbs.length;i++)mbs[i].classList.toggle("on",mbs[i].dataset.md===st.mode);
-  var info=$("prInfo");
-  if(!st.pts.length){
-    info.textContent="المس المعاينة لوضع النقاط (العدسة تظهر فوق صباعك)";
-  }else{
-    info.textContent=genCode();
+  var pr=$("prPtsRow");
+  if(pr){
+    pr.innerHTML="";
+    st.pts.forEach(function(pt,idx){
+      var pb=document.createElement("button");pb.type="button";
+      pb.className="per-btn"+(st.sel===idx?" on":"");
+      pb.textContent="P"+(idx+1)+" ("+pt.x+","+pt.y+")";
+      pb.addEventListener("click",function(){st.sel=idx;updateUI();});
+      pr.appendChild(pb);
+    });
   }
+  var info=$("prInfo");
+  info.textContent=st.pts.length?genCode():"المس المعاينة لوضع النقاط (الخط المستوي ينوّر أخضر تلقائي)";
 }
 
 function ptFromEv(e){
@@ -298,7 +347,7 @@ ov.addEventListener("pointerdown",function(e){
   e.preventDefault();e.stopPropagation();
   try{ov.setPointerCapture(e.pointerId);}catch(err){}
   var raw=ptFromEv(e),hi=hitPt(raw.x,raw.y);
-  var maxN=st.mode==="line"?2:(st.mode==="tri"?3:20);
+  var maxN=(st.mode==="line"||st.mode==="circle")?2:(st.mode==="tri"?3:20);
   if(hi>=0){
     st.sel=hi;st.dragging=true;
   }else if(st.pts.length<maxN){
