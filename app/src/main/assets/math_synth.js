@@ -1,4 +1,4 @@
-/* Peak's Engine v3.5.7 — Continuous Multi-Layer Math Synth (Smooth Glide + Exact Video soundfunc) */
+/* Peak's Engine v3.5.8 — Open & Bright Multi-Layer Math Synth (Detune + HighShelf + Compressor) */
 (() => {
   "use strict";
   function initMathSynth() {
@@ -37,7 +37,7 @@
     modal.id = "mathSynthModal";
     modal.innerHTML =
       '<div class="ms-card">' +
-        '<div class="ms-header"><div class="ms-title">📈 Math Synth v3.5.7 — تشغيل ناعم متعدد الطبقات</div><button type="button" class="ms-close" id="msCloseBtn">إغلاق ✕</button></div>' +
+        '<div class="ms-header"><div class="ms-title">📈 Math Synth v3.5.8 — صوت مفتوح وواضح</div><button type="button" class="ms-close" id="msCloseBtn">إغلاق ✕</button></div>' +
         '<canvas id="msCanvas"></canvas>' +
         '<div class="ms-row">' +
           '<textarea id="msExpr" spellcheck="false" placeholder="الصق أي معادلة متعددة السطور هنا (يدعم piecewise و M(i) و y, y2, y3...)"></textarea>' +
@@ -59,7 +59,7 @@
           '<input id="msBpm" class="ms-num" type="number" min="40" max="240" value="140" style="width:56px">' +
           '<label style="font-size:11px;color:#94a3b8;">المدى X:</label>' +
           '<input id="msXMax" class="ms-num" type="number" min="2" max="120" value="16" style="width:54px">' +
-          '<select id="msWave" class="ms-select"><option value="sawtooth">sawtooth</option><option value="triangle">triangle</option><option value="square">square</option><option value="sine">sine</option></select>' +
+          '<select id="msWave" class="ms-select"><option value="sawtooth">sawtooth</option><option value="square">square</option><option value="triangle">triangle</option><option value="sine">sine</option></select>' +
         '</div>' +
         '<div class="ms-row">' +
           '<button type="button" class="ms-preset" data-mode="soundfunc" data-bpm="140" data-wave="sawtooth" data-id="vid3">🎬 لحن الفيديو (y,y2,y3)</button>' +
@@ -67,7 +67,7 @@
           '<button type="button" class="ms-preset" data-mode="soundfunc" data-bpm="88" data-wave="triangle" data-id="sf1">🎵 soundfunc (1)</button>' +
           '<button type="button" class="ms-preset" data-mode="buffer" data-bpm="128" data-wave="sine" data-id="beat">قالب أغنية Buffer</button>' +
         '</div>' +
-        '<div id="msStatus">جاهز — v3.5.7 (تشغيل ناعم متعدد المسارات y, y2, y3 + دعم كامل لـ 0/0)!</div>' +
+        '<div id="msStatus">جاهز — v3.5.8 (صوت مفتوح + HighShelf + Dual Detune + Compressor)!</div>' +
       '</div>';
     document.body.appendChild(modal);
 
@@ -111,7 +111,7 @@
     exprInput.value = PRESETS.vid3;
 
     let msCtx = null, msOsc = null, msGain = null, msBufSrc = null, msRaf = null, msRunning = false, msCompiled = null;
-    let msLayerNodes = [];
+    let msLayerNodes = [], msMasterNodes = [];
     const COLORS = ["#38bdf8", "#f472b6", "#facc15", "#4ade80", "#fb923c"];
 
     async function ensureAudio() {
@@ -121,6 +121,30 @@
         try { await msCtx.resume(); } catch (_) {}
       }
       return msCtx;
+    }
+
+    // سلسلة الماستر لفتح الصوت: HighShelf (إشراق) + Compressor (حضور وثبات بدون تشويش)
+    function createMasterChain() {
+      const shelf = msCtx.createBiquadFilter();
+      shelf.type = "highshelf";
+      shelf.frequency.value = 2600;
+      shelf.gain.value = 6;
+
+      const comp = msCtx.createDynamicsCompressor();
+      comp.threshold.value = -16;
+      comp.knee.value = 18;
+      comp.ratio.value = 4;
+      comp.attack.value = 0.005;
+      comp.release.value = 0.12;
+
+      const masterGain = msCtx.createGain();
+      masterGain.gain.value = 0.9;
+
+      shelf.connect(comp);
+      comp.connect(masterGain);
+      masterGain.connect(msCtx.destination);
+      msMasterNodes = [shelf, comp, masterGain];
+      return shelf;
     }
 
     function normalizeMath(s) {
@@ -231,10 +255,12 @@
       msRunning = false;
       if (msRaf) { cancelAnimationFrame(msRaf); msRaf = null; }
       msLayerNodes.forEach(n => {
-        try { n.osc.stop(); n.osc.disconnect(); } catch (_) {}
+        n.oscs.forEach(o => { try { o.stop(); o.disconnect(); } catch (_) {} });
         try { n.gain.disconnect(); } catch (_) {}
       });
       msLayerNodes = [];
+      msMasterNodes.forEach(n => { try { n.disconnect(); } catch (_) {} });
+      msMasterNodes = [];
       if (msOsc) { try { msOsc.stop(); msOsc.disconnect(); } catch (_) {} msOsc = null; }
       if (msGain) { try { msGain.disconnect(); } catch (_) {} msGain = null; }
       if (msBufSrc) { try { msBufSrc.stop(); msBufSrc.disconnect(); } catch (_) {} msBufSrc = null; }
@@ -252,17 +278,31 @@
       msRunning = true;
 
       if (modeSel.value === "soundfunc") {
-        // تشغيل مستمر وناعم لكل طبقة (y, y2, y3...) مع انزلاق نغمة حقيقي + إسكات فوري عند 0/0
+        const masterIn = createMasterChain();
+
         msLayerNodes = msCompiled.layers.map((lname) => {
-          const osc = msCtx.createOscillator();
+          const isBass = lname === "y2";
           const gain = msCtx.createGain();
-          // y2 يستخدم موجة sine/triangle للـ Bass/Kick، وباقي الطبقات بالموجة المختارة
-          osc.type = lname === "y2" ? "triangle" : wave;
           gain.gain.setValueAtTime(0.0001, msCtx.currentTime);
-          osc.connect(gain);
-          gain.connect(msCtx.destination);
-          osc.start();
-          return { lname, osc, gain, baseVol: lname === "y2" ? 0.24 : 0.14 };
+          gain.connect(masterIn);
+
+          const osc1 = msCtx.createOscillator();
+          osc1.type = isBass ? "sine" : wave;
+          osc1.connect(gain);
+          osc1.start();
+
+          const oscs = [osc1];
+          // أوسليتور ثاني بـ detune خفيف عشان يفتح صوت اللحن ويعطي عرض وحضور زي الفيديو
+          if (!isBass) {
+            const osc2 = msCtx.createOscillator();
+            osc2.type = wave === "sine" ? "triangle" : wave;
+            osc2.detune.value = 7;
+            osc2.connect(gain);
+            osc2.start();
+            oscs.push(osc2);
+          }
+
+          return { lname, oscs, gain, baseVol: isBass ? 0.17 : 0.19 };
         });
 
         const t0 = performance.now();
@@ -278,19 +318,18 @@
           msLayerNodes.forEach((node) => {
             const v = obj[node.lname];
             if (!Number.isFinite(v) || Math.abs(v) > 25) {
-              node.gain.gain.setTargetAtTime(0.0001, nowT, 0.008);
+              node.gain.gain.setTargetAtTime(0.0001, nowT, 0.004);
               return;
             }
-            // مطابقة مركز الفيديو (53.27) ومعامل التوسيع (7.79)
             const midi = 53.27 + v * 7.79;
-            const freq = Math.max(30, Math.min(3500, 440 * Math.pow(2, (midi - 69) / 12)));
-            node.osc.frequency.setTargetAtTime(freq, nowT, 0.006);
-            node.gain.gain.setTargetAtTime(node.baseVol, nowT, 0.008);
+            const freq = Math.max(35, Math.min(4000, 440 * Math.pow(2, (midi - 69) / 12)));
+            node.oscs.forEach(o => o.frequency.setTargetAtTime(freq, nowT, 0.003));
+            node.gain.gain.setTargetAtTime(node.baseVol, nowT, 0.003);
             active.push(node.lname + ":" + Math.round(midi));
           });
 
           draw(x, xMax);
-          statusEl.textContent = "🎵 Smooth (" + bpm + " BPM) | x=" + x.toFixed(2) + " | " + (active.length ? active.join(" ") : "سكتة (0/0)");
+          statusEl.textContent = "🎵 Open (" + bpm + " BPM) | x=" + x.toFixed(2) + " | " + (active.length ? active.join(" ") : "سكتة (0/0)");
           msRaf = requestAnimationFrame(loop);
         };
         msRaf = requestAnimationFrame(loop);
@@ -322,11 +361,12 @@
         };
         msRaf = requestAnimationFrame(loop);
       } else {
+        const masterIn = createMasterChain();
         msOsc = msCtx.createOscillator();
         msGain = msCtx.createGain();
         msOsc.type = wave;
-        msGain.gain.setValueAtTime(0.14, msCtx.currentTime);
-        msOsc.connect(msGain); msGain.connect(msCtx.destination);
+        msGain.gain.setValueAtTime(0.18, msCtx.currentTime);
+        msOsc.connect(msGain); msGain.connect(masterIn);
         msOsc.start();
         const mainL = msCompiled.layers[0];
         const t0 = performance.now(), durMs = Math.max(2500, (xMax / (bpm / 30)) * 1000);
@@ -335,8 +375,8 @@
           const x = (((now - t0) % durMs) / durMs) * xMax;
           let obj; try { obj = msCompiled.fn(x, bpm); } catch (_) { obj = {}; }
           const ry = Number.isFinite(obj[mainL]) ? obj[mainL] : 0;
-          const freq = Math.max(65, Math.min(2400, 320 + Math.max(-4, Math.min(4, ry)) * 110));
-          msOsc.frequency.setTargetAtTime(freq, msCtx.currentTime, 0.015);
+          const freq = Math.max(65, Math.min(2800, 320 + Math.max(-4, Math.min(4, ry)) * 110));
+          msOsc.frequency.setTargetAtTime(freq, msCtx.currentTime, 0.01);
           draw(x, xMax);
           statusEl.textContent = "▶ Wave | x=" + x.toFixed(2) + " | " + Math.round(freq) + " Hz";
           msRaf = requestAnimationFrame(loop);
