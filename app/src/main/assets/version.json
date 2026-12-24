@@ -3,8 +3,8 @@
   "versionCode": 367,
   "title": "تحديث Peak's Engine v3.6.7 Pro",
   "notes": [
-    "إصلاح تداخل زر اللغة مع زر الكيبورد في أسفل الشاشة",
-    "تصحيح ترتيب تحميل شريط التبويبات ومُفحص التحديثات"
+    "إصلاح خطأ ظهور الكود كنص داخل الشاشة بسبب موقع وسم السكربت",
+    "إصلاح تداخل زر اللغة مع زر الكيبورد في أسفل الشاشة"
   ],
   "downloadUrl": "https://github.com/kreemyoyo01-rgb/Peak-s-Engina/releases/latest/download/Peaks-Engine.apk",
   "fallbackUrl": "https://github.com/kreemyoyo01-rgb/Peak-s-Engina/releases/latest",
