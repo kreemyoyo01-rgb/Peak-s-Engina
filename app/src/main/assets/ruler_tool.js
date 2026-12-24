@@ -1,5 +1,6 @@
 (function(){
 "use strict";
+try{
 if(window.__PE_RULER_TOOL__)return;
 window.__PE_RULER_TOOL__=true;
 
@@ -445,20 +446,48 @@ function togRul(){
 window.addEventListener("resize",function(){if(st.open){syncOv();drawOv();}});
 
 function mountBtn(){
-  if($("peRulBtn"))return true;
-  var b=document.createElement("button");b.id="peRulBtn";b.type="button";b.textContent="📐 مسطرة";b.title="مسطرة البكسل";
+  var existing=$("peRulBtn");
+  if(existing && document.body.contains(existing)) return true;
+  var b=document.createElement("button");
+  b.id="peRulBtn";b.type="button";b.textContent="📐 مسطرة";b.title="مسطرة البكسل";
   b.addEventListener("click",togRul);
   var ac=$("peACBtn");
-  if(ac&&ac.parentElement){ac.insertAdjacentElement("afterend",b);return true;}
+  if(ac && ac.parentElement){
+    ac.insertAdjacentElement("afterend",b);
+    return true;
+  }
   var es=document.querySelectorAll("span,div,button,a,small,b");
   for(var i=0;i<es.length;i++){
     var e=es[i];
-    if(!e.children.length&&/^v\d+\.\d+\.\d+/.test((e.textContent||"").trim())){
+    if(!e.children.length && /^v\d+\.\d+\.\d+/.test((e.textContent||"").trim())){
       var r=e.getBoundingClientRect();
-      if(r.height>0&&r.top<75&&e.parentElement){e.insertAdjacentElement("afterend",b);return true;}
+      if(r.height>0 && r.top<90 && e.parentElement){
+        e.insertAdjacentElement("afterend",b);
+        return true;
+      }
     }
   }
-  b.classList.add("floating-fb");document.body.appendChild(b);return false;
+  b.classList.add("floating-fb");
+  document.body.appendChild(b);
+  return false;
 }
-if(!mountBtn()){var tr=0,iv=setInterval(function(){tr++;var o=$("peRulBtn");if(o&&o.classList.contains("floating-fb"))o.remove();if(mountBtn()||tr>=5)clearInterval(iv);},600);}
+mountBtn();
+var _peRulTries=0;
+var _peRulIv=setInterval(function(){
+  _peRulTries++;
+  var o=$("peRulBtn");
+  if(o && o.classList.contains("floating-fb")){
+    var ac=$("peACBtn");
+    if(ac && ac.parentElement){
+      o.classList.remove("floating-fb");
+      ac.insertAdjacentElement("afterend",o);
+    }
+  } else if(!o){
+    mountBtn();
+  }
+  if(_peRulTries>=12) clearInterval(_peRulIv);
+},500);
+window.addEventListener("DOMContentLoaded", mountBtn);
+window.addEventListener("load", mountBtn);
+})}catch(__peErr){console.error("RulerError:",__peErr);setTimeout(function(){alert("خطأ في المسطرة: "+(__peErr.message||__peErr));},800);}
 })();
