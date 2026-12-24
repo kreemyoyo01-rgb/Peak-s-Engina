@@ -1,9 +1,12 @@
 {
-  "versionName": "3.7.2",
-  "versionCode": 372,
-  "title": "تحديث Peak's Engine v3.7.2 Pro",
+  "versionName": "3.7.3",
+  "versionCode": 373,
+  "title": "تحديث Peak's Engine v3.7.3 Pro",
   "notes": [
-    "إصلاح فتح المسطرة (📐) فوق معاينة معمل الرسم والألعاب داخل iframe"
+    "اختيار أي نقطة للتحريك بحرية (أزرار P1, P2, P3...)",
+    "عرض مقياس البكسل جنب كل ضلع وإحداثيات كل نقطة",
+    "إضاءة خضراء تلقائية عند استواء الخط أفقياً أو عمودياً",
+    "إضافة وضع الدائرة (ctx.arc) بنقطتين: المركز + الحافة"
   ],
   "downloadUrl": "https://github.com/kreemyoyo01-rgb/Peak-s-Engina/releases/latest/download/Peaks-Engine.apk",
   "fallbackUrl": "https://github.com/kreemyoyo01-rgb/Peak-s-Engina/releases/latest",
