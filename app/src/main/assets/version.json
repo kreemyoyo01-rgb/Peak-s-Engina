@@ -1,12 +1,12 @@
 {
-  "versionName": "3.7.0",
-  "versionCode": 370,
-  "title": "تحديث Peak's Engine v3.7.0 Pro",
+  "versionName": "3.7.1",
+  "versionCode": 371,
+  "title": "تحديث Peak's Engine v3.7.1 Pro",
   "notes": [
-    "إصلاح اتجاه المعادلات (LTR) لمنع انعكاس الطرح والقسمة نهائياً",
-    "دعم المعادلات الطويلة بأكثر من علامة وأقواس () مع أولوية العمليات",
-    "إمكانية تعديل أو حذف أي رقم داخل المربع بلمسة واحدة",
-    "إضافة خانة لإدخال الأرقام يدوياً وزر ✎ لتعديل السطر كاملاً"
+    "إضافة المسطرة بالبكسل (📐 مسطرة) فوق شاشة المعاينة",
+    "عدسة مكبّرة ×4 فوق صباعك + مغناطيس الالتصاق التلقائي بحواف الأشكال",
+    "أسهم تحريك دقيقة (1px / 5px / 10px) + تسوية أفقية + توسيط القمة تلقائياً",
+    "توليد كود moveTo / lineTo جاهز للنسخ أو الإدراج المباشر في المحرر"
   ],
   "downloadUrl": "https://github.com/kreemyoyo01-rgb/Peak-s-Engina/releases/latest/download/Peaks-Engine.apk",
   "fallbackUrl": "https://github.com/kreemyoyo01-rgb/Peak-s-Engina/releases/latest",
