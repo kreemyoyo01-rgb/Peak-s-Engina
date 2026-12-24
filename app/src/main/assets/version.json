@@ -1,12 +1,9 @@
 {
-  "versionName": "3.7.3",
-  "versionCode": 373,
-  "title": "تحديث Peak's Engine v3.7.3 Pro",
+  "versionName": "3.7.4",
+  "versionCode": 374,
+  "title": "تحديث Peak's Engine v3.7.4 Pro",
   "notes": [
-    "اختيار أي نقطة للتحريك بحرية (أزرار P1, P2, P3...)",
-    "عرض مقياس البكسل جنب كل ضلع وإحداثيات كل نقطة",
-    "إضاءة خضراء تلقائية عند استواء الخط أفقياً أو عمودياً",
-    "إضافة وضع الدائرة (ctx.arc) بنقطتين: المركز + الحافة"
+    "إصلاح ظهور زر المسطرة (📐 مسطرة) بجانب الحساب التلقائي مع مراقبة تلقائية"
   ],
   "downloadUrl": "https://github.com/kreemyoyo01-rgb/Peak-s-Engina/releases/latest/download/Peaks-Engine.apk",
   "fallbackUrl": "https://github.com/kreemyoyo01-rgb/Peak-s-Engina/releases/latest",
