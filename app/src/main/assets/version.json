@@ -1,10 +1,12 @@
 {
-  "versionName": "3.6.7",
-  "versionCode": 367,
-  "title": "تحديث Peak's Engine v3.6.7 Pro",
+  "versionName": "3.6.8",
+  "versionCode": 368,
+  "title": "تحديث Peak's Engine v3.6.8 Pro",
   "notes": [
-    "إصلاح خطأ ظهور الكود كنص داخل الشاشة بسبب موقع وسم السكربت",
-    "إصلاح تداخل زر اللغة مع زر الكيبورد في أسفل الشاشة"
+    "إضافة حاسبة المطوّر الذكية (🧮) في الشريط العلوي",
+    "التعرف التلقائي على المعمل (رسم / ألعاب / صوت / أدوات / عام)",
+    "التقاط نقطة أو نقطتين باللمس + مولّد متتابعات + Lerp + مخرجات كود",
+    "ثوابت W/H/FPS ومتغيرات المشروع + إدراج مباشر في الكود"
   ],
   "downloadUrl": "https://github.com/kreemyoyo01-rgb/Peak-s-Engina/releases/latest/download/Peaks-Engine.apk",
   "fallbackUrl": "https://github.com/kreemyoyo01-rgb/Peak-s-Engina/releases/latest",
