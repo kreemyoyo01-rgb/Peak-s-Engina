@@ -24,7 +24,7 @@
       btn.textContent = "🌐 اللغة: " + chosen.label;
       window.__peakLabLang = chosen.id;
       // تحديث أي قائمة اختيار لغة موجودة في الصفحة تلقائياً
-      document.querySelectorAll("select").forEach(sel => {
+      (document.querySelector(".view.active")?document.querySelector(".view.active").querySelectorAll("select"):[]).forEach(sel => {
         const hasOpt = Array.from(sel.options).some(o => o.value.toLowerCase().includes(chosen.id));
         if (hasOpt) {
           const match = Array.from(sel.options).find(o => o.value.toLowerCase().includes(chosen.id));
