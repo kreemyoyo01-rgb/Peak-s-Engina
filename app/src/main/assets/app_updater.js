@@ -1,8 +1,8 @@
 /* Peak's Engine v3.6.6 — Auto & Manual In-App Update Notifier */
 (() => {
   "use strict";
-  const CURRENT_VERSION_CODE = 376;
-  const CURRENT_VERSION_NAME = "3.7.6";
+  const CURRENT_VERSION_CODE = 377;
+  const CURRENT_VERSION_NAME = "3.7.7";
   const UPDATE_URL = "https://raw.githubusercontent.com/kreemyoyo01-rgb/Peak-s-Engina/main/app/src/main/assets/version.json";
   const FALLBACK_RELEASES = "https://github.com/kreemyoyo01-rgb/Peak-s-Engina/releases/latest";
   const SKIP_KEY = "pe_skip_update_code";
@@ -234,7 +234,7 @@
 
   window.peCheckUpdates = checkForUpdates;
   window.peShowUpdateDemo = () => showUpdateCard({
-    versionName: "3.6.7",
+    versionName: CURRENT_VERSION_NAME,
     versionCode: CURRENT_VERSION_CODE + 1,
     title: "معاينة رسالة التحديث",
     notes: ["ده شكل الرسالة اللي هتظهرلك أنت وأصحابك لما ينزل إصدار جديد!"],
