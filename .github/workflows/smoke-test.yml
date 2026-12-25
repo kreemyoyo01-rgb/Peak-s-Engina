@@ -1,0 +1,76 @@
+name: Peak's Engine Smoke Test
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'app/src/main/assets/**'
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  smoke-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Playwright & Chromium
+        run: |
+          pip install playwright
+          playwright install chromium
+
+      - name: Run Mobile WebView Smoke Test (390x844)
+        run: |
+          python - <<'PY'
+          import os, sys, threading
+          from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+          from playwright.sync_api import sync_playwright
+
+          assets_dir = os.path.abspath("app/src/main/assets")
+          os.chdir(assets_dir)
+          server = ThreadingHTTPServer(("127.0.0.1", 0), SimpleHTTPRequestHandler)
+          port = server.server_address[1]
+          threading.Thread(target=server.serve_forever, daemon=True).start()
+
+          errors = []
+          with sync_playwright() as p:
+              browser = p.chromium.launch()
+              page = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
+              page.on("pageerror", lambda e: errors.append(f"PAGEERROR: {e}"))
+              page.on("console", lambda m: errors.append(f"CONSOLE_ERR: {m.text}") if m.type == "error" else None)
+
+              page.goto(f"http://127.0.0.1:{port}/index.html", wait_until="domcontentloaded")
+              page.wait_for_timeout(1500)
+
+              # 1. Check topbar horizontal overflow
+              overflow = page.evaluate("""() => {
+                  const tb = document.querySelector('.topbar');
+                  return tb ? { sw: tb.scrollWidth, cw: tb.clientWidth } : null;
+              }""")
+              print("Topbar check:", overflow)
+              if overflow and overflow["sw"] > overflow["cw"] + 2:
+                  errors.append(f"TOPBAR OVERFLOW: scrollWidth={overflow['sw']} > clientWidth={overflow['cw']}")
+
+              # 2. Check Auto-Calc & Ruler buttons mounted
+              ac_vis = page.locator("#peACBtn").is_visible()
+              rul_vis = page.locator("#peRulBtn").is_visible()
+              print(f"Buttons visible -> #peACBtn={ac_vis}, #peRulBtn={rul_vis}")
+              if not ac_vis:
+                  errors.append("#peACBtn is not visible")
+              if not rul_vis:
+                  errors.append("#peRulBtn is not visible")
+
+              browser.close()
+          server.shutdown()
+
+          if errors:
+              print("\nSMOKE TEST FAILED:")
+              for e in errors:
+                  print("  -", e)
+              sys.exit(1)
+          print("\nSMOKE TEST PASSED!")
+          PY
