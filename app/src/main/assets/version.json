@@ -1,13 +1,13 @@
 {
-  "versionName": "3.7.7",
-  "versionCode": 377,
-  "title": "تحديث Peak's Engine v3.7.7 Pro",
+  "versionName": "3.8.0",
+  "versionCode": 380,
+  "title": "تحديث Peak's Engine v3.8.0 Pro",
   "notes": [
-    "إصلاح تمدد إحداثيات مسطرة البكسل داخل iframe لتطابق أبعاد canvas بدقة 1:1",
-    "توسيع قائمة المسطرة وتجاهل شاشة الصوت والتحقق من نجاح النسخ الاحتياطي",
-    "إصلاح قصّ الشريط العلوي (نسخ احتياطي / مسطرة / حساب) على شاشات الموبايل الصغيرة",
-    "إزالة الفراغ أسفل الحاسبة التلقائية ودعم asin/acos/atan/clamp/norm/map/hypot",
-    "تحديث أرقام cache-bust (?v=377) وتصحيح رقم نسخة المعاينة في app_updater.js"
+    "حذف ملف smart_calc.js المهجور لتنظيف المشروع",
+    "تقييد مبدّل اللغة labs_lang_switcher.js بالتبويب المفتوح حالياً ليخدم جميع المعامل بأمان",
+    "إظهار Math Synth في معمل الصوت فقط وإبقاء زر اللغة في كل المعامل + الـ IDE",
+    "توحيد نظام z-index وإضافة تمرير أفقي لأشرطة الأدوات على الموبايل",
+    "إضافة اختبار تلقائي Playwright Smoke Test في GitHub Actions"
   ],
   "downloadUrl": "https://github.com/kreemyoyo01-rgb/Peak-s-Engina/releases/latest/download/Peaks-Engine.apk",
   "fallbackUrl": "https://github.com/kreemyoyo01-rgb/Peak-s-Engina/releases/latest",
