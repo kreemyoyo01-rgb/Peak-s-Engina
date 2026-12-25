@@ -1,9 +1,13 @@
 {
-  "versionName": "3.7.6",
-  "versionCode": 376,
-  "title": "تحديث Peak's Engine v3.7.6 Pro",
+  "versionName": "3.7.7",
+  "versionCode": 377,
+  "title": "تحديث Peak's Engine v3.7.7 Pro",
   "notes": [
-    "إعادة بناء نظيفة لـ ruler_tool.js لإظهار زر 📐 مسطرة بجميع المميزات"
+    "إصلاح تمدد إحداثيات مسطرة البكسل داخل iframe لتطابق أبعاد canvas بدقة 1:1",
+    "توسيع قائمة المسطرة وتجاهل شاشة الصوت والتحقق من نجاح النسخ الاحتياطي",
+    "إصلاح قصّ الشريط العلوي (نسخ احتياطي / مسطرة / حساب) على شاشات الموبايل الصغيرة",
+    "إزالة الفراغ أسفل الحاسبة التلقائية ودعم asin/acos/atan/clamp/norm/map/hypot",
+    "تحديث أرقام cache-bust (?v=377) وتصحيح رقم نسخة المعاينة في app_updater.js"
   ],
   "downloadUrl": "https://github.com/kreemyoyo01-rgb/Peak-s-Engina/releases/latest/download/Peaks-Engine.apk",
   "fallbackUrl": "https://github.com/kreemyoyo01-rgb/Peak-s-Engina/releases/latest",
