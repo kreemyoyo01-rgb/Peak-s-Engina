@@ -113,7 +113,14 @@ var FNS={
   dist2:function(a,b,c,d){return arguments.length>=4?Math.hypot(c-a,d-b):Math.hypot(a,b);},
   dist3:function(x,y,z){return Math.hypot(x,y,z);},
   atan2:function(y,x){return Math.atan2(y,x);},
-  lerp:function(a,b,t){return a+(b-a)*(typeof t==="number"?t:0.5);}
+  lerp:function(a,b,t){return a+(b-a)*(typeof t==="number"?t:0.5);},
+  asin:function(x){return Math.asin(x)*180/Math.PI;},
+  acos:function(x){return Math.acos(x)*180/Math.PI;},
+  atan:function(x){return Math.atan(x)*180/Math.PI;},
+  clamp:function(x,a,b){return Math.max(a,Math.min(b,x));},
+  norm:function(x,a,b){return (b-a)?(x-a)/(b-a):0;},
+  map:function(x,a,b,c,d){return c+(d-c)*((b-a)?(x-a)/(b-a):0);},
+  hypot:Math.hypot
 };
 
 function safeEval(raw){
@@ -215,7 +222,12 @@ function renderBar(){
   rb.className="peac-res"+(st.armed?" armed":"");
   rb.textContent=st.armed?("جاهز: "+(st.res||"—")+" ✎"):("= "+(st.res||"—"));
 
-  $("peACExp").textContent=st.armed?"اضغط أي رقم في الكود لاستبداله بالناتج "+st.res:st.exp;
+  var expEl=$("peACExp");var isAr=st.armed||/[؀-ۿ]/.test(st.exp);
+  expEl.style.direction=isAr?"rtl":"ltr";
+  expEl.style.textAlign=isAr?"right":"left";
+  expEl.style.fontFamily=isAr?"system-ui,-apple-system,sans-serif":"ui-monospace,monospace";
+  expEl.textContent=st.armed?"اضغط أي رقم في الكود لاستبداله بالناتج "+st.res:st.exp;
+  if(st.open){ov.style.bottom=(bar.offsetHeight||210)+"px";}
   $("peACAll").textContent="الكل: "+(st.replaceAll?"نعم":"لا");
   $("peACAll").classList.toggle("warn",st.replaceAll);
   $("peACUndo").disabled=!st.undo.length;
@@ -378,6 +390,7 @@ function togAC(){
   var b=$("peACBtn");if(b)b.classList.add("on");
   ov.classList.add("open");bar.classList.add("open");
   parseCode();renderBar();
+  setTimeout(function(){if(st.open)ov.style.bottom=(bar.offsetHeight||210)+"px";},20);
 }
 function mountBtn(){
   if($("peACBtn"))return true;
