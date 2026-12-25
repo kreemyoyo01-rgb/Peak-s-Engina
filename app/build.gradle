@@ -11,8 +11,8 @@ android {
         applicationId "com.peak.engine"
         minSdk 24
         targetSdk 34
-        versionCode 376
-        versionName "3.7.6"
+        versionCode 377
+        versionName "3.7.7"
     }
 
     signingConfigs {
