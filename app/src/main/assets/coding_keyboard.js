@@ -89,7 +89,7 @@
       return null;
     }
 
-    let activeEl = null, isShift = false, preferSystem = false, blockGhostUntil = 0;
+    let activeEl = null, isShift = false, isArabic = false, __peArModePatched = true, preferSystem = false, blockGhostUntil = 0;
     let dockedEl = null, savedCssText = "", isExpanded = false;
     const letterBtns = [];
 
@@ -260,20 +260,61 @@
     rNum.appendChild(makeBtn("→", "pkb-fn", () => moveCursor("right")));
     kb.appendChild(rNum);
 
-    let shiftBtn = null;
-    [["q","w","e","r","t","y","u","i","o","p"],["a","s","d","f","g","h","j","k","l"],["z","x","c","v","b","n","m"]].forEach((row, idx) => {
+    const EN_ROWS = [["q","w","e","r","t","y","u","i","o","p"],["a","s","d","f","g","h","j","k","l"],["z","x","c","v","b","n","m"]];
+  const AR_ROWS = [["ض","ص","ث","ق","ف","غ","ع","ه","خ","ح","ج"],["ش","س","ي","ب","ل","ا","ت","ن","م","ك","ط"],["ئ","ء","ؤ","ر","لا","ى","ة","و","ز","ظ"]];
+  const letterZone = document.createElement("div");
+  letterZone.style.display = "contents";
+  kb.appendChild(letterZone);
+  let shiftBtn = null;
+
+  function makeHoldDelBtn() {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "pkb-key pkb-del";
+    b.textContent = "⌫";
+    let tDelay = null, tRep = null;
+    const stop = () => {
+      if (tDelay) { clearTimeout(tDelay); tDelay = null; }
+      if (tRep) { clearInterval(tRep); tRep = null; }
+    };
+    b.addEventListener("pointerdown", (ev) => {
+      ev.preventDefault(); ev.stopPropagation();
+      backspace();
+      stop();
+      tDelay = setTimeout(() => { tRep = setInterval(backspace, 55); }, 350);
+    });
+    ["pointerup","pointercancel","pointerleave","touchend","touchcancel"].forEach((e) => b.addEventListener(e, stop));
+    return b;
+  }
+
+  function renderLetterRows() {
+    letterZone.innerHTML = "";
+    if (typeof letterItems !== "undefined" && Array.isArray(letterItems)) letterItems.length = 0;
+    const rows = isArabic ? AR_ROWS : EN_ROWS;
+    rows.forEach((row, idx) => {
       const r = document.createElement("div"); r.className = "pkb-row";
-      if (idx === 2) { shiftBtn = makeBtn("⇧", "pkb-fn", () => toggleShift(shiftBtn)); r.appendChild(shiftBtn); }
+      if (idx === 2 && !isArabic) {
+        shiftBtn = makeBtn("⇧", "pkb-fn", () => toggleShift(shiftBtn));
+        r.appendChild(shiftBtn);
+      }
       row.forEach(ch => {
-        const b = makeBtn(ch, "", () => { insert(isShift ? ch.toUpperCase() : ch); if (isShift && shiftBtn) toggleShift(shiftBtn); });
-        letterBtns.push({ el: b, ch });
+        const b = makeBtn(ch, "", () => {
+          const out = (!isArabic && isShift) ? ch.toUpperCase() : ch;
+          insert(out);
+          if (!isArabic && isShift && shiftBtn) toggleShift(shiftBtn);
+        });
+        if (!isArabic && typeof letterItems !== "undefined" && Array.isArray(letterItems)) letterItems.push({ el: b, ch });
         r.appendChild(b);
       });
-      if (idx === 2) r.appendChild(makeBtn("⌫", "pkb-del", backspace));
-      kb.appendChild(r);
+      if (idx === 2) r.appendChild(makeHoldDelBtn());
+      letterZone.appendChild(r);
     });
+  }
+  renderLetterRows();
 
     const rBot = document.createElement("div"); rBot.className = "pkb-row";
+  const langToggleBtn = makeBtn("ع / EN", "pkb-fn", () => { isArabic = !isArabic; isShift = false; langToggleBtn.textContent = isArabic ? "EN / ع" : "ع / EN"; renderLetterRows(); });
+  rBot.appendChild(langToggleBtn);
     rBot.appendChild(makeBtn("Tab", "pkb-fn", () => insert("  ")));
     rBot.appendChild(makeBtn("ع/En", "pkb-fn", switchToSystemKb));
     rBot.appendChild(makeBtn("Space", "pkb-wide", () => insert(" ")));
