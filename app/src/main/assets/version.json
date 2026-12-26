@@ -1,13 +1,12 @@
 {
-  "versionName": "3.8.0",
-  "versionCode": 380,
-  "title": "تحديث Peak's Engine v3.8.0 Pro",
+  "versionName": "3.9.0",
+  "versionCode": 390,
+  "title": "تحديث Peak's Engine v3.9.0 Pro",
   "notes": [
-    "حذف ملف smart_calc.js المهجور لتنظيف المشروع",
-    "تقييد مبدّل اللغة labs_lang_switcher.js بالتبويب المفتوح حالياً ليخدم جميع المعامل بأمان",
-    "إظهار Math Synth في معمل الصوت فقط وإبقاء زر اللغة في كل المعامل + الـ IDE",
-    "توحيد نظام z-index وإضافة تمرير أفقي لأشرطة الأدوات على الموبايل",
-    "إضافة اختبار تلقائي Playwright Smoke Test في GitHub Actions"
+    "إضافة منتقي الألوان color_picker.js بـ 5 أنظمة (HEX / RGB / RGBA / HSL / Name)",
+    "إضافة الكتابة العربية (ع / EN) داخل كيبورد التطبيق المدمج",
+    "إضافة المسح المتكرر بالضغط المطوّل على زر ⌫ في كيبورد التطبيق",
+    "إضافة دفتر الملاحظات المنظّم (كتابي) أوفلاين بأقسام وصناديق كود LTR"
   ],
   "downloadUrl": "https://github.com/kreemyoyo01-rgb/Peak-s-Engina/releases/latest/download/Peaks-Engine.apk",
   "fallbackUrl": "https://github.com/kreemyoyo01-rgb/Peak-s-Engina/releases/latest",
